@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luonto, kestävyys ja yhteisöllisyys -korttipakka</title>
+<meta name="description" content="Ideoita ja työkaluja naapuruston yhteiseen tekemiseen. Valitse kortti, jaa se naapureille ja kokeilkaa pienesti.">
+<!-- Linkin esikatselu WhatsAppissa ja somessa. OSOITE vaihtuu oikeaksi automaattisesti julkaisussa (julkaise.mjs). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mitä tehtäisiin yhdessä?">
+<meta property="og:description" content="Ideoita ja työkaluja naapuruston yhteiseen tekemiseen. Luonto, kestävyys ja yhteisöllisyys -korttipakka.">
+<meta property="og:image" content="OSOITE/jakokuva.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--metsa:#284922;--muste:#16300f;--lehti:#d3ddc6;--hiekka:#f6e0bb;--persikka:#f5d1bb;--koht:#b4a0ba;--luon:#91a781;--ruok:#f0bd4e;--jaka:#88a9b7;--arki:#ca947b;--reuna:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+.tumma{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--muste);font:17px/1.55 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:20px}
+h1:focus{outline:none}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1b5fc4;outline-offset:3px;border-radius:6px}
+.tumma :focus-visible,.nakyma :focus-visible{outline-color:#fff}
+.sisus{max-width:1180px;margin:auto}
+.osa{padding:clamp(32px,5vw,64px) var(--reuna)}
+.ohi{position:absolute;left:-999px;background:#fff;padding:12px 18px;z-index:9}.ohi:focus{left:8px;top:8px}
+.piilo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Yläpalkki */
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--lehti);padding:0 var(--reuna)}
+header .sisus{display:flex;align-items:center;gap:4px 20px;min-height:64px;flex-wrap:wrap}
+header .nimi{font-weight:900;font-size:18px;line-height:1.1;text-decoration:none;margin-right:auto;padding:10px 0}
+nav{display:flex;overflow-x:auto;gap:2px}
+nav a{flex:none;padding:10px 12px;min-height:44px;font-weight:700;text-decoration:none;border-radius:99px;white-space:nowrap}
+nav a:hover{background:#eef2e9}nav a[aria-current]{background:var(--lehti)}
+/* Painikkeet */
+.nappi{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid transparent;border-radius:99px;padding:8px 22px;font-weight:800;line-height:1.2;background:var(--ruok);text-decoration:none;cursor:pointer}
+.nappi:hover{filter:brightness(.95)}.nappi.vaalea{background:#fff;border-color:var(--metsa)}
+.napit{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* Kortit */
+.ruudukko{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px;margin-top:24px;list-style:none}
+.kortti{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 16px #0b1a0726;display:flex;flex-direction:column;height:100%}
+.nauha{background:var(--c);padding:8px 14px;font-weight:800;font-size:14px;line-height:1.3}
+.kortti .kuva{aspect-ratio:5/4;background:var(--lehti)}
+.kortti .teksti{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kortti a.linkki{text-decoration:none}.kortti a.linkki::after{content:"";position:absolute;inset:0}
+.kortti:hover a.linkki{text-decoration:underline}
+.kortti:has(a.linkki:focus-visible){outline:3px solid #1b5fc4;outline-offset:3px}.kortti a.linkki:focus-visible{outline:none}
+.kortti p{font-size:15.5px;line-height:1.4}.kortti .alin{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px}
+.pisteet{display:inline-flex;gap:3px;margin-right:6px}.pisteet i{width:11px;height:11px;border-radius:9px;border:2px solid var(--metsa)}.pisteet i.t{background:var(--metsa)}
+.poista{position:relative;z-index:1;align-self:start;background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;cursor:pointer;font-weight:700}
+/* Etusivu */
+.tumma{background:var(--metsa);color:#fff}.tumma .nappi{color:var(--muste)}
+.alku{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;align-items:center}
+.alku p{font-size:19px;margin:16px 0 0;max-width:42ch}
+.viuhka p{font-size:14.5px!important;margin:0!important}
+.viuhka{position:relative;height:480px;color:var(--muste)}
+.viuhka>div{position:absolute;width:236px;left:50%;margin-left:-118px;top:24px}
+.viuhka>:nth-child(1){transform:translateX(-42%) rotate(-11deg)}.viuhka>:nth-child(2){transform:translateX(42%) rotate(10deg)}.viuhka>:nth-child(3){transform:rotate(-1deg)}
+.ovet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.ovi{background:var(--c);border-radius:16px;padding:22px;text-decoration:none;display:block}.ovi:hover h2{text-decoration:underline}.ovi p{margin-top:8px}
+.ovi h2{font-size:23px}
+/* Suodattimet */
+.kelluva{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;box-shadow:0 4px 16px #0b1a0759}.kelluva[hidden],#f-tyhjenna[hidden]{display:none}
+.tilanne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:48px;margin-top:14px;font-weight:700}.tilanne p{margin:0}
+.valissa{margin:36px 0!important}.suod{scroll-margin-top:90px;margin-top:22px;display:grid;gap:16px}
+.sirut{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.siru{min-height:44px;border:2px solid transparent;border-radius:99px;padding:6px 16px;font-weight:700;font-size:15.5px;background:var(--c,#fff);cursor:pointer}
+.siru[aria-pressed=true]{border-color:var(--muste);box-shadow:inset 0 0 0 1px var(--muste)}
+.kentat{display:flex;flex-wrap:wrap;gap:12px}.kentat label{font-weight:700;font-size:15px;flex:1 1 190px}
+input,select,textarea{display:block;width:100%;margin-top:4px;min-height:46px;border:2px solid #6d8264;border-radius:10px;background:#fff;padding:8px 12px;font-weight:400;font-size:17px}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+.vaalea-tausta{background:#eef2e9}
+/* Korttisivu */
+.sivu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sivu figure{border-radius:16px;overflow:hidden;aspect-ratio:5/4;margin-top:0}
+.karki{font-size:20px;line-height:1.4;font-weight:600;margin-top:14px}
+.sivu h2{font-size:22px;margin:28px 0 10px}
+.askeleet{list-style:none;counter-reset:a;display:grid;gap:10px}
+.askeleet li{counter-increment:a;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.askeleet li::before{content:counter(a);width:32px;height:32px;border-radius:99px;background:var(--persikka);font-weight:800;display:grid;place-items:center}
+.pieni{background:var(--lehti);border-radius:12px;padding:16px 18px;margin-top:24px}.pieni b{display:block}
+.lista{padding-left:20px}.lista li{margin:4px 0}
+.tiedot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}.tiedot dt{font-size:15px}.tiedot dd{font-weight:800}
+.aiheet h3{margin-top:18px}.kysymys{background:var(--lehti);border-radius:16px;padding:22px;margin-top:26px}.kysymys p{font-size:21px;line-height:1.35;font-weight:700;margin-top:6px}
+.takaisin{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-bottom:8px}
+/* Polku ja työpohjat */
+.polku{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px;list-style:none}
+.polku li{background:var(--hiekka);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}.polku a{margin-top:auto;font-weight:800;padding:10px 0}
+.pohja{display:grid;gap:18px;margin-top:24px}.pohja.neli{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.pohja label{background:var(--hiekka);border-radius:14px;padding:16px;font-weight:800;display:block}.pohja small{display:block;font-size:15px;font-weight:400;line-height:1.4}.pohja textarea{margin-top:10px}
+.huom{font-size:15.5px;margin-top:16px;max-width:65ch}
+.teksti-p{max-width:68ch}.teksti-p p,.teksti-p ul{margin-top:14px}.teksti-p h2{margin-top:34px}
+footer{background:var(--metsa);color:#fff;padding:36px var(--reuna)}footer p{max-width:70ch;margin-top:8px}footer :focus-visible{outline-color:#fff}
+/* Ikkunat */
+dialog{border:0;border-radius:18px;padding:0;color:inherit;max-width:860px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:#0b1a07b3}
+.jako{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:24px;padding:24px}.jako canvas{width:100%;max-height:62dvh;object-fit:contain;display:block;background:#eef2e9;border-radius:10px}
+.jako .napit{margin-top:14px}.jako label{font-weight:700;display:block;margin-top:14px}
+.nakyma{max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;background:var(--metsa);color:#fff}
+.nakyma>div{min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,5vw,64px)}.nakyma p{font-size:clamp(30px,5.6vw,76px);line-height:1.15;font-weight:800;margin:auto 0;text-wrap:balance}.nakyma .nappi{color:var(--muste)}
+#ilmoitus{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--muste);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:20;max-width:calc(100% - 32px)}#ilmoitus:empty{display:none}
+@media(max-width:760px){.sivu,.jako{grid-template-columns:minmax(0,1fr)}.jako canvas{max-height:38dvh}header{position:static}header .sisus{padding-bottom:6px}.viuhka{height:450px}nav{width:calc(100% + 20px);margin:0 -10px;flex-wrap:wrap;gap:0}nav a{padding:10px;font-size:16px}.sirut{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--reuna));padding:4px var(--reuna)}.siru{flex:none}.kentat label{flex:1 1 130px}.kentat label:first-child{flex-basis:100%}}
+@media print{header,.kelluva,footer,.napit,.takaisin,.ei-tulosteta{display:none!important}.osa{padding:0 0 16px}.ruudukko{grid-template-columns:repeat(3,1fr)}.kortti,.pohja label{break-inside:avoid;box-shadow:none;border:1px solid #999}textarea{border:0}}
+</style>
+</head>
+<body>
+<a class="ohi" href="#sisalto">Siirry sisältöön</a>
+<header><div class="sisus"><a class="nimi" href="#/">Luonto, kestävyys<br>ja yhteisöllisyys</a>
+<nav aria-label="Päävalikko"><a href="#/ideat">Ideat</a><a href="#/keskustele">Keskustele</a><a href="#/kehita">Kehitä</a><a href="#/pakka">Oma pakka <span id="maara"></span></a><a href="#/tietoa">Tietoa</a></nav></div></header>
+<main id="sisalto" tabindex="-1"><noscript><p class="osa">Sivu tarvitsee JavaScriptin. Voit myös <a href="https://drive.google.com/drive/folders/1xLmtzuNUKWSepjEgqYcUmA3llFJqroMd?usp=sharing">ladata korttipakan</a>.</p></noscript></main>
+<footer><div class="sisus"><p>Korttipakan konsepti ja sisällöt: Anni Leppänen ja Maija Tiensuu. Taitto: Maija Tiensuu. Lisenssi <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a>.</p><p><a href="#/tietoa">Tietoa pakasta</a></p></div></footer>
+<dialog id="jako" aria-labelledby="jako-o"><div class="jako"><canvas id="kangas" width="1080" height="1350" role="img"></canvas><div>
+<h2 id="jako-o">Jaa kortti</h2>
+<label for="viesti">Viesti</label><textarea id="viesti" rows="5"></textarea>
+<label for="muoto">Kuvan muoto</label><select id="muoto"><option value="1350">Ryhmään tai syötteeseen (4:5)</option><option value="1920">Tarinaan tai tilapäivitykseen (9:16)</option></select>
+<div class="napit"><button class="nappi" id="j-kuva">Jaa kuva</button><a class="nappi vaalea" id="j-wa" target="_blank" rel="noopener">Lähetä linkki WhatsAppissa</a><button class="nappi vaalea" id="j-kopioi">Kopioi viesti</button><button class="nappi vaalea" id="j-lataa">Lataa kuva</button><button class="nappi vaalea" id="j-sulje">Sulje</button></div></div></div></dialog>
+<dialog id="nakyma" class="nakyma" aria-label="Keskustelukysymys"><div><span id="n-otsikko"></span><p id="n-kysymys"></p><div class="napit"><button class="nappi" id="n-seur">Seuraava kysymys</button><button class="nappi" id="n-sulje">Sulje</button></div></div></dialog>
+<div id="ilmoitus" role="status"></div>
+
+<script>
+/* ===== ASETUKSET =====
+   lomake: liitä tähän Google Forms -lomakkeen osoite, niin "Kerro kokeilusta" -linkit tulevat näkyviin. */
+const ASETUKSET = {
+  lomake: '',
+  lataus: 'https://drive.google.com/drive/folders/1xLmtzuNUKWSepjEgqYcUmA3llFJqroMd?usp=sharing',
+  blogi: 'https://medium.com/siirtym%C3%A4kyl%C3%A4'
+};
+const TEEMAT = {koht:'Kohtaamiset & yhteisöllisyys',luon:'Lähiluonto & monimuotoisuus',ruok:'Ruoka & viljely',jaka:'Jakaminen & uudelleenkäyttö',arki:'Kestävä arki & taidot'};
+
+/* ===== KORTIT =====
+   Uusi idea: kopioi yksi { ... }-lohko, vaihda tekstit ja anna sille oma id.
+   Kuva kahdessa koossa: kuvat/<kuva>.jpg ja kuvat/iso/<kuva>.jpg. vaiva on 1–3. */
+const IDEAT = [
+{id:"taidetapahtuma", n:21, teema:"koht", otsikko:"Taide- ja hyvinvointitapahtuma",
+ karki:"Taide, hyvinvointi ja yhteinen tekeminen tuovat naapuruston asukkaat yhteen.",
+ kuvaus:"Yhteinen taide- ja hyvinvointitapahtuma tarjoaa eri-ikäisille helpon tavan osallistua ja tutustua naapureihin.",
+ askeleet:["Valitkaa aika ja helposti saavutettava paikka", "Suunnitelkaa muutama ohjelmapiste paikallisten osaajien kanssa", "Jakakaa tehtävät ja sopikaa vastuuhenkilöt", "Kutsukaa alueen asukkaat mukaan"],
+ pieni:"Aloittakaa muutamasta ohjelmapisteestä.",
+ tarvitsette:["Paikka", "vetäjät", "tarvikkeet", "viestintä"],
+ vaiva:2,
+ mitta:["Naapurusto"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Lapsi maalaa vesiväreillä nurmikolla"},
+{id:"runojen-puisto", n:22, teema:"koht", otsikko:"Runojen puisto",
+ karki:"Luontoaiheiset runot kutsuvat pysähtymään puistokävelyllä",
+ kuvaus:"Runojen Puisto tuo luontoaiheisia runoja kävelyreitin varrelle. Träskändan kartanopuistossa kävijöitä ovat ilahduttaneet Espoon Kirjailijoiden runot.",
+ askeleet:["Valitkaa puisto tai reitti ja sopikaa tarvittavista luvista", "Kootkaa runot ja sopikaa niiden käytöstä", "Tehkää säänkestävät taulut reitille", "Kertokaa reitistä ja sopikaa taulujen hoidosta"],
+ pieni:"Laittakaa muutama runo lyhyelle reitille",
+ tarvitsette:["Alueen lupa", "runojen käyttöluvat", "taulut"],
+ vaiva:2,
+ mitta:["Naapurusto"],
+ tekija:"Träskändan kartanon ystävät ja Espoon Kirjailijat ry",
+ alt:"Puistokäytävä ja iso puu"},
+{id:"kohtaamisia-luonnossa", n:23, teema:"koht", otsikko:"Kohtaamisia luonnossa",
+ karki:"Luonnossa tekeminen ja yhdessäolo helpottavat tutustumista",
+ kuvaus:"Luontokävely tai yhteinen eväshetki tuo eri taustoista tulevia asukkaita yhteen. Yhteinen tekeminen voi helpottaa tutustumista, vaikka yhteistä kieltä olisi vähän.",
+ askeleet:["Suunnitelkaa toiminta eri taustoista tulevien kanssa", "Valitkaa kuljettava reitti tai yhteinen paikka", "Kutsukaa osallistujia mukaan eri kielillä", "Tehkää yhdessä ja varatkaa aikaa tutustumiselle"],
+ pieni:"Aloittakaa lyhyestä luontokävelystä",
+ tarvitsette:["Paikka/reitti", "vetäjät", "ymmärrettävä viestintä"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Matinkylä-Seura ry",
+ alt:"Kolme ihmistä kävelee vehreässä metsässä"},
+{id:"vieraslajitalkoot", n:24, teema:"luon", otsikko:"Vieraslajitalkoot",
+ karki:"Poistetaan haitallisia vieraskasveja ja annetaan tilaa lähiluonnon lajistolle",
+ kuvaus:"Vieraslajitalkoissa poistetaan haitallisia vieraskasveja lähiluonnosta. Samalla opitaan tunnistamaan lajeja ja annetaan tilaa alueen omalle lajistolle.",
+ askeleet:["Sopikaa kohde ja lupa maanomistajan kanssa", "Varmistakaa laji, poistotapa ja hävittäminen", "Kootkaa välineet ja kutsukaa talkoolaiset", "Poistakaa kasvit, käsitelkää jäte ja sopikaa seurannasta"],
+ pieni:"Aloittakaa yhdestä pienestä kasvustosta.",
+ tarvitsette:["Lupa", "lajikohtaiset ohjeet", "käsineet", "välineet"],
+ vaiva:2,
+ mitta:["Naapurusto"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Talkoolaisia ja säkillinen kitkettyjä kasveja"},
+{id:"siivoustalkoot", n:25, teema:"luon", otsikko:"Ympäristön siivoustalkoot",
+ karki:"Yhteiset siivoustalkoot tekevät lähiympäristöstä viihtyisämmän",
+ kuvaus:"Asukkaat ja paikalliset yhdistykset keräävät roskia yhteisiltä alueilta. Talkoot yhdistävät ympäristöteon ja naapureihin tutustumisen.",
+ askeleet:["Valitkaa siivottava alue ja talkoopäivä", "Sopikaa välineistä sekä jätteiden lajittelusta ja noudosta", "Kutsukaa osallistujat", "Jakakaa siivottavat alueet ja kokoontukaa siivouksen jälkeen yhteen"],
+ pieni:"Siivotkaa yhdessä yksi pieni alue",
+ tarvitsette:["Roskapihdit", "säkit", "käsineet", "jätteiden nouto"],
+ vaiva:1,
+ mitta:["Taloyhtiö", "Naapurusto"],
+ tekija:"Suurpelto-seura ry",
+ alt:"Roskien keräämistä pihdeillä ja säkillä"},
+{id:"yolaulajaretki", n:26, teema:"luon", otsikko:"Yölaulajaretki",
+ karki:"Kuunnellaan alkukesän lintujen laulua yhdessä oppaan kanssa",
+ kuvaus:"Yölaulajaretkellä kuunnellaan lintujen laulua asiantuntevan oppaan kanssa. Alkukesän ilta tai yö tarjoaa uuden tavan tutustua lähiluontoon.",
+ askeleet:["Kutsukaa mukaan lintujen ääniä tunteva opas", "Sopikaa ajankohta, reitti ja kokoontumispaikka", "Kertokaa retken kestosta, kuljettavuudesta ja varusteista", "Kuunnelkaa lintuja rauhassa ja jakakaa äänihavaintoja"],
+ pieni:"Valitkaa muutama kuuntelupaikka",
+ tarvitsette:["Opas", "reitti", "säänmukaiset varusteet"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Lippajärveläiset ry",
+ alt:"Retkeläisiä järven rannalla iltahämärässä"},
+{id:"meidan-puisto", n:27, teema:"luon", otsikko:"Meidän puisto -hoitokohde",
+ karki:"Hoidetaan lähiluontoa kaupungin kanssa sovituilla tavoilla",
+ kuvaus:"Meidän puisto on Espoon toimintamalli, jossa asukkaat hoitavat lähiluontoa kaupungin kanssa sovitulla tavalla. Kohteena voi olla puisto, ranta, niitty tai lähimetsä.",
+ askeleet:["Kootkaa hoidosta kiinnostunut ryhmä", "Ehdottakaa kaupungille sopivaa kohdetta", "Hakekaa hoitolupa ja nimetkää vastuuhenkilöt", "Sopikaa hoidosta ja seuratkaa kohteen muutoksia"],
+ pieni:"Valitkaa yksi rajattu kohde ja hoitotiimi",
+ tarvitsette:["Hoitolupa", "vastuuhenkilöt", "tekijät", "välineet"],
+ vaiva:3,
+ mitta:["Taloyhtiö", "Naapurusto"],
+ tekija:"Espoon kaupunki ja hoitoluvan saaneet asukkaat/yhteisö",
+ alt:"Meidän puisto -kohteen kyltti niityllä"},
+{id:"villiyrttiretki", n:28, teema:"luon", otsikko:"Villiyrttiretki",
+ karki:"Opitaan tunnistamaan lähiluonnon villiyrttejä osaavan oppaan kanssa",
+ kuvaus:"Opastetulla retkellä tutustutaan lähialueen villiyrtteihin ja niiden käyttöön. Helppo reitti ja yhteiset havaintotehtävät sopivat myös lapsiperheille.",
+ askeleet:["Etsikää villiyrttejä tunteva opas", "Sopikaa päivä ja helposti kuljettava reitti", "Kutsukaa asukkaat ja kertokaa varusteista", "Tunnistakaa kasveja ja tutustukaa käyttöön oppaan ohjeilla"],
+ pieni:"Aloittakaa muutamasta villiyrtistä",
+ tarvitsette:["Opas", "reitti", "säänmukaiset varusteet"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Villiyrttejä ja kukkia piknikhuovalla"},
+{id:"kansalaistiede", n:29, teema:"luon", otsikko:"Kansalaistieteen työpaja",
+ karki:"Lajihavainnot lisäävät tietoa lähiluonnosta",
+ kuvaus:"Työpajassa opetellaan tallentamaan lajihavaintoja iNaturalist-sovellukseen. Samalla huomataan lahopuun, vanhojen puiden ja muiden elinympäristöjen merkitys lajistolle.",
+ askeleet:["Sopikaa kohde ja kutsukaa osaava ohjaaja", "Tutustukaa havaintojen tallentamiseen", "Havainnoikaa lajeja ja elinympäristöjä", "Tallentakaa havainnot ja tarkistakaa tunnistuksia"],
+ pieni:"Tallentakaa yhdessä muutama havainto",
+ tarvitsette:["Ohjaaja", "puhelin tai yhteinen laite", "sovellus"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Roihuvuori-Seura ry",
+ alt:"Lajihavainto maassa ja iNaturalist-sovelluksen tunnus"},
+{id:"pihakartoitus", n:30, teema:"luon", otsikko:"Taloyhtiöiden pihojen monimuotoisuuskartoitus",
+ karki:"Pihan luontoarvot näkyviksi ja ideoita monimuotoisuuden vahvistamiseen",
+ kuvaus:"Kevyt kartoitus auttaa tunnistamaan pihan luontoarvot ja kehittämiskohteet. Taloyhtiö saa ehdotuksia esimerkiksi niityistä, lahopuusta ja pölyttäjäkasveista.",
+ askeleet:["Sopikaa kartoituksesta taloyhtiön kanssa", "Kutsukaa mukaan luonnon asiantuntija", "Havainnoikaa pihan lajeja ja elinympäristöjä", "Kootkaa ehdotukset ja sopikaa jatkotoimista"],
+ pieni:"Kartoittakaa ensin yksi pihan osa",
+ tarvitsette:["Taloyhtiön tuki", "asiantuntija", "karttapohja", "muistiinpanovälineet"],
+ vaiva:2,
+ mitta:["Taloyhtiö"],
+ tekija:"Roihuvuori-Seura ry",
+ alt:"Kukkiva piha ja nurmikko"},
+{id:"sadonkorjuujuhla", n:31, teema:"ruok", otsikko:"Sadonkorjuujuhla",
+ karki:"Jaetaan sadon antimia ja nautitaan yhdessä alkavasta syksystä",
+ kuvaus:"Sadonkorjuujuhlassa jaetaan oman pihan, parvekkeen tai viljelylaatikon antimia. Yhteinen piknik ja maistelu tekevät paikallisen ruoan ja vuodenaikojen rytmin näkyviksi.",
+ askeleet:["Valitkaa aika ja yhteinen juhlapaikka", "Sopikaa, mitä yhteiseen pöytään tuodaan", "Kutsukaa asukkaat ja järjestäkää tarjoilu", "Nauttikaa sadosta ja jakakaa viljelyvinkkejä"],
+ pieni:"Aloittakaa pienestä nyyttikestipöydästä",
+ tarvitsette:["Paikka", "sadon antimet", "tarjoiluastiat"],
+ vaiva:2,
+ mitta:["Naapurusto"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Sadonkorjuupöytä, jossa vihanneksia, omenoita ja auringonkukkia"},
+{id:"kasvulaatikko", n:32, teema:"ruok", otsikko:"Kasvulaatikko",
+ karki:"Viljellään yhdessä ja jaetaan kasvattamisen ilo",
+ kuvaus:"Yhteisessä kasvulaatikossa viljellään yrttejä, vihanneksia tai kukkia. Mukaan voi tulla ilman omaa pihaa tai aiempaa viljelykokemusta.",
+ askeleet:["Sopikaa kasvulaatikolle paikka ja lupa", "Hankkikaa laatikko, multa, taimet ja siemenet", "Istuttakaa yhdessä", "Jakakaa kastelu- ja hoitovuorot, seuratkaa kasvien kasvua ja sopikaa sadon jakamisesta"],
+ pieni:"Kokeilkaa yhtä laatikkoa ja helppoja yrttejä",
+ tarvitsette:["Paikka", "lupa", "laatikko", "multa", "taimet/siemenet", "kasteluvesi"],
+ vaiva:2,
+ mitta:["Naapurusto"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Asukkaita istuttamassa kasvulaatikkoon"},
+{id:"chili-ilta", n:33, teema:"ruok", otsikko:"Chili-ilta",
+ karki:"Maistellaan chilejä, kylvetään siemeniä ja tutustutaan toisiin",
+ kuvaus:"Chili-illassa syödään yhdessä, tutustutaan chileihin ja kylvetään siemeniä. Harrastajan vinkit ja osallistujien kokemukset tuovat uutta opittavaa yhdessäoloon.",
+ askeleet:["Valitkaa paikka, jossa voi syödä yhdessä", "Kutsukaa chilejä tunteva harrastaja", "Hankkikaa maisteltavat ruuat ja kylvötarvikkeet", "Jakakaa vinkkejä ja kokemuksia"],
+ pieni:"Kokeilkaa maistelua ja yhtä kylvöpistettä",
+ tarvitsette:["Tila", "harrastaja", "chilit ja ruuat", "kylvötarvikkeet"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Chilikasvi, jossa on palkoja"},
+{id:"sadevesipuutarha", n:34, teema:"ruok", otsikko:"Sadevesipuutarha",
+ karki:"Sadevesi hyötykäyttöön yhteisessä viljelylaatikossa",
+ kuvaus:"Sadevesi ohjataan rännistä viljelylaatikkoon. Vettä hyödynnetään kastelussa, ja ylimääräinen vesi johdetaan hallitusti pois. Kuivina kausina kastellaan tarvittaessa.",
+ askeleet:["Sopikaa paikka ja toteutus kiinteistön kanssa", "Suunnitelkaa veden ohjaus ja ylivuoto", "Rakentakaa laatikko ja istuttakaa kasvit", "Seuratkaa kosteutta ja kastelkaa tarvittaessa"],
+ pieni:"Testatkaa ensin veden ohjausta",
+ tarvitsette:["Sopiva paikka", "suunnitelma", "laatikko", "kasvit"],
+ vaiva:3,
+ mitta:["Piha"],
+ tekija:"Jalotus ry",
+ alt:"Salaatintaimi istutetaan multaan"},
+{id:"havikkiruokailu", n:35, teema:"ruok", otsikko:"Hävikkiruokailu",
+ karki:"Käyttökelpoisista ylijäämäraaka-aineista syntyy yhteinen ateria",
+ kuvaus:"Hävikkiruokailussa valmistetaan yhteinen ateria käyttökelpoisista ylijäämäraaka-aineista. Samalla opitaan arvostamaan ruokaa ja tutustutaan naapureihin.",
+ askeleet:["Etsikää hävikkiruokaa luovuttava kumppani", "Sopikaa noudosta, säilytyksestä ja turvallisesta käsittelystä", "Suunnitelkaa ateria saatavilla olevista aineksista", "Valmistakaa ja syökää ruoka yhdessä"],
+ pieni:"Valmistakaa pieni hävikkiateria",
+ tarvitsette:["Sopiva tila", "raaka-aineet", "tekijät"],
+ vaiva:2,
+ mitta:["Pienryhmä"],
+ tekija:"Jalotus ry",
+ alt:"Ruokapöytä tiiliseinän vieressä"},
+{id:"vaihtolaatikko", n:36, teema:"jaka", otsikko:"Vaihtolaatikko",
+ karki:"Anna tarpeettomalle tavaralle uusi käyttäjä ja löydä tarvitsemasi",
+ kuvaus:"Vaihtolaatikkoon voi tuoda ehjiä, puhtaita tavaroita ja ottaa tarvitsemiaan. Yhteinen jakamispaikka helpottaa uudelleenkäyttöä arjessa.",
+ askeleet:["Sopikaa laatikolle paikka ja lupa", "Hankkikaa hylly, kaappi tai säänkestävä laatikko", "Kirjoittakaa ohjeet tuotaville tavaroille", "Sopikaa ylläpidosta ja kertokaa asukkaille"],
+ pieni:"Aloittakaa yhdestä hyllystä tai laatikosta",
+ tarvitsette:["Paikka", "hylly tai laatikko", "ohjeet", "ylläpitäjä"],
+ vaiva:1,
+ mitta:["Taloyhtiö", "Naapurusto"],
+ tekija:"Siirtymäkylä Jupperi",
+ alt:"Läpinäkyvä vaihtolaatikko aidassa"},
+{id:"lainaamo", n:37, teema:"jaka", otsikko:"Lainaamo",
+ karki:"Harvoin tarvittavat tavarat yhteiseen käyttöön",
+ kuvaus:"Lainaamossa jaetaan harvoin käytettäviä tavaroita. Tavarat voivat olla yhteisesti hankittuja tai alueen asukkaiden omia, yhteiseen käyttöön tarjoamia välineitä.",
+ askeleet:["Kartoittakaa tarvittavat ja lainattavat tavarat", "Valitkaa lainauslista tai yhteinen lainauspiste", "Sopikaa varauksista, palautuksista ja vastuista", "Nimetkää ylläpitäjä ja kertokaa lainaamosta alueen asukkaille"],
+ pieni:"Aloittakaa muutamasta tavarasta",
+ tarvitsette:["Tavarat", "lainauslista", "säännöt", "ylläpitäjä"],
+ vaiva:3,
+ mitta:["Yhdistys", "Naapurusto"],
+ tekija:"Jalotus ry",
+ alt:"Lainaamon hyllyjä ja säilytyslaatikoita"},
+{id:"itsepalvelukirppis", n:38, teema:"jaka", otsikko:"Itsepalvelukirppis",
+ karki:"Käytetyt tavarat vaihtavat omistajaa yhteisessä myyntipisteessä",
+ kuvaus:"Itsepalvelukirppiksellä tavaroita ostetaan ja myydään ilman jatkuvasti paikalla olevaa myyjää. Selkeät hinnat ja maksuohjeet helpottavat asiointia.",
+ askeleet:["Sopikaa yhteinen tila ja käyttöajat", "Laatikaa säännöt myynnille ja maksamiselle", "Merkitkää tuotteisiin hinta ja maksutiedot", "Sopikaa tilan siisteydestä ja ylläpidosta"],
+ pieni:"Kokeilkaa yhtä myyntihyllyä sovitun ajan",
+ tarvitsette:["Tila", "tuotteet", "maksutapa", "ylläpitäjä"],
+ vaiva:2,
+ mitta:["Yhdistys", "Taloyhtiö"],
+ tekija:"Jalotus ry",
+ alt:"Kirppiksen hyllyjä"},
+{id:"pyoranhuolto", n:39, teema:"arki", otsikko:"Yhteinen pyöränhuoltopäivä",
+ karki:"Pyörät ajokuntoon ja perushuollon taidot jakoon",
+ kuvaus:"Yhteisessä pyöränhuoltopäivässä laitetaan pyöriä ajokuntoon ja opitaan perushuoltoa. Osaavien naapureiden apu voi madaltaa kynnystä oman pyörän huoltamiseen.",
+ askeleet:["Valitkaa paikka ja kutsukaa huolto-osaaja", "Lainatkaa tai hankkikaa huoltovälineet", "Kutsukaa asukkaat pyörineen paikalle", "Opetelkaa perushuoltoa osaajien kanssa"],
+ pieni:"Aloittakaa helpoista huoltotöistä",
+ tarvitsette:["Paikka", "huolto-osaaja", "työvälineet"],
+ vaiva:2,
+ mitta:["Taloyhtiö", "Naapurusto"],
+ tekija:"Espoon kaupunki",
+ alt:"Polkupyörän ketjujen öljyämistä"},
+{id:"itsepalvelukauppa", n:40, teema:"arki", otsikko:"Itsepalvelukauppa",
+ karki:"Yhteisessä kaupassa asioidaan omatoimisesti sovittuina aikoina",
+ kuvaus:"Itsepalvelukaupasta yhteisön jäsenet voivat ostaa tuotteita omatoimisesti. Jalotuksen jäsenkaupassa asioidaan henkilökohtaisella ovikoodilla.",
+ askeleet:["Kartoittakaa kysyntä ja myytävät tuotteet", "Sopikaa tila, kulku ja toiminnan edellytykset", "Järjestäkää maksaminen ja tuotteiden hallinta", "Jakakaa ylläpitovastuut ja asiakasohjeet"],
+ pieni:"Testatkaa pienellä valikoimalla kiinnostus",
+ tarvitsette:["Tila", "kulunhallinta", "maksutapa", "ylläpito"],
+ vaiva:3,
+ mitta:["Yhdistys", "Naapurusto"],
+ tekija:"Jalotus ry",
+ alt:"Itsepalvelukaupan myyntitiski"}
+];
+
+const KESKUSTELE = [
+{id:'luonto',n:5,otsikko:'Luonto',karki:'Mitä kaikkea luontotoiminta voisi olla?',alt:'Pitkospuut vihreässä kosteikossa',
+ aiheet:[['Lähiluonto','Metsät, vedet, pihat ja puistot. Tutustuminen lähiluontoon vahvistaa kiintymystä kotiseutuun.'],['Luontosuhde ja hyvinvointi','Luonnossa oleminen lisää hyvinvointia ja halua huolehtia ympäristöstä.'],['Havainnointi','Tutustutaan lajeihin, vuodenaikoihin ja ympäristön muutoksiin.'],['Monimuotoisuus ja muut lajit','Suojellaan luontoa ja huomioidaan myös eri lajit alueen asukkaina.'],['Luontotaidot','Viljely, sienestys ja luonnonmateriaalien käyttö yhdistävät luontoon ja toisiin ihmisiin.'],['Luontoteot','Talkoot, siivous, vieraslajien torjunta ja paikallinen vaikuttaminen.']],
+ kysymys:'Miten voisitte vahvistaa suhdetta lähiluontoon ja tehdä yhdessä hyvää alueenne luonnolle?'},
+{id:'kestavyys',n:6,otsikko:'Kestävyys',karki:'Miten voisimme elää hyvää elämää planeetan rajoissa?',alt:'Lumpeita lammessa',
+ aiheet:[['Arjen valinnat','Vähennetään päästöjä ja kulutusta ruokailussa, liikkumisessa, asumisessa ja energiankäytössä.'],['Korjaaminen ja uudelleenkäyttö','Pidetään tavarat ja materiaalit käytössä pidempään.'],['Lainaaminen ja jakaminen','Kaikkea ei tarvitse omistaa itse. Lainataan tavaroita ja käytetään yhteisiä tiloja ja lähipalveluita.'],['Ruoka ja viljely','Suositaan lähi- ja kasvisruokaa, vähennetään hävikkiä, kokataan ja viljellään yhdessä.'],['Taitojen jakaminen','Opitaan toisilta ja jaetaan kestävää arkea helpottavia taitoja.'],['Omavaraisuutta, resilienssiä ja varautumista','Paikalliset resurssit, arjen taidot ja naapuriapu vahvistavat kykyä pärjätä ja sopeutua muutoksiin.']],
+ kysymys:'Miten voisitte tehdä kestävästä arjesta omassa naapurustossa helpompaa, houkuttelevampaa ja yhteisöllisempää?'},
+{id:'yhteisollisyys',n:7,otsikko:'Yhteisöllisyys',karki:'Mikä tuo ihmiset yhteen?',alt:'Ihmisiä kävelemässä metsäpolulla',
+ aiheet:[['Kohtaamiset lisäävät hyvinvointia','Tutut kasvot ja yhteinen tekeminen vahvistavat yhteenkuuluvuutta ja ehkäisevät yksinäisyyttä.'],['Oma naapurusto tulee tärkeäksi','Kun naapurusto tuntuu omalta, siitä halutaan huolehtia ja sen kehittämiseen osallistua.'],['Mukaan monella tavalla','Tarjotaan helppoja ja joustavia tapoja osallistua eri elämäntilanteissa.'],['Erilaisuus on yhteisön voimavara','Kaikenikäiset ja eri taustoista tulevat ovat tervetulleita omana itsenään.'],['Yhdessä voidaan vaikuttaa','Jaetaan kokemuksia, ideoita ja toiveita oman naapuruston kehittämiseksi.'],['Naapurit auttavat toisiaan','Avun pyytäminen ja tarjoaminen vahvistavat luottamusta ja helpottavat arkea.']],
+ kysymys:'Miten voisitte helpottaa kohtaamisia, osallistumista ja yhteistä vaikuttamista naapurustossanne?'},
+{id:'paljon-hyvaa',n:8,otsikko:'Paljon hyvää tapahtuu jo',laji:'Vahvuudet',alt:'Puistotapahtuma nurmikolla',
+ karki:'Yhdistyksissä on vahva pohja luonto-, kestävyys- ja yhteisöllisyystoiminnalle.',ingressi:'Asukas- ja paikallisyhdistysten vahvuuksia ovat:',
+ aiheet:[['Paikallistieto','Tunnetaan alueen ihmiset, paikat ja tärkeät kysymykset.'],['Yhteisöt ja luottamus','Tuodaan ihmisiä yhteen ja luodaan kohtaamisia.'],['Konkreettinen tekeminen','Talkoot, tapahtumat, retket, viljely, jakaminen, korjaaminen ja paikallinen vaikuttaminen.'],['Kyky saada ihmiset liikkeelle','Yhteinen metsä, järvi, puisto tai muu paikallinen asia voi synnyttää toimintaa.']],
+ kysymys:'Mitä sellaista te jo teette, jonka arvoa ette ehkä itse huomaa?'},
+{id:'ketka-mukaan',n:9,otsikko:'Ketkä löytävät mukaan?',laji:'Haaste',alt:'Kädet istuttamassa taimia kasvulaatikkoon',
+ karki:'Naapurustot muuttuvat, mutta yhdistystoiminta ei aina tavoita kaikkia.',ingressi:'Mukaan kaivataan erityisesti:',
+ lista:['Nuoria ja nuoria aikuisia','Työikäisiä ja lapsiperheitä','Uusia asukkaita','Eri kieli- ja kulttuuritaustaisia ihmisiä'],
+ loppu:'Kohtaamisille ja yhteiselle tekemiselle on tarvetta, mutta osallistumisen tavat muuttuvat. Kaikille ei sovi samanlainen tapa olla mukana.',
+ kysymys:'Ketkä löytävät toimintaanne helposti mukaan ja keitä ette tällä hetkellä tavoita?'},
+{id:'tekijoita-tarvitaan',n:10,otsikko:'Osallistujia on, mutta tekijöitä tarvitaan',laji:'Haaste',alt:'Kasvulaatikon rakentamista talkoissa',
+ karki:'Tapahtumiin saadaan osallistujia, mutta tekijöitä on vaikeampi löytää.',
+ aiheet:[['Vastuu kasautuu','Toiminta nojaa usein pieneen aktiivijoukkoon.'],['Sitoutumisen tavat muuttuvat','Yksittäiseen tehtävään on helpompi tarttua kuin sitoutua pitkäksi aikaa.'],['Tekemään myös ilman hallituspaikkaa','Toimintaan tarvitaan tapoja auttaa ja vaikuttaa myös hallituksen ulkopuolella.'],['Pienikin apu on arvokasta','Myös satunnainen apu tai oman idean toteuttaminen voi olla tärkeä panos.']],
+ kysymys:'Millaisia pieniä tehtäviä voisitte tarjota heille, jotka eivät halua sitoutua pitkäksi aikaa?'},
+{id:'resurssit',n:11,otsikko:'Toiminta tarvitsee aikaa, resursseja ja tilaa',laji:'Haaste',alt:'Sadonkorjuupöytä puistossa',karki:'',
+ aiheet:[['Aika ja tekijät','Vapaaehtoisten aika on rajallista. Luonto-, kestävyys- ja yhteisöllisyystoimintaa tehdään yhdistyksen muiden tehtävien rinnalla.'],['Rahoitus ja käytännön tuki','Kaikilla ei ole tietoa rahoituksesta tai aikaa hakea sitä. Rahoitusta on joskus saatavilla, mutta sitä ei välttämättä käytetä vastuuvetäjien palkkioihin tai uusien aloitteiden mahdollistamiseen.'],['Tilat kohtaamiselle','Kaikilla yhdistyksillä ei ole omaa tilaa, ja tilojen ylläpito voi olla kallista.'],['Vapaaehtoistoiminnan koordinointi','Vapaaehtoisten koordinointi ja vetovastuut tarvitsevat aikaa, osaamista ja käytännön tukea.']],
+ kysymys:'Minkä puute rajoittaa toimintaanne eniten juuri nyt: ajan, tekijöiden, rahoituksen vai tilojen?'},
+{id:'yhteistyo',n:12,otsikko:'Yhteistyö vahvistaa paikallista toimintaa',laji:'Mahdollisuus',alt:'Puutarhakäsineet ja multaa',
+ karki:'Paikallinen toiminta vahvistuu, kun osaamista, ihmisiä ja resursseja yhdistetään.',
+ aiheet:[['Yhteistyö vahvistaa','Osa yhdistyksistä toimii verkostoissa, osa pääasiassa omalla alueellaan.'],['Arki yhdistää aluerajat','Yhteinen metsä, järvi, koulu tai palvelu voi yhdistää useita naapurustoja.'],['Yhdistyksillä on paikallistietoa','Ne tuntevat alueensa ihmiset, paikat ja tärkeät kysymykset.'],['Kumppanit täydentävät voimavaroja','Kaupunki ja muut toimijat voivat tuoda tiloja, osaamista, rahoitusta ja uusia yhteyksiä.']],
+ kysymys:'Kenen kanssa voisitte yhdistää voimavaroja? Mitä te voisitte tarjota ja mitä kumppani voisi tuoda mukaan?'}
+];
+
+const KEHITA = [
+{id:'polku',n:13,otsikko:'Kehittämisen polku',laji:'Polku',karki:'Missä vaiheessa olette juuri nyt?',ingressi:'Tunnistakaa oma tilanteenne ja valitkaa siitä seuraava mahdollinen askel.',alt:'Ihmisiä puistossa nurmikolla',
+ vaiheet:[['Tunnista','Tunnistakaa oman naapurustonne voimavarat.','Yhdistäkää toimintaan luonto, kestävyys ja yhteisöllisyys. Mitä teillä jo on, jonka varaan voi rakentaa?','#/kortti/voimavarat','Kartoittakaa voimavarat'],['Kokeile','Tehkää pieni kokeilu.','Älkää suunnitelko kaikkea valmiiksi. Kokeile jotakin riittävän pientä, jotta saatte selville, toimiiko idea käytännössä.','#/kortti/kokeilu','Suunnitelkaa kokeilu'],['Opi','Oppikaa, muokatkaa ja vahvistakaa.','Mitä tapahtui? Mikä toimi? Mitä kannattaa muuttaa? Mikä voisi jatkua?','#/kortti/arviointi','Arvioikaa kokeilu'],['Verkostoidu','Tarttukaa mahdollisuuksiin ja rakentakaa verkostoa.','Mitä ympärillä tapahtuu? Kenen kanssa tekeminen olisi helpompaa tai vaikuttavampaa?','#/kehita/tarinat','Lukekaa neljä tarinaa']]},
+{id:'voimavarat',n:14,otsikko:'Löydä naapurustosi voimavarat',laji:'Askel 1: Tunnista',alt:'Taimia täynnä oleva kottikärry',neli:true,
+ karki:'Tunnistakaa jokaisesta ruudusta vähintään yksi voimavara, jonka varaan rakentaa luonto, kestävyys ja yhteisöllisyystoimintaa.',
+ kentat:[['Ihmiset','Kuka voisi innostua tai auttaa?','asukas · lapsi · nuori · naapuri · osaaja · aktiivi · uusi tulija'],['Paikat & luonto','Missä voisi tapahtua jotain?','metsä · järvi · puisto · piha · kirjasto · koulu · yhdistystila'],['Tekeminen & osaaminen','Mitä jo tehdään tai osataan?','talkoot · juhlat · retket · viljely · korjaaminen · ruoka · taide · viestintä'],['Yhteydet & ideat','Mihin voisi tarttua juuri nyt?','toinen yhdistys · kaupunki · koulu · yritys · vapaa tila · ajankohtainen kysymys · paikallinen muutos']]},
+{id:'kokeilu',n:15,otsikko:'Tee pieni kokeilu',laji:'Askel 2: Kokeile',alt:'Luonnonmateriaaleja korissa nurmikolla',
+ karki:'Kokeilulla testaatte pienesti, voisiko idea toimia naapurustossanne. Valitkaa idea korteista tai kehittäkää oma.',ingressi:'Nimetkää kokeilu ja suunnitelkaa sitä yhdessä alla olevien kysymysten avulla.',
+ kentat:[['Kokeilun nimi','',''],['Mitä haluamme muuttaa tai vahvistaa alueellamme?','',''],['Millainen pieni kokeilu voisi auttaa?','',''],['Missä kokeilu tapahtuisi?','',''],['Ketkä voisivat tulla mukaan?','',''],['Mikä olisi pienin ensimmäinen askel?','',''],['Mistä huomaisimme kokeilun onnistuneen?','',''],['Mitä tukea tarvitsemme ja mikä voisi olla hankalaa?','','']]},
+{id:'arviointi',n:16,otsikko:'Arvioinnin muistilista',laji:'Askel 3: Opi',alt:'Pahvisia sanalappuja pöydällä',
+ karki:'Pysähtykää arvioimaan, muuttuiko jokin ihmisissä, arjessa, yhteisössä tai ympäristössä?',
+ kentat:[['Luonto','Mitä muuttui suhteessa lähiluontoon? Vahvistuiko ihmisten luontosuhde, luonnon tuntemus tai halu pitää paikasta huolta? Syntyikö jotakin konkreettista hyvää luonnon monimuotoisuudelle tai muille lajeille?',''],['Kestävyys','Opittiinko, kokeiltiinko tai kehitettiinkö kestävän arjen ratkaisuja? Muuttuiko ihmisten ajattelu, valinnat tai käyttäytyminen? Näkyvätkö kestävän arjen teot ja valinnat nyt uudella tavalla naapurustossa?',''],['Yhteisöllisyys','Syntyikö uusia kohtaamisia, yhteyksiä tai kuulumisen tunnetta? Löysivätkö mukaan myös uudet tai erilaiset ihmiset, ja syntyikö uusia tapoja osallistua? Siirtyikö joku osallistujasta tekijäksi, ideoijaksi tai vaikuttajaksi – tai vahvistuiko yhteinen kyky vaikuttaa naapuruston tulevaisuuteen?','']]},
+{id:'planetaarinen-puutarha',n:17,otsikko:'Planetaarisen puutarhan kenttäasema',laji:'Askel 4: Verkostoidu',alt:'Metsäinen puutarha-alue',
+ karki:'Otaniemen lukion opintojaksolta lähdettiin rakentamaan Bemböleen paikkaa, jossa kestävää tulevaisuutta harjoitellaan tekemällä.',
+ mahdollisuus:'Konkreettinen paikka ja tekeminen alkoivat tuoda yhteen nuoria, koulua, tutkimusta, järjestöjä, kaupunkia ja erilaisia osaajia. Verkosto kasvoi vähitellen kohtaamisista, yhteisestä tekemisestä ja sattumista.',
+ resepti:'Verkosto syntyy, kun paikka, ihmiset ja erilainen osaaminen tuodaan yhteen konkreettisen tekemisen äärelle – ja yhteisestä tekemisestä avautuu uusia mahdollisuuksia.',
+ vinkit:['Käykää katsomassa, mitä muut tekevät','Löytäkää yhteistyölle konkreettinen tekeminen','Antakaa verkostolle aikaa kasvaa']},
+{id:'olari-seura',n:18,otsikko:'Olari-seura ry',laji:'Askel 4: Verkostoidu',alt:'Viherkasveja sisätilassa',
+ karki:'Olarin olohuoneessa Olari-seura on ollut aktiivinen kokoaja, mahdollistaja ja pitkäjänteinen paikallinen vaikuttaja – ei vain toiminnan järjestäjä.',
+ mahdollisuus:'Olemassa oleva tila ja sen ympärille rakentuva ohjelma loivat paikan, jossa asukkaat, yhdistykset ja muut toimijat voivat kohdata, tuoda omia ideoitaan ja järjestää toimintaa yhdessä.',
+ resepti:'Verkosto vahvistuu, kun paikallinen yhdistys rakentaa yhteyksiä ja edellytyksiä muiden toiminnalle – ja yhteinen paikka kokoaa ihmiset, ideat ja kumppanit yhteen.',
+ vinkit:['Kootkaa toimijoita yhteen ja jakakaa vastuuta','Luokaa muille mahdollisuuksia toteuttaa ideoitaan','Hyödyntäkää olemassa olevia tiloja ja voimavaroja sekä huolehtikaa niistä yhdessä']},
+{id:'traskandan-ystavat',n:19,otsikko:'Träskändan kartanon ystävät ry',laji:'Askel 4: Verkostoidu',alt:'Valkoisia puutarhatuoleja kartanon pihalla',
+ karki:'Träskändan kartanon ystävät perustettiin edistämään kartanon säilyttämistä kaupunkilaisten käyttöön sekä vaalimaan sen historiaa ja Aurora Karamzinin perintöä.',
+ mahdollisuus:'Luonto- ja kulttuuritapahtumat kokoavat yhteen asukkaita, asiantuntijoita ja yhdistyksiä. Kartano puistoineen tarjoaa mahdollisuuksia monenlaiseen yhteistyöhön.',
+ resepti:'Yhteinen tavoite, merkityksellinen paikka ja konkreettinen tekeminen auttavat löytämään kumppaneita ja yhdistämään erilaista osaamista.',
+ vinkit:['Yhteinen tärkeä paikka ja luonnon suojeleminen tuo erilaiset asukkaat ja toimijat yhteen','Tapahtumat toimivat alustana yhteistyölle','Yhdistäkää kulttuuria, historiaa ja luontoa']},
+{id:'siirtymakyla-jupperi',n:20,otsikko:'Siirtymäkylä Jupperi',laji:'Askel 4: Verkostoidu',alt:'Yhteisviljelmän kyltti kasvulaatikossa',
+ karki:'Siirtymäkylä Jupperi käynnistyi asukkaiden kokeiluna leikkipuistossa Espoon ja Vantaan rajalla. Asukastapahtumissa kokeillaan eri tapoja vahvistaa luontosuhdetta, kestävää arkea ja yhteisöllisyyttä. Lapset ovat toiminnassa tärkeä osallistujaryhmä.',
+ mahdollisuus:'Hankkeet avasivat uusia verkostoja ja kokeiluja. Asukasyhdistyksiltä saatiin vertaisoppeja, ja päiväkotiyhteistyö toi toimintaan monilajisuusajattelun, josta syntyi uusi suunta.',
+ resepti:'Hyödyntäkää hankkeita uusien teemojen, kumppanien ja kokeilujen löytämiseen.',
+ vinkit:['Hakeutukaa oppimaan muilta ja löytäkää vertaistoimijat','Käynnistäkää hankkeilla yhteistyötä ja kokeiluja','Antakaa kokeilujen uudistaa toimintaanne']}
+];
+
+/* ===== TOIMINNOT ===== */
+IDEAT.forEach(k=>k.tyyppi='ideoi');KESKUSTELE.forEach(k=>k.tyyppi='keskustele');KEHITA.forEach(k=>k.tyyppi='kehita');
+const KAIKKI=[...KESKUSTELE,...KEHITA,...IDEAT];
+KAIKKI.forEach(k=>k.kuva=k.kuva||'k'+k.n);
+const $=s=>document.querySelector(s), hae=id=>KAIKKI.find(k=>k.id===id);
+const e=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const VARI={keskustele:'lehti',kehita:'hiekka'}, vari=k=>k.teema||VARI[k.tyyppi];
+const nauha=k=>k.teema?TEEMAT[k.teema]:(k.tyyppi==='kehita'?'Kehitä':'Keskustele')+(k.laji?' · '+k.laji:'');
+/* Korttisivut (kortti/<id>.html) luo julkaise.mjs. Niiden ansiosta WhatsApp näyttää kortin oman kuvan. */
+const juuri=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+const osoite=k=>juuri()+'kortti/'+k.id+'.html';
+const muisti={lue(a,o){try{return JSON.parse(localStorage.getItem('lky-'+a))??o}catch{return o}},tallenna(a,v){try{localStorage.setItem('lky-'+a,JSON.stringify(v));return true}catch{return false}}};
+let pakka=muisti.lue('pakka',[]).filter(hae), suod={teema:'',vaiva:'',mitta:'',haku:''}, ajastin;
+const ilmoita=t=>{$('#ilmoitus').textContent=t;clearTimeout(ajastin);ajastin=setTimeout(()=>$('#ilmoitus').textContent='',3500)};
+const pisteet=v=>`<span class="pisteet" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=v?' class="t"':''}></i>`).join('')}</span>`;
+const kortti=(k,poisto)=>`<div class="kortti" style="--c:var(--${vari(k)})"><div class="nauha">${e(nauha(k))}</div><div class="kuva"><img src="kuvat/${k.kuva}.jpg" alt="" loading="lazy"></div><div class="teksti"><h3><a class="linkki" href="#/kortti/${k.id}">${e(k.otsikko)}</a></h3>${k.tyyppi==='kehita'?'':`<p>${e(k.tyyppi==='ideoi'?k.karki:k.kysymys)}</p>`}${k.vaiva?`<div class="alin">${pisteet(k.vaiva)}Vaivannäkö ${k.vaiva}/3</div>`:''}${poisto?`<button class="poista ei-tulosteta" data-poista="${k.id}">Poista pakasta<span class="piilo">: ${e(k.otsikko)}</span></button>`:''}</div></div>`;
+const ruudukko=(l,p)=>`<ul class="ruudukko">${l.map(k=>`<li>${kortti(k,p)}</li>`).join('')}</ul>`;
+const lomake=t=>ASETUKSET.lomake?`<a class="nappi vaalea" href="${e(ASETUKSET.lomake)}" target="_blank" rel="noopener">${t}</a>`:'';
+const osa=(h,l='')=>`<section class="osa ${l}"><div class="sisus">${h}</div></section>`;
+const maara=()=>{$('#maara').textContent=pakka.length?`(${pakka.length})`:''};
+
+/* Etusivun järjestys: teemat vuorotellen, kunkin teeman helpoimmat ensin. Uudet ideat tulevat mukaan itsestään. */
+const virta=()=>{const r=Object.keys(TEEMAT).map(a=>IDEAT.filter(k=>k.teema===a).sort((x,y)=>x.vaiva-y.vaiva)),o=[];while(r.some(x=>x.length))for(const x of r)if(x.length)o.push(x.shift());return o};
+
+const suodattimet=()=>`<div class="suod" id="suodattimet"><div class="sirut" role="group" aria-label="Teema"><button class="siru" data-teema="">Kaikki teemat</button>${Object.entries(TEEMAT).map(([a,n])=>`<button class="siru" style="--c:var(--${a})" data-teema="${a}">${e(n)}</button>`).join('')}</div><div class="kentat"><label>Hae sanalla<input type="search" id="f-haku" autocomplete="off"></label><label>Vaivannäkö<select id="f-vaiva"><option value="">Kaikki</option><option value="1">1/3, helpoin</option><option value="2">2/3</option><option value="3">3/3, eniten työtä</option></select></label><label>Mittakaava<select id="f-mitta"><option value="">Kaikki</option>${[...new Set(IDEAT.flatMap(k=>k.mitta))].sort((a,b)=>a.localeCompare(b,'fi')).map(m=>`<option>${e(m)}</option>`).join('')}</select></label></div></div><div class="tilanne"><p id="f-maara" role="status"></p><button class="nappi vaalea" id="f-tyhjenna" data-nollaa>Tyhjennä valinnat</button></div><div id="f-tulos"></div><button class="nappi kelluva" id="kelluva" data-suodattimiin hidden>Hae ja suodata</button>`;
+const kentat=()=>{for(const a of['haku','vaiva','mitta'])$('#f-'+a).value=suod[a]};
+const kytke=()=>{for(const a of['haku','vaiva','mitta'])$('#f-'+a).oninput=x=>{suod[a]=x.target.value;suodata()};kentat();suodata()};
+/* Kelluva painike näkyy, kun suodattimet ovat vierineet pois näkyvistä mutta ideoita on vielä jäljellä. */
+const kelluva=()=>{const n=$('#kelluva');if(n)n.hidden=$('#suodattimet').getBoundingClientRect().bottom>0||$('#f-tulos').getBoundingClientRect().bottom<innerHeight-90};
+addEventListener('scroll',kelluva,{passive:true});addEventListener('resize',kelluva);
+
+/* Etusivulla ideoiden väliin tulee muita kortteja, kun mitään ei ole rajattu. */
+const ovet=()=>`<div class="ovet valissa"><a class="ovi" style="--c:var(--persikka)" href="#/ideat"><h2>Tarvitsemme idean</h2><p>Mikä sopisi teille, olisi helppo kokeilla ja innostaisi muita mukaan?</p></a><a class="ovi" style="--c:var(--hiekka)" href="#/kehita"><h2>Kehitämme nykyistä toimintaa</h2><p>Valitkaa tuttu tapahtuma, kerho tai muu toiminta ja vahvistakaa sitä Kehitä-korttien avulla.</p></a><a class="ovi" style="--c:var(--lehti)" href="#/keskustele"><h2>Emme tiedä, mistä aloittaa</h2><p>Aloittakaa Keskustele-kortista ja pohtikaa, missä vaiheessa olette.</p></a></div>`;
+const keskustelunosto=k=>`<div class="kysymys valissa"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p><div class="napit"><a class="nappi vaalea" href="#/kortti/${k.id}">Avaa keskustelukortti</a></div></div>`;
+
+const SIVUT={
+ ''(){return['',`<section class="osa tumma"><div class="sisus alku"><div><h1 tabindex="-1">Mitä tehtäisiin yhdessä?</h1><p>${IDEAT.length} naapurustoissa toteutettua ideaa. Valitse yksi, jaa se naapureille ja kokeilkaa pienesti.</p><div class="napit"><button class="nappi" data-nosta>Nosta kortti</button><button class="nappi" data-suodattimiin>Selaa ideoita</button></div></div><div class="viuhka">${['siivoustalkoot','pyoranhuolto','sadonkorjuujuhla'].map(i=>`<div>${kortti(hae(i))}</div>`).join('')}</div></div></section>`
+ +osa(`<h2>Ideoita naapurustoista</h2>${suodattimet()}`,'vaalea-tausta')
+ +(ASETUKSET.lomake?osa(`<h2>Kokeilitteko jo jotakin?</h2><p>Kertokaa, mitä teitte ja mitä opitte. Voitte myös ehdottaa uutta ideaa.</p><div class="napit">${lomake('Kerro kokeilusta tai ideasta')}</div>`):''),kytke]},
+ ideat(){return['Ideat',osa(`<h1 tabindex="-1">Ideat</h1>${suodattimet()}`,'vaalea-tausta'),kytke]},
+ keskustele(){return['Keskustele',osa(`<h1 tabindex="-1">Keskustele</h1><p class="karki teksti-p">Keskustele-kortit auttavat yhdistyksiä tarkastelemaan omaa toimintaa uudella tavalla.</p>${ruudukko(KESKUSTELE)}`)]},
+ kehita(a){const p=hae('polku');return['Kehitä',osa(`<h1 tabindex="-1">${p.otsikko}</h1><p class="karki">${p.karki}</p><p style="margin-top:8px">${p.ingressi}</p><ol class="polku">${p.vaiheet.map((v,i)=>`<li><h2 style="font-size:23px">${i+1}. ${v[0]}</h2><p><b>${v[1]}</b></p><p>${v[2]}</p><a href="${v[3]}">${v[4]}</a></li>`).join('')}</ol><div class="napit"><button class="nappi" data-jaa="polku">Jaa polku</button></div>`)+osa(`<h2 id="tarinat" tabindex="-1">Miten muut ovat verkostoituneet</h2>${ruudukko(KEHITA.filter(k=>k.vinkit))}`),()=>{if(a==='tarinat'){$('#tarinat').scrollIntoView();$('#tarinat').focus({preventScroll:true});return true}}]},
+ pakka(a){const jaettu=a?[...new Set(a.split(','))].map(hae).filter(Boolean):null, l=jaettu||pakka.map(hae);
+  if(!l.length)return['Oma pakka',osa(`<h1 tabindex="-1">Oma pakka</h1><p class="karki">Pakka on vielä tyhjä.</p><p style="margin-top:8px">Avaa kortti ja valitse "Lisää pakkaan". Voit jakaa valitut kortit linkkinä vaikka kokouskutsussa.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)];
+  return[jaettu?'Jaettu pakka':'Oma pakka',osa(`<h1 tabindex="-1">${jaettu?'Sinulle jaettu pakka':'Oma pakka'}</h1><p class="karki">${l.length===1?'1 kortti':l.length+' korttia'}</p><div class="napit">${jaettu?`<button class="nappi" data-ota="${l.map(k=>k.id).join()}">Lisää omaan pakkaan</button>`:'<button class="nappi" data-jaapakka>Jaa pakka linkkinä</button>'}<button class="nappi vaalea" data-tulosta>Tulosta</button></div>${ruudukko(l,!jaettu)}`)]},
+ tietoa(){return['Tietoa',osa(`<div class="teksti-p"><h1 tabindex="-1">Tietoa pakasta</h1><p>Korttipakka auttaa yhdistyksiä vahvistamaan lähiluontoa, kestävää arkea ja yhteisöllisyyttä. Pakkaa voi käyttää yksin tai yhdessä, yhdistyksen kokouksissa, toiminnan suunnittelussa ja ideoinnissa sekä asukasilloissa tai yhteistyössä.</p><div class="napit"><a class="nappi" href="${ASETUKSET.lataus}" target="_blank" rel="noopener">Lataa painettava pakka</a><a class="nappi vaalea" href="${ASETUKSET.blogi}" target="_blank" rel="noopener">Siirtymäkylän blogi</a></div>
+ <h2>Miksi luonto, kestävyys ja yhteisöllisyys?</h2><p>Paikallisyhdistysten toiminta tapahtuu siellä, missä ihmisten arki, yhteinen naapurusto ja lähiluonto kohtaavat. Sama toiminta voi yhtä aikaa vahvistaa suhdetta lähiluontoon, tehdä kestävästä arjesta helpompaa ja rakentaa yhteisöllisyyttä.</p>
+ <h2>Mistä lisää tukea?</h2><ul class="lista"><li>alueen asukas-, kaupunginosa- tai omakotiyhdistyksestä</li><li>naapuruston muista aktiivisista toimijoista</li><li>kaupungin asukasosallisuuden, ympäristön tai kulttuurin palveluista ja avustuksista</li><li>kirjastoista, asukastiloista ja yhteisötiloista</li><li>järjestöistä, oppilaitoksista ja paikallisista yrityksistä</li></ul>
+ <h2>Tekijät</h2><p>Korttipakka syntyi osana Siirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hanketta, jossa tutkittiin asukasyhdistysten toimintaa ja yhteiskehitettiin kokeiluja luonto- ja kestävyysteemoissa. Hanke on osa Kestävä ja luonnonläheinen Espoo -ohjelmaa. Lisäksi mukana olivat Jalotus ja kansainvälinen siirtymäliike Transition Network. Hankkeen toteutti Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane.</p><p>Korttipakan konsepti ja sisällöt: Anni Leppänen ja Maija Tiensuu. Taitto: Maija Tiensuu. Kiitos kaikille yhdistyksille, jotka osallistuivat hankkeeseen ja pakan kehittämiseen!</p><p>Korttipakkaa saa jakaa ja jatkokehittää avoimesti lisenssin CC BY 4.0 mukaisesti.</p>
+ <h2>Tietosuoja</h2><p>Sivu ei käytä evästeitä eikä kävijäseurantaa. Oma pakka ja muistiinpanot tallentuvat vain tämän laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot. Sivu on GitHub Pages -palvelussa, joka voi kirjata kävijöiden IP-osoitteita tietoturvan vuoksi.</p></div>`)]},
+ kortti(id){const k=hae(id);if(!k)return SIVUT.puuttuu();if(id==='polku')return SIVUT.kehita();
+  const paluu=k.tyyppi==='ideoi'?['#/ideat','Kaikki ideat']:k.tyyppi==='kehita'?['#/kehita','Kehittämisen polku']:['#/keskustele','Kaikki keskustelukortit'];
+  const pk=`<button class="nappi vaalea" data-pakkaan="${k.id}" aria-pressed="${pakka.includes(k.id)}">${pakka.includes(k.id)?'Pakassa, poista':'Lisää pakkaan'}</button>`;
+  let s=`<h1 tabindex="-1">${e(k.otsikko)}</h1>${k.karki?`<p class="karki">${e(k.karki)}</p>`:''}`;
+  const jaa=`<button class="nappi" data-jaa="${k.id}">Jaa kortti</button>`;
+  if(k.tyyppi==='ideoi')s+=`<div class="napit">${jaa}${pk}</div><p style="margin-top:22px">${e(k.kuvaus)}</p><h2>Näin pääsette alkuun</h2><ol class="askeleet">${k.askeleet.map(a=>`<li>${e(a)}</li>`).join('')}</ol><p class="pieni"><b>Kokeilkaa ensin pienesti</b>${e(k.pieni)}</p><h2>Tarvitsette</h2><ul class="lista">${k.tarvitsette.map(a=>`<li>${e(a)}</li>`).join('')}</ul><dl class="tiedot"><div><dt>Vaivannäkö</dt><dd>${pisteet(k.vaiva)}${k.vaiva}/3</dd></div><div><dt>Mittakaava</dt><dd>${e(k.mitta.join(', '))}</dd></div><div><dt>Idean toteuttaja</dt><dd>${e(k.tekija)}</dd></div></dl><div class="napit"><a class="nappi vaalea" href="#/kortti/kokeilu">Suunnitelkaa kokeilu</a>${lomake('Kerro, miten kokeilitte')}</div>`;
+  else if(k.tyyppi==='keskustele')s+=`<div class="kysymys"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p></div><div class="napit"><button class="nappi" data-nakyma="${k.id}">Näytä koko ruudulla</button>${jaa.replace('nappi','nappi vaalea')}${pk}</div><div class="aiheet" style="margin-top:26px">${k.ingressi?`<p>${e(k.ingressi)}</p>`:''}${(k.aiheet||[]).map(a=>`<h3>${e(a[0])}</h3><p>${e(a[1])}</p>`).join('')}${k.lista?`<ul class="lista">${k.lista.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`:''}${k.loppu?`<p style="margin-top:14px">${e(k.loppu)}</p>`:''}</div><h2><label for="m0">Muistiinpanot</label></h2><textarea id="m0" data-muisti="${k.id}-0"></textarea><p class="huom ei-tulosteta">Muistiinpanot tallentuvat vain tämän laitteen selaimeen.</p>`;
+  else if(k.vinkit)s+=`<div class="napit">${jaa}${pk}</div><h2>Mahdollisuus</h2><p>${e(k.mahdollisuus)}</p><h2>Verkostoresepti</h2><p class="pieni" style="margin-top:0">${e(k.resepti)}</p><h2>Vinkit omaan toimintaan</h2><ul class="lista">${k.vinkit.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`;
+  const alku=`<a class="takaisin" href="${paluu[0]}">${paluu[1]}</a>`;
+  if(k.kentat)return[k.otsikko,osa(`${alku}${s}${k.ingressi?`<p style="margin-top:8px">${e(k.ingressi)}</p>`:''}<div class="pohja${k.neli?' neli':''}">${k.kentat.map((f,i)=>`<label>${e(f[0])}${f[1]?`<small>${e(f[1])}</small>`:''}${f[2]?`<small>${e(f[2])}</small>`:''}<textarea rows="2" data-muisti="${k.id}-${i}"></textarea></label>`).join('')}</div><p class="huom ei-tulosteta">Vastaukset tallentuvat vain tämän laitteen selaimeen. Muut näkevät ne vasta, kun jaat ne.</p><div class="napit"><button class="nappi" data-vastaukset="${k.id}">Jaa vastaukset</button><button class="nappi vaalea" data-tulosta>Tulosta</button><button class="nappi vaalea" data-jaa="${k.id}">Jaa kortti</button>${pk}<button class="nappi vaalea" data-tyhjenna="${k.id}">Tyhjennä</button></div>`)];
+  const muut=k.tyyppi==='ideoi'?IDEAT.filter(x=>x.teema===k.teema&&x!==k).slice(0,4):[];
+  return[k.otsikko,osa(`${alku}<div class="sivu"><div class="kortti" style="--c:var(--${vari(k)});height:auto"><div class="nauha">${e(nauha(k))}</div><div class="kuva"><img src="kuvat/iso/${k.kuva}.jpg" alt="${e(k.alt)}"></div></div><div>${s}</div></div>`)+(muut.length?`<div class="ei-tulosteta" style="background:#eef2e9">${osa(`<h2>Lisää samasta teemasta</h2>${ruudukko(muut)}`)}</div>`:'')]},
+ puuttuu(){return['Sivua ei löytynyt',osa(`<h1 tabindex="-1">Sivua ei löytynyt</h1><p class="karki">Kortti on voitu poistaa tai linkki on katkennut.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)]}
+};
+
+function suodata(){
+ const h=suod.haku.trim().toLowerCase(), rajattu=!!(suod.teema||suod.vaiva||suod.mitta||h), etusivu=!location.hash.slice(2), l=virta().filter(k=>(!suod.teema||k.teema===suod.teema)&&(!suod.vaiva||k.vaiva==suod.vaiva)&&(!suod.mitta||k.mitta.includes(suod.mitta))&&(!h||[k.otsikko,k.karki,k.kuvaus,k.tekija,TEEMAT[k.teema],...k.askeleet,...k.tarvitsette].join(' ').toLowerCase().includes(h)));
+ document.querySelectorAll('[data-teema]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.teema===suod.teema));
+ $('#f-maara').textContent=l.length===1?'1 idea':l.length+' ideaa';
+ $('#f-tulos').innerHTML=etusivu&&!rajattu?ruudukko(l.slice(0,8))+ovet()+ruudukko(l.slice(8,16))+keskustelunosto(hae('paljon-hyvaa'))+ruudukko(l.slice(16)):l.length?ruudukko(l):`<p>Näillä valinnoilla ei löytynyt ideoita.</p><div class="napit"><button class="nappi" data-nollaa>Näytä kaikki ideat</button></div>`;
+ $('#f-tyhjenna').hidden=!rajattu||!l.length;
+ kelluva();
+}
+const venyta=t=>{t.style.height='auto';t.style.height=Math.max(84,t.scrollHeight+4)+'px'};
+/* Selauskohta muistetaan, jotta kortista palataan samaan paikkaan. */
+history.scrollRestoration='manual';
+const kohdat={};let avain=null,edellinen='';
+function nayta(){
+ if(location.hash&&!location.hash.startsWith('#/'))return;
+ if(avain)kohdat[avain]=scrollY;
+ const alku=!avain,lahto=edellinen;edellinen=location.hash;
+ avain=history.state?.lky;if(!avain){avain=Date.now()+'-'+Math.random();history.replaceState({lky:avain},'')}
+ const paluukohta=kohdat[avain];
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+ let osat=location.hash.slice(2).split('/');try{osat=osat.map(decodeURIComponent)}catch{}
+ const [s,a]=osat, f=Object.hasOwn(SIVUT,s)?SIVUT[s]:SIVUT.puuttuu, [nimi,html,jalkeen]=f(a);
+ $('#sisalto').innerHTML=html;
+ document.title=(nimi?nimi+' – ':'')+'Luonto, kestävyys ja yhteisöllisyys';
+ const k=s==='kortti'&&hae(a), aktiivinen=k?{ideoi:'ideat',keskustele:'keskustele',kehita:'kehita'}[k.tyyppi]:s;
+ document.querySelectorAll('nav a').forEach(x=>x.getAttribute('href')==='#/'+aktiivinen?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ document.querySelectorAll('[data-muisti]').forEach(t=>{t.value=muisti.lue(t.dataset.muisti,'');venyta(t)});
+ const ohita=jalkeen?.(paluukohta!==undefined);
+ if(paluukohta!==undefined){scrollTo(0,paluukohta);const l=[...document.querySelectorAll('main a')].filter(x=>x.getAttribute('href')===lahto).pop();(l||$('main h1'))?.focus({preventScroll:true})}
+ else if(!ohita&&!alku){scrollTo(0,0);$('main h1')?.focus({preventScroll:true})}
+}
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.muisti){venyta(t);if(!muisti.tallenna(t.dataset.muisti,t.value))ilmoita('Tallennus ei onnistu tässä selaimessa')}});
+
+/* Jakaminen */
+let jaettava=null, piirto=0;
+const kopioi=async t=>{try{await navigator.clipboard.writeText(t);ilmoita('Kopioitu')}catch{prompt('Kopioi teksti:',t)}};
+async function jaaTeksti(otsikko,teksti){if(navigator.share){try{await navigator.share({title:otsikko,text:teksti});return}catch(x){if(x.name==='AbortError')return}}kopioi(teksti)}
+function rivita(c,t,lev){const r=[];let n='';for(const s of t.split(' ')){const u=n?n+' '+s:s;if(n&&c.measureText(u).width>lev){r.push(n);n=s}else n=u}return[...r,n]}
+async function piirra(){
+ const k=jaettava,no=++piirto,H=+$('#muoto').value,W=1080,R=72,kysy=k.tyyppi==='keskustele';
+ const kuva=new Image();kuva.src=`kuvat/iso/${k.kuva}.jpg`;
+ await Promise.all([kuva.decode(),document.fonts.load('800 60px Nunito'),document.fonts.load('600 40px Nunito')]).catch(()=>{});
+ if(no!==piirto)return;
+ const kg=$('#kangas');kg.width=W;kg.height=H;const c=kg.getContext('2d'),tv=getComputedStyle(document.documentElement);
+ const iso=kysy?k.kysymys:k.otsikko, alla=kysy?'':k.karki;let koko=kysy?64:86,o,a;
+ for(;;koko-=4){c.font=`800 ${koko}px Nunito`;o=rivita(c,iso,W-2*R);if((o.length<=(kysy?6:3)&&o.every(r=>c.measureText(r).width<=W-2*R))||koko<=40)break}
+ c.font='600 40px Nunito';a=alla?rivita(c,alla,W-2*R):[];if(a.length>5){a=a.slice(0,5);a[4]=a[4].replace(/[\s.,]*\S*$/,'')+' …'}
+ const lohko=R+34+34+o.length*koko*1.1+(a.length?20+a.length*52:0)+40+36*(k.tekija?2:1)+R-20,ky=H-lohko;
+ c.fillStyle=tv.getPropertyValue('--'+vari(k)).trim();c.fillRect(0,0,W,H);
+ if(kuva.naturalWidth){const m=Math.max(W/kuva.naturalWidth,ky/kuva.naturalHeight),b=kuva.naturalWidth*m,h=kuva.naturalHeight*m;c.save();c.beginPath();c.rect(0,0,W,ky);c.clip();c.drawImage(kuva,(W-b)/2,(ky-h)/2,b,h);c.restore()}
+ c.fillStyle='#16300f';c.textBaseline='top';let y=ky+R-14;
+ c.font='700 32px Nunito';c.fillText(kysy?'Keskustelkaa':nauha(k),R,y);y+=58;
+ c.font=`800 ${koko}px Nunito`;for(const r of o){c.fillText(r,R,y);y+=koko*1.1}
+ if(a.length){y+=16;c.font='600 40px Nunito';for(const r of a){c.fillText(r,R,y);y+=52}}
+ y+=28;c.font='600 27px Nunito';if(k.tekija){c.fillText(rivita(c,'Idean toteuttaja: '+k.tekija,W-2*R)[0],R,y);y+=36}
+ const s=location.protocol.startsWith('http')?location.host+location.pathname.replace(/(index\.html)?$/,'').replace(/\/$/,''):'';
+ c.fillText((s?s+'  ·  ':'')+'Korttipakka CC BY 4.0',R,y);
+}
+function avaaJako(k){
+ jaettava=k;$('#jako-o').textContent='Jaa: '+k.otsikko;$('#kangas').setAttribute('aria-label','Jaettava kuva: '+k.otsikko);
+ const l=osoite(k);
+ $('#viesti').value=k.tyyppi==='ideoi'?`Hei naapurit! Kokeiltaisiinko tätä meillä: ${k.otsikko}. ${k.karki.replace(/\.?$/,'.')} Kuka lähtisi mukaan?\n${l}`:k.tyyppi==='keskustele'?`Mitä ajattelette? ${k.kysymys}\n${l}`:`Voisiko tästä olla meille apua? ${k.otsikko}\n${l}`;
+ $('#jako').showModal();paivitaWa();piirra();
+}
+const paivitaWa=()=>$('#j-wa').href='https://wa.me/?text='+encodeURIComponent($('#viesti').value);
+$('#viesti').oninput=paivitaWa;$('#muoto').onchange=piirra;$('#j-sulje').onclick=()=>$('#jako').close();$('#j-kopioi').onclick=()=>kopioi($('#viesti').value);
+const kuvatiedosto=()=>new Promise((ok,ei)=>{try{$('#kangas').toBlob(b=>b?ok(new File([b],jaettava.id+'.jpg',{type:'image/jpeg'})):ei(),'image/jpeg',.9)}catch(x){ei(x)}});
+async function lataa(){try{const a=document.createElement('a'),u=URL.createObjectURL(await kuvatiedosto());a.href=u;a.download=jaettava.id+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);ilmoita('Kuva ladattu')}catch{ilmoita('Kuvan tallennus toimii vasta julkaistulla sivulla')}}
+$('#j-lataa').onclick=lataa;
+$('#j-kuva').onclick=async()=>{let f;try{f=await kuvatiedosto()}catch{return ilmoita('Kuvan jakaminen toimii vasta julkaistulla sivulla')}
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:$('#viesti').value})}catch(x){if(x.name!=='AbortError')lataa()}}else lataa()};
+
+/* Koko ruudun kysymys */
+let nro=0;const kysymys=()=>{const k=KESKUSTELE[nro];$('#n-otsikko').textContent=k.otsikko;$('#n-kysymys').textContent=k.kysymys};
+$('#n-seur').onclick=()=>{nro=(nro+1)%KESKUSTELE.length;kysymys()};$('#n-sulje').onclick=()=>$('#nakyma').close();
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if('nosta'in d)location.hash='#/kortti/'+IDEAT[Math.floor(Math.random()*IDEAT.length)].id;
+ else if('teema'in d){suod.teema=d.teema;suodata()}
+ else if('nollaa'in d){suod={teema:'',vaiva:'',mitta:'',haku:''};kentat();suodata();$('#suodattimet button').focus({preventScroll:true})}
+ else if('suodattimiin'in d){$('#suodattimet').scrollIntoView({block:'start'});$('#suodattimet button').focus({preventScroll:true})}
+ else if(d.jaa)avaaJako(hae(d.jaa));
+ else if(d.pakkaan){const on=pakka.includes(d.pakkaan);pakka=on?pakka.filter(x=>x!==d.pakkaan):[...pakka,d.pakkaan];muisti.tallenna('pakka',pakka);maara();b.textContent=on?'Lisää pakkaan':'Pakassa, poista';b.setAttribute('aria-pressed',!on);ilmoita(on?'Poistettu pakasta':'Lisätty pakkaan')}
+ else if(d.poista){pakka=pakka.filter(x=>x!==d.poista);muisti.tallenna('pakka',pakka);maara();nayta();ilmoita('Poistettu pakasta')}
+ else if(d.ota){pakka=[...new Set([...pakka,...d.ota.split(',')])];muisti.tallenna('pakka',pakka);maara();location.hash='#/pakka';ilmoita('Lisätty omaan pakkaan')}
+ else if('jaapakka'in d)jaaTeksti('Korttipakka',`Katsokaa nämä ennen kokousta: ${pakka.map(i=>hae(i).otsikko).join(', ')}\n${juuri()}#/pakka/${pakka.join(',')}`);
+ else if(d.nakyma){nro=KESKUSTELE.findIndex(k=>k.id===d.nakyma);kysymys();$('#nakyma').showModal()}
+ else if('tulosta'in d)print();
+ else if(d.vastaukset){const k=hae(d.vastaukset),v=k.kentat.map((f,i)=>[f[0],muisti.lue(k.id+'-'+i,'').trim()]).filter(x=>x[1]);v.length?jaaTeksti(k.otsikko,k.otsikko+'\n\n'+v.map(x=>x[0]+'\n'+x[1]).join('\n\n')):ilmoita('Kirjoittakaa ensin jotain')}
+ else if(d.tyhjenna&&confirm('Tyhjennetäänkö kaikki vastaukset tästä työpohjasta?')){hae(d.tyhjenna).kentat.forEach((f,i)=>muisti.tallenna(d.tyhjenna+'-'+i,''));nayta()}
+});
+addEventListener('hashchange',nayta);maara();nayta();
+</script>
+</body>
+</html>
