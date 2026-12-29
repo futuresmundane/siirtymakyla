@@ -96,7 +96,28 @@ textarea{resize:vertical;min-height:84px;line-height:1.45}
 .pohja label{background:var(--hiekka);border-radius:14px;padding:16px;font-weight:800;display:block}.pohja small{display:block;font-size:15px;font-weight:400;line-height:1.4}.pohja textarea{margin-top:10px}
 .huom{font-size:15.5px;margin-top:16px;max-width:65ch}
 .teksti-p{max-width:68ch}.teksti-p p,.teksti-p ul{margin-top:14px}.teksti-p h2{margin-top:34px}
-footer{background:var(--metsa);color:#fff;padding:36px var(--reuna)}footer p{max-width:70ch;margin-top:8px}footer :focus-visible{outline-color:#fff}
+footer{background:var(--metsa);color:white;font-size:16px}
+.kumppanit{background:white;color:var(--metsa);border-top:1px solid var(--lehti);padding:24px var(--reuna);text-align:center}
+.kumppanit h2{font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+.kumppanirivi,.alalinkit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.kumppanirivi{gap:clamp(12px,5vw,60px);margin-top:16px}
+.kumppanirivi img{width:auto;height:clamp(37px,7vw,62px);object-fit:contain}
+.kumppanirivi a:first-child img{transform:scale(1.38);clip-path:inset(19% 12%)}
+.kumppanirivi a:nth-child(2) img{height:clamp(32px,6vw,52px)}
+.alasisus{padding:26px var(--reuna) 20px;max-width:1180px;margin:auto}
+.alarivi,.alatunnus{display:flex;align-items:center;gap:18px}
+.alarivi{justify-content:space-between}
+.alatunnus img{width:90px;height:auto}
+.alatunnus p{font-size:18px;line-height:1.45}
+.alalinkit{gap:10px 20px;justify-content:flex-end}
+.alalinkit a{padding:4px 0;text-decoration-thickness:1px;text-underline-offset:4px}
+.alaverkko{color:var(--hiekka);margin-top:6px}
+.alalinkit.alaverkko{column-gap:4px}.alaverkko .some{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}.alaverkko .some:hover{background:#ffffff18}
+.alatekijat{border-top:1px solid #ffffff50;padding-top:14px;margin-top:20px;font-size:14px;line-height:1.6}
+.alasisus :focus-visible{outline-color:white}
+.alasisus a:hover{color:var(--ruok)}
+@media(max-width:980px){.alarivi{flex-direction:column;text-align:center}.alalinkit{justify-content:center;gap:4px 16px}.alatunnus img{width:72px}.alatunnus p{font-size:16px;text-align:left}.alatekijat{text-align:center}}
+@media(max-width:420px){.alatunnus{gap:10px}.alatunnus img{width:56px}.alatunnus p{font-size:15px}.kumppanirivi{gap:12px}}
 /* Ikkunat */
 dialog{border:0;border-radius:18px;padding:0;color:inherit;max-width:860px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:#0b1a07b3}
@@ -117,7 +138,6 @@ dialog::backdrop{background:#0b1a07b3}
 .tarina figure{margin:2em 0}
 .tarina figure img{aspect-ratio:16/9;height:auto;border-radius:20px}
 .tarina figcaption{font-size:.84em;margin-top:.5em}
-.tarina .logot{height:auto;max-width:480px;margin:2em auto}
 .tarina .teemaotsikko{border-left:7px solid var(--luon);padding-left:.55em}
 .tarina .lataukset{background:#f2f5ee;padding:clamp(18px,4vw,36px);border-radius:20px;margin-top:3em}
 .tarina .lataukset h2{margin:0}
@@ -131,7 +151,28 @@ dialog::backdrop{background:#0b1a07b3}
 <header><div class="sisus"><a class="nimi" href="#/">Luonto, kestävyys<br>ja yhteisöllisyys</a>
 <nav aria-label="Päävalikko"><a href="#/ideat">Ideat</a><a href="#/keskustele">Keskustele</a><a href="#/kehita">Kehitä</a><a href="#/pakka">Oma pakka <span id="maara"></span></a><a href="#/tietoa">Tietoa</a></nav></div></header>
 <main id="sisalto" tabindex="-1"><noscript><p class="osa">Sivu tarvitsee JavaScriptin. Voit myös <a href="https://drive.google.com/drive/folders/1xLmtzuNUKWSepjEgqYcUmA3llFJqroMd?usp=sharing">ladata korttipakan</a>.</p></noscript></main>
-<footer><div class="sisus"><p>Korttipakan konsepti ja sisällöt: Anni Leppänen ja Maija Tiensuu. Taitto: Maija Tiensuu. Lisenssi <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a>.</p><p><a href="#/tietoa">Tietoa pakasta</a></p></div></footer>
+<footer>
+ <section class="kumppanit">
+  <h2>Rahoittajat ja yhteistyökumppanit</h2>
+  <div class="kumppanirivi">
+   <a href="https://www.espoo.fi/fi/kaupunki-ja-paatoksenteko/kestava-ja-luonnonlaheinen-espoo-kehitysohjelma"><img src="kuvat/espoo.png" alt="Espoon kaupunki – Kestävä ja luonnonläheinen Espoo"></a>
+   <a href="https://transitionnetwork.org/"><img src="kuvat/transition-network.png" alt="Transition Network"></a>
+   <a href="https://www.jalotus.fi/"><img src="kuvat/jalotus.png" alt="Jalotus"></a>
+  </div>
+ </section>
+ <div class="alasisus">
+  <div class="alarivi">
+   <div class="alatunnus"><a href="#/"><img src="kuvat/siirtymakyla.png" alt="Siirtymäkylä Jupperi – etusivulle"></a>
+    <p><strong>Luonto, kestävyys ja yhteisöllisyys.</strong><br>Pienillä teoilla vahvempia yhteisöjä.</p>
+   </div>
+   <div>
+    <div class="alalinkit"><a href="#/tietoa">Tietoa</a><a href="#/tietoa/materiaalit">Materiaalit</a><a href="#/tietoa/idea">Jaa idea</a><a href="#/tietoa/palaute">Palaute</a><a href="#/tietoa/tietosuoja">Tietosuoja</a></div>
+    <div class="alalinkit alaverkko"><a href="https://www.instagram.com/siirtymakyla/" class="some" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6" r="1.3"/></svg></a><a href="https://www.facebook.com/siirtymakyla/" class="some" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-1.72 21.87v-7.69H7.49V12h2.79V9.58c0-2.76 1.64-4.28 4.15-4.28 1.21 0 2.46.22 2.46.22v2.7h-1.38c-1.36 0-1.79.85-1.79 1.72V12h3.05l-.49 3.18h-2.56v7.69A11 11 0 0 0 12 1Z"/></svg></a><a href="https://medium.com/siirtym%C3%A4kyl%C3%A4" class="some" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="6.6" cy="12" r="6.6"/><ellipse cx="17.3" cy="12" rx="3.3" ry="6.2"/><ellipse cx="22.8" cy="12" rx="1.2" ry="5.6"/></svg></a><a class="some" href="mailto:anni@futuresmundane.com" aria-label="Ota yhteyttä sähköpostitse, anni@futuresmundane.com" title="Ota yhteyttä – anni@futuresmundane.com"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="2.5"/><path d="M2 6l10 7.5L22 6"/></svg></a></div>
+   </div>
+  </div>
+  <p class="alatekijat">Siirtymäkylä Jupperi &amp; Futures mundane · <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a></p>
+ </div>
+</footer>
 <dialog id="jako" aria-labelledby="jako-o"><div class="jako"><canvas id="kangas" width="1080" height="1350" role="img"></canvas><div>
 <h2 id="jako-o">Jaa kortti</h2>
 <label for="viesti">Viesti</label><textarea id="viesti" rows="5"></textarea>
@@ -485,7 +526,6 @@ const SIVUT={
  <h2>Rahoittajat ja yhteistyökumppanit</h2>
  <p>Hankkeen toteuttivat Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane.</p>
  <p>Hanke on osa Espoon kaupungin <a href="https://www.espoo.fi/fi/kaupunki-ja-paatoksenteko/kestava-ja-luonnonlaheinen-espoo-kehitysohjelma">Kestävä ja luonnonläheinen Espoo</a> -ohjelmaa. Mukana olivat myös <a href="https://www.jalotus.fi/">Jalotus</a> ja kansainvälinen siirtymäliike <a href="https://transitionnetwork.org/">Transition Network</a>.</p>
- <img class="logot" src="kuvat/kumppanit.png" alt="" loading="lazy">
  <h2>Miksi luonto, kestävyys ja yhteisöllisyys?</h2>
  <p>Paikallisyhdistysten toiminta tapahtuu siellä, missä ihmisten arki, yhteinen naapurusto ja lähiluonto kohtaavat. Näiden kolmen teeman avulla voitte tunnistaa toimintanne vahvuuksia ja löytää uusia mahdollisuuksia.</p>
  <h3 class="teemaotsikko">Luonto</h3>
@@ -497,7 +537,7 @@ const SIVUT={
  <figure><img src="kuvat/iso/k31.jpg" loading="lazy" alt="Sadonkorjuupöydällä on vihanneksia, omenoita ja auringonkukkia"><figcaption><a href="#/kortti/sadonkorjuujuhla">Sadonkorjuujuhla</a> kokoaa naapurit yhteisen pöydän ääreen.</figcaption></figure>
  <p>Yhdessä perustettu viljelylaatikko voi tarjota ravintoa pölyttäjille, opettaa ruoan kasvattamista ja synnyttää uusia ystävyyksiä. Yhdessä pienessä teossa voivat toteutua kaikki kolme teemaa.</p>
  <section class="lataukset">
- <h2>Korttipakka käyttöösi</h2>
+ <h2 id="materiaalit" tabindex="-1">Korttipakka käyttöösi</h2>
  <p>Voit käyttää korttipakkaa verkossa, ladata sen omalle laitteellesi tai hakea käyttöösi painetun pakan.</p>
  <div class="napit"><a class="nappi" href="korttipakka.pdf" download>Lataa korttipakka (PDF, 40 Mt)</a><a class="nappi vaalea" href="kayttoohje.pdf" download>Lataa käyttöohje (PDF)</a></div>
  <h3>Hae painettu korttipakka</h3>
@@ -510,9 +550,11 @@ const SIVUT={
  <p><strong>Korttipakan konsepti ja sisällöt</strong><br>Anni Leppänen ja Maija Tiensuu</p>
  <p><strong>Taitto</strong><br>Maija Tiensuu</p>
  <p>Korttipakkaa saa jakaa, soveltaa ja jatkokehittää <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">Creative Commons Nimeä 4.0 -lisenssin</a> mukaisesti. Mainitse alkuperäiset tekijät ja kerro tekemistäsi muutoksista.</p>
- <h2>Yhteystiedot ja tietosuoja</h2>
- <p>Haluatko kuulla lisää Siirtymäkylän toiminnasta, antaa palautetta korttipakasta tai kertoa oman naapurustosi kokemuksista? Löydät Siirtymäkylän sosiaalisesta mediasta nimellä <strong>@siirtymakyla</strong>.</p>
- <h3>Tietosuoja</h3>
+ <h2 id="yhteys" tabindex="-1">Yhteystiedot ja tietosuoja</h2>
+ <p>Lähetä viesti Siirtymäkylälle <a href="https://www.instagram.com/siirtymakyla/">Instagramissa</a> tai <a href="https://www.facebook.com/siirtymakyla/">Facebookissa</a> tunnuksella <strong>@siirtymakyla</strong>.</p>
+ <p id="idea" tabindex="-1"><strong>Jaa idea.</strong> Mitä kokeilitte naapurustossanne? Kerro viestissäsi, miten pääsitte alkuun ja mitä opitte.</p>
+ <p id="palaute" tabindex="-1"><strong>Anna palautetta.</strong> Miten korttipakka auttoi teitä? Kerro meille viestillä, mitä toivoisit pakkaan lisää.</p>
+ <h3 id="tietosuoja" tabindex="-1">Tietosuoja</h3>
  <p>Sivusto ei käytä evästeitä eikä kävijäseurantaa. Oma pakka ja muistiinpanot tallentuvat vain käyttämäsi laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot.</p>
  <p>Sivusto toimii GitHub Pages -palvelussa, joka voi kirjata kävijöiden IP-osoitteita tietoturvan vuoksi.</p>
  </article>`)]},
@@ -559,6 +601,9 @@ function nayta(){
  document.querySelectorAll('[data-muisti]').forEach(t=>{t.value=muisti.lue(t.dataset.muisti,'');venyta(t)});
  const ohita=jalkeen?.(paluukohta!==undefined);
  if(paluukohta!==undefined){scrollTo(0,paluukohta);const l=[...document.querySelectorAll('main a')].filter(x=>x.getAttribute('href')===lahto).pop();(l||$('main h1'))?.focus({preventScroll:true})}
+ else if(s==='tietoa'&&['materiaalit','yhteys','idea','palaute','tietosuoja'].includes(a)){
+  const kohde=document.getElementById(a);kohde.focus({preventScroll:true});kohde.scrollIntoView({block:'center'});
+ }
  else if(!ohita&&!alku){scrollTo(0,0);$('main h1')?.focus({preventScroll:true})}
 }
 document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.muisti){venyta(t);if(!muisti.tallenna(t.dataset.muisti,t.value))ilmoita('Tallennus ei onnistu tässä selaimessa')}});
