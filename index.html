@@ -129,9 +129,15 @@ body:has(.kr dialog[open]){overflow:hidden}
 .viuhka{position:relative;height:480px;color:var(--muste)}
 .viuhka>div{position:absolute;width:236px;left:50%;margin-left:-118px;top:24px}
 .viuhka>:nth-child(1){transform:translateX(-42%) rotate(-11deg)}.viuhka>:nth-child(2){transform:translateX(42%) rotate(10deg)}.viuhka>:nth-child(3){transform:rotate(-1deg)}
-.ovet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
-.ovi{background:var(--c);border-radius:var(--kulma);padding:22px;text-decoration:none;display:block}.ovi:hover h2{text-decoration:underline}.ovi p{margin-top:8px}
-.ovi h2{font-size:23px}
+.ovet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ovi{display:flex;align-items:center;gap:18px;border-radius:var(--kulma);padding:24px;text-decoration:none;background:var(--c)}
+.ovi:hover h3{text-decoration:underline}.ovi p{margin-top:8px}
+.ovi :is(img,svg){width:66px;height:auto;aspect-ratio:1;object-fit:contain;flex:none}
+@media(max-width:760px){
+ .ovet{grid-template-columns:1fr}
+ .ovi{align-items:flex-start;padding:18px;gap:12px}.ovi :is(img,svg){width:44px}
+}
+.ovi h3{font-size:23px}
 /* Osioiden otsikot ja korttien yhteinen typografia */
 .osionimi{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px);color:var(--metsa);line-height:1.13}
 .osionimi :is(svg,img){width:clamp(54px,6vw,76px);height:auto;flex:none}
@@ -140,7 +146,7 @@ body:has(.kr dialog[open]){overflow:hidden}
 .osionimi + .suod{margin-top:28px}
 .ruudukko .teksti{padding:18px;gap:9px}
 .ruudukko .nauha{padding:10px 18px}
-.ruudukko h3,.ruudukko h2,.polku h2,.ovi h2{line-height:1.2}
+.ruudukko h3,.ruudukko h2,.polku h2,.ovi h3{line-height:1.2}
 .ruudukko p{font-size:16px;line-height:1.48;text-wrap:pretty}
 .ruudukko .alin{padding-top:10px}
 .nappi{text-align:center}
@@ -396,6 +402,30 @@ body:has(#seina[open]){overflow:hidden}
 .yk-haara{width:53%;height:50px;display:block;margin:auto}
 .kyla .kyla-linkit{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 @media(max-width:760px){.yk-valinnat,.yk-kartta{grid-template-columns:1fr}.yk-kartta{gap:4px;text-align:center}.yk-kartta span{line-height:1}.yk-osa{text-align:left}.yk-haara{height:28px;width:2px;border-left:2px dashed var(--metsa)}.yk-haara path{display:none}.yk-2{max-width:none}.kyla .kyla-linkit a{width:100%;font-size:16px}}
+.vierastausta{background:#e5eff3}
+.vierailut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.vierailukortti,.vieras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.vierailukortti{overflow-wrap:anywhere;background:white;text-decoration:none;border-radius:20px;overflow:hidden;padding:22px;gap:28px;grid-template-columns:36% 1fr}
+.vierailukortti:hover h2{text-decoration:underline}
+.vierailukortti img,#dia{height:auto;object-fit:contain;border-radius:10px}
+.vierailukortti h2,.vieras h2{font-size:clamp(23px,2.4vw,32px);margin:10px 0}
+.vierailukortti strong{display:block;margin-top:18px}
+.vieras{align-items:start;margin-top:18px;overflow-wrap:anywhere}
+.vieras h1{font-size:clamp(32px,4vw,54px)}
+#diat{display:flex;flex-direction:column;justify-content:center;gap:12px}
+#dia{max-height:70dvh;touch-action:pan-y pinch-zoom}
+.dianapit{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.dianapit .nappi{color:var(--muste);padding:7px 12px;min-width:46px}
+.dianapit button:disabled{opacity:.45}
+#diat.isodia,#diat:fullscreen{position:fixed;inset:0;z-index:1000;background:#112619;color:white;padding:12px;height:100dvh}
+#diat:is(.isodia,:fullscreen) #dia{min-height:0;flex:1;max-height:none}
+body:has(.isodia){overflow:hidden}
+#diatekstit{margin:24px 0;border-block:1px solid #a6bcc6;padding:16px 0}
+#diatekstit summary{cursor:pointer;font-weight:800}
+#diatekstit section{margin-top:22px}
+#diatekstit p{margin:6px 0}
+@media(max-width:1060px){.vierailut{grid-template-columns:1fr}}
+@media(max-width:760px){.vieras,.vierailukortti{grid-template-columns:1fr}.vierailukortti img{max-height:45dvh}.dianapit{gap:7px}.vieras h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -802,8 +832,13 @@ const kytke=()=>{for(const a of['haku','vaiva','mitta'])$('#f-'+a).oninput=x=>{s
 const kelluva=()=>{const n=$('#kelluva');if(n)n.hidden=$('#suodattimet').getBoundingClientRect().bottom>0||$('#f-tulos').getBoundingClientRect().bottom<innerHeight-90};
 addEventListener('scroll',kelluva,{passive:true});addEventListener('resize',kelluva);
 
-/* Etusivulla ideoiden väliin tulee muita kortteja, kun mitään ei ole rajattu. */
-const ovet=()=>`<div class="ovet valissa"><a class="ovi" style="--c:var(--persikka)" href="#/ideat"><h2>Tarvitsemme idean</h2><p>Mikä sopisi teille, olisi helppo kokeilla ja innostaisi muita mukaan?</p></a><a class="ovi" style="--c:var(--hiekka)" href="#/kehita"><h2>Kehitämme nykyistä toimintaa</h2><p>Valitkaa tuttu tapahtuma, kerho tai muu toiminta ja vahvistakaa sitä Kehitä-korttien avulla.</p></a><a class="ovi" style="--c:var(--lehti)" href="#/keskustele"><h2>Emme tiedä, mistä aloittaa</h2><p>Aloittakaa Keskustele-kortista ja pohtikaa, missä vaiheessa olette.</p></a></div>`;
+const ovet=()=>[
+ ['keskustele','Keskustele','lehti','Mitä alueellanne jo on ja mitä haluatte vahvistaa?'],
+ ['kehita','Kehitä','hiekka','Tunnistakaa voimavarat, kokeilkaa, oppikaa ja verkostoitukaa.'],
+ ['ideat','Ideoi','persikka','Löytäkää käytännön idea ja soveltakaa sitä omaan toimintaanne.'],
+ ['kylassa','Kylässä','lehti','Kurkista, mitä opimme vierailuilla naapurustoissa.']
+].map(([id,nimi,vari,teksti])=>`<a class="ovi" style="--c:${id==='kylassa'?'#dce8ee':'var(--'+vari+')'}" href="#/${id}">${tunnukset[id]}<div><h3>${nimi} <span aria-hidden="true">→</span></h3><p>${teksti}</p></div></a>`).join('');
+
 const keskustelunosto=k=>`<div class="kysymys valissa"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p><div class="napit"><a class="nappi vaalea" href="#/kortti/${k.id}">Avaa keskustelukortti</a></div></div>`;
 
 /* Kuvakierros. Jaettava osoite sisältää kysymyksen ja kuvien pysyvät numerot. */
@@ -1295,6 +1330,195 @@ function oppikortti(k,lahde,alku,pk){
  }];
 }
 
+// Uusi vierailu: kuvat/kylassa/<id>/dia-01.jpg jne. ja PDF samaan kansioon.
+// Tekstit ovat diajärjestyksessä. Opit on dian numero kannesta alkaen.
+const vierailut=[{
+ id:'bembole',nimi:'Planetaarisen puutarhan kenttäasema',paikka:'Bemböle, Espoo',otsikko:'Kylässä Bembölessä',
+ kuvaus:'Nuoret suunnittelevat kasvihuoneen ja kunnostavat piharakennusta. Miten kenttäasemalla annetaan tilaa nuorten omille ideoille?',
+ pdf:'kylassa-bembolessa.pdf',opit:16,kortit:['planetaarinen-puutarha','kasvulaatikko'],
+ kysymys:'Minkä asian nuoret voisivat teidän naapurustossanne suunnitella ja toteuttaa itse?',
+ tekstit:[
+  "Kylässä Siirtymäkylä vieraili neljässä espoolaisessa naapurustossa tutustumassa paikallisiin toimijoihin ja keräämässä ideoita & oppeja. Planetaarisen puutarhan kenttäasema Bemböle 17.8.2026 Kurkista mitä opimme!",
+  "Kylässä Planetaarisessa puutarhassa Siirtymäkylä Jupperin tiimin Anni ja Maija etsii vierailuillaan käytännön ideoita siihen, miten paikallisesti voidaan vahvistaa luonto-, kestävyys- ja yhteisöllisyystoimintaa. Planetaarisessa puutarhassa meitä kiinnosti erityisesti nuorten toimijuus, luontoyhteys, yhdessä tekeminen ja verkostojen rakentuminen. Tuliaisiksi toimme mustikkapiirakkaa ja ideakortit.",
+  "Mikä ihmeen Planetaarinen puutarha? Kuvittele koko planeetta yhtenä puutarhana, jossa ihminen on yksi laji muiden joukossa. Planetaarisen puutarhan ajattelussa harjoitellaan elämään maapallon ekologisten rajojen sisällä: havainnoimaan, hoitamaan ja toimimaan yhdessä muun elämän kanssa. Bembölen kenttäasemalla tähän yhdistyvät nuoret, oppiminen, luontoyhteys, yhteisöllisyys ja kestävän elämäntavan kokeileminen. “Mitä jos emme vain puhu kestävästä tulevaisuudesta – vaan harjoittelemme sitä yhdessä?”",
+  "Urbaanin puristuksessa, satojen vuosien juurakossa Vanhan kartanotilan ympärille Bemböleen on syntynyt vehreä kenttäasema. Täällä kuuluvat yhtä aikaa linnut, Kehä III, Jorvin ambulanssit ja lentokoneet. Juuri siksi paikka on kiinnostava: luonnon ei tarvitse löytyä jostakin kaukaa. Kestävää tulevaisuutta voidaan harjoitella keskellä kasvavaa kaupunkia.",
+  "Kohtaamisia Vehreiden puiden siimeksestä meitä vastaan rientää iloinen kaksikko: Planetaarisen puutarhan perustajat Sofia ja Kirsi. Sofia Laine on palkittu nuorisotutkija, ja Kirsi Haapamäki on Otaniemen lukion ja kestävyysopetuksen pioneeri. Tapaamme myös Osuuskunta Luonto & Keruun Laura Hautsalon. Kaksi nuorta, Ada ja Joonas, tervehtii polulta - he ovat täällä kesätöissä.",
+  "Sofia Laine Sofia on Planetaarisen puutarhan toinen perustaja ja nuorisotutkija. Hän on kehittänyt planetaarisen nuorisotutkimuksen ajattelua, jossa nuorten elämää tarkastellaan suhteessa ekologiseen kriisiin, tuleviin sukupolviin ja muun elämän hyvinvointiin. Sofian työssä korostuu ajatus siitä, että nuoret tarvitsevat tiedon lisäksi mahdollisuuksia tehdä tulevaisuutta itse – tunteiden, taiteen, yhteisen tekemisen ja konkreettisen toiminnan kautta.",
+  "Kirsi Haapamäki Kirsi on Planetaarisen puutarhan toinen perustaja, opettaja ja kestävyyskasvatuksen kehittäjä. Hän näkee koulut kestävän tulevaisuuden harjoittelupaikkoina. Planetaarinen puutarha syntyi osana opiskelijoiden kanssa tehtyä työtä ja kasvoi paikaksi, jossa toimijuutta rakennetaan käytännön tekemisen, kokeilemisen ja yhdessä oppimisen kautta.",
+  "Laura Hautsalo Laura on Osuuskunta Luonto & Keruun luonnontuoteneuvoja ja yksi Planetaarisen puutarhan yhteistyökumppaneista. Villiyrtit, sienet, säilöminen, luonnonmateriaalit ja käsityöt ovat täällä enemmän kuin käytännön taitoja: niiden kautta opitaan tuntemaan omaa ympäristöä, lajeja, vuodenaikoja ja omaa suhdetta paikkaan. Kestävään elämään kuuluvat Lauran mukaan myös hidastaminen, lepo, hyvinvointi, taide ja yhteisöllisyys.",
+  "Nuorten kanssa Nuoret eivät ole kohderyhmä – vaan kanssatekijöitä. Oppeja:\n• Tieto ei yksin synnytä toimijuutta.\n• Anna nuorille mahdollisuus vaikuttaa oikeasti.\n• Vastuu tulevaisuudesta ei kuulu vain nuorille.\n• Myös ilo, lepo ja ympäristötunteet kuuluvat kestävyystoimintaan.\n• Jätä tilaa keskeneräisyydelle, vapaudelle ja omille ideoille. Toimijuus syntyy tekemisestä, kokeilemisesta ja kokemuksesta siitä, että omalla toiminnalla on merkitystä.",
+  "Joonas 20v Joonas Karjalainen on 20-vuotias Planetaarisen puutarhan kesätyöntekijä. Joonas on itse suunnitellut kasvihuoneen. Materiaalit on pääosin koottu läheltä ja lahjoituksin puretusta talosta. Huonetta kannattelee korkeuteen kurkottelevat vaahterarungot, jotka on itse kaadettu valon tieltä talvella.",
+  "“Parasta on kun näkee oman käden jäljen ja työn tuloksen. Kierrätysmateriaalien kokeilu ja kokonaisuuden toimivuus houkuttelee improvisoimaan.” “Kiinnostavaa tässä projektissa on ollut ongelmien ratkaisu. Esimerkiksi, miten korkeat pylväät saadaan maahan. Rakensin telineen, siinä on myös lokero työkaluille.”",
+  "Ada 19v Ada Tähtinen on pian 20-vuotias Planetaarisen puutarhan kesätyöntekijä. Hän on ollut aivan alusta asti mukana toiminnassa. Idea kesätyöhakuun lähti aikanaan nuorten työpajasta. Nuoret saivat itse ehdottaa, mitä haluaisivat tehdä työssä. Tänään Ada remontoi Planetaarisen puutarhan piharakennuksen vanhaa huussia. Hän repii vanhaa pahviseinää irti. Lankkuseinät hiotaan ja maalataan. Tavoite on tuoda valoa sisälle.",
+  "“Totesin, että haluan siivota tämän. Se oli niin ankea. Kun tää on valmis, joku saa iloa.” “Tekemisen ilo auttaa jatkamaan kohti tavoitetta. Näkee koko ajan, että homma etenee. Välillä haasteet turhauttaa.”",
+  "Mistä yhteisöllinen paikka on tehty?\nKirjahyllystä. Ideakartoista. “Eat what you need” -kuiva-ainehyllystä. Monen koon lainasaappaista eteisessä. Kahvipöydästä.",
+  "Verkostot syntyvät ajan kanssa – ihmisistä, tekemisestä ja myös sattumista.\nPlanetaarisen puutarhan kenttäasema on esimerkki monen toimijan yhteistyöstä: nuorisotutkimus, lukio, opiskelijat, nuoret, osuuskunta, taiteilijat, järjestöt, kaupunki ja eri-alojen asiantuntijat.\n• Jalkaudu ja lähde pois omalta alueelta, mene katsomaan mitä muut tekevät ja löydä yhteistyölle aina jokin konkreettinen tekeminen.\n• Kun mukaan voi tulla yhden pienen tekemisen kautta, verkostoon liittymisen kynnys pysyy matalana.\n• Vähitellen yksittäisistä kohtaamisista, yhteisistä tekemisistä ja sattumista punoutuu verkosto.",
+  "Mitä veimme kotiin? “Kiitos Planetaarisen puutarhan väelle, kun saimme tulla kylään!”\nTee nuorista kanssatekijöitä Anna oikeita tehtäviä, vapautta ja mahdollisuus nähdä oman toiminnan vaikutus. \nHarjoitelkaa tulevaisuutta käytännössä Kestävyys voi olla viljelyä, rakentamista, korjaamista, lepäämistä, taidetta ja yhdessä oppimista. \nRakenna verkostoa tekemällä Yhteistyö ei synny vain kokouksissa. Mene kylään, kokeile jotain yhdessä ja anna suhteiden kasvaa.",
+  "Kylässä-tarinat Kylässä-tarinat ovat osa Kestävä ja luonnonläheinen Espoo -kehitysohjelmaa. Hankkeen kumppanit ja rahoittajat: Espoon kaupunki, Jalotus ja Transition Network.\nSiirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hankkeessa tutkitaan asukasyhdistysten ja paikallisten yhdistysten toimintaa ja yhteiskehitetään kokeiluja luonto- ja kestävyysteemoissa. Hanke saa rahoitusta Espoon kaupungilta, Jalotukselta ja kansainväliseltä Siirtymäliikkeeltä. Hankkeen toteuttaa Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane."
+]
+},
+{
+  "id": "olari",
+  "nimi": "Olarin olohuone & Olari-seura",
+  "paikka": "Olari, Espoo",
+  "otsikko": "Kylässä Olarissa",
+  "kuvaus": "Asukkaat toivat kasveja ja yhdistykset toimintaa. Näin talvipuutarhasta tuli naapuruston yhteinen olohuone.",
+  "pdf": "olari.pdf",
+  "opit": 14,
+  "kortit": [
+    "olari-seura",
+    "vaihtolaatikko"
+  ],
+  "kysymys": "Minkä tilan voisitte avata naapuruston yhteiseen käyttöön?",
+  "tekstit": [
+    "Kylässä Siirtymäkylä vieraili neljässä espoolaisessa naapurustossa tutustumassa paikallisiin toimijoihin ja keräämässä ideoita & oppeja. Olarin olohuone & Olari-seura 19.8.2026 Kurkista mitä opimme!",
+    "Kylässä Olarissa Siirtymäkylä Jupperin tiimin Anni ja Maija etsii vierailuillaan espoolaisissa naapurustoissa käytännön ideoita siihen, miten asukasyhdistykset edistävät luonto-, kestävyys-ja yhteisöllisyystoimintaa omilla alueillaan. Olarissa meitä kiinnosti erityisesti yhteistyö, yhteiset tilat ja lähiluonnon puolesta toimiminen. Tuliaisiksi veimme ideakortiston, johon keräämme esimerkkejä.",
+    "Tervetuloa Olariin Olarin alueella on rikas historia. Ylä-Olarissa on 60- ja 70-luvun kerrostaloja, Ala-Olarissa rivitaloja. Olarinkatu halkoo “ruotona” Kuitinmäen ja Olarin välistä. Pohjoisessa on Keskuspuisto sekä Olarin koulu ja etelässä liikekeskittymä, asukaspuisto ja Länsiväylän takana Iso Omena. Olarin olohuone sijaitsee Ylä-Olarin keskellä, kävelyraitin alakerrassa, talvipuutarhan vieressä. “Alueella on sukupolvenvaihdos käynnissä.”",
+    "Olarin olohuoneella Saavuimme Olarin olohuoneelle. Kyseessä on tilapilotti, joka käynnistyi tammikuussa 2026. Sitä ennen tilaa remontoitiin. Olohuoneen konseptin yhteiskehittämisessä on ollut mukana valtavasti ihmisiä. Rahoitusta tämän vuoden pilotille saatiin Espoon kaupungilta.",
+    "Katri Rannisto Olarin olohuoneella meitä on vastassa Olari-seuran sihteeri Katri Rannisto. Olari seura on tehnyt paljon työtä yhdessä asukkaiden kanssa Olohuoneen saamiseksi. Olari seura on aktiivisesti mukana Olohuoneen toiminnan järjestämisessä yhdessä muiden toimijoiden kanssa. Yhteistyö Olarin olohuoneen tilapilotin operaattorin Espoon mielenterveysyhdistys EMY ry:n kanssa on ollut erityisen merkityksellistä. “Olohuone on alusta asukkaiden ideoille.”",
+    "Talvipuutarha Vanhalle paikalle uusi elämä. Talvipuutarha valmistui vuonna 1971. Nyt Olarin olohuoneen myötä Talvipuutarha puhkesi uuteen kukoistukseensa: asukkaat lahjoittivat upeat kasvit ja tilapilotin voimin alue kunnostettiin. Puutarhasta pidetään asukkaiden kanssa yhdessä huolta. Tilaan on saatu lahjoituksina kierrätyskalusteita mm. Olarin kappelista. Myös vaihtuvat taidenäyttelyt ilahduttavat talvipuutarhan kävijöitä. 1971",
+    "Asukkaat ja yhdistykset yhdessä Olarin olohuoneen konsepti tuo yhteen monia paikallisia toimijoita ja erilaisia asukkaita. Yhdistykset ja asukkaat voivat myös varata tiloja. Tilapilotin operaattorilla Emyllä on keskeinen rooli koota olohuoneelle ohjelmaa - vetäjiä ja osallistujia. Olohuoneella järjestetään mm. kässäkerho, lautapeli-iltoja, kuntopiiri, suomenkielen ryhmä, perhekahvila, luovan kirjoittamisen kurssi, joogaa ja rentoutusta, musiikkia. Me vierailimme säännöllisessä keskiviikon yhteisöllisessä iltapäivässä, jonka tarkoitus on edistää asukkaiden kohtaamisia.",
+    "Yleiskaava yhdistää Olari-seura on ollut aktiivisesti mukana Espoon yleiskaava 2060 työssä. Erityisesti Keskuspuiston metsän säilyttäminen on olarilaisille tärkeää. Jopa 19 yhdistystä ovat yhdessä tehneet aloitteen yleiskaavaan. Tärkeitä nostoja:\n• Keskuspuiston rajojen vahvistaminen, reuna-alueiden turvaaminen ja luontoarvojen huomioon ottaminen\n• Viheryhteyksien säilyminen, lähiluonto, virkistysalueet ja ekologisesti kestävä kaupunkirakenne. Olari-seuran vaikuttamistyössä keskeisenä on muodostaa alueiden ja yhdistysten välinen koalitio yhteisen lähiluonnon puolesta.",
+    "Olarin terveysluontopolku Vuonna 2019 Kokinmetsään avattu terveysluontopolulla pysähdytään aistimaan, kokemaan ja havainnoimaan luontoa ja omaa oloa. 2,5 km reitillä on 8 rastia ja jokaisella kolme erilaista harjoitetta. Idea terveysluonto- polusta tuli Olari-seuralta. Polkua suunnittelivat yhdessä asukkaat, Olari-seura, kaupunki ja lähes 20 eri toimijaa. Olari-seura ylläpitää terveysluontopolkua yhdessä kaupungin kanssa: huolehtii siisteydestä ja merkinnöistä, innostaa ihmisiä käyttämään polkua ja järjestää siellä myös ohjattuja kävelyitä. Olari-seura näyttää, että paikallinen yhdistys voi ottaa pitkäaikaisen roolin lähiluonnon käyttäjänä, hoitajana ja yhteisön kokoajana. Tsekkaa terveysluontopolun suunnittelohje! “Kun lähiluonto tulee tutuksi ja merkitykselliseksi, siitä myös halutaan pitää huolta.”",
+    "Miten saada nuoret ja uudet toimijat mukaan? Monen paikallisyhdistyksen tuttu kysymys tuli vastaan myös Olarissa: Mistä löydetään uusia tekijöitä ja tulevia hallituksen jäseniä? Olari-seurassa on käynnissä sukupolvenvaihdos, mutta nuorempien asukkaiden saaminen mukaan pitkäjänteiseen yhdistystoimintaan ei ole helppoa. Onkin tärkeää kysyä, millaista toimintaa ja osallistumisen tapoja uusi sukupolvi itse haluaisi rakentaa? Ja voisiko Olohuoneen kaltainen malli tukea ja mahdollistaa nuorten toiminnan järjestämistä laajemminkin? “Miten yhdistystoimintaan voisi tulla mukaan ilman, että täytyy heti sitoutua hallitukseen?”",
+    "Pieni tapa kannustaa jakamiseen Kaiken ei tarvitse olla hanke. Kirjanvaihtopiste, yhteinen kahvihetki, kierrätetty nojatuoli, kasvien hoitaminen tai avoin tila kokoontumiselle kannustaa jakamiseen. Olarissa jäi mieleen, että yhteisöllisyys voi rakentua myös pienistä arkisista rakenteista, jotka tekevät jakamisesta ja kohtaamisesta helppoa. Hyvä paikallinen toiminta ei aina tarvitse paljon rahaa – mutta se tarvitsee paikan, luvan toimia ja ihmisiä, jotka pitävät ovia auki.",
+    "Olohuoneen jatko epävarmaa Olarin olohuoneen pilottiin on saatu vasta ensimmäisen vuoden rahoitus. Toimijoilla on suuri huoli jatkuvuudesta. Laitammekin eteenpäin toiveen: vinkatkaa rahoitusmahdollisuuksia ja kumppaneita, jotta olohuone voisi jatkaa. Vaikutetaan yhdessä, että Olarin olohuone ja Talvipuutarha saa jatkoa!",
+    "Olari-seura inspiroi Olari-seura on esimerkki siitä, miten paikallinen yhdistys voi toimia verkoston kokoajana, mahdollistajana ja pitkäjänteisenä paikallisena vaikuttajana sen sijaan, että se itse järjestäisi kaiken toiminnan.\n• Yhteisöllisyys ei tarkoita vain tapahtumien tuottamista, vaan rakenteen luomista sille, että muut voivat toimia.\n• Aina ei tarvitse omistaa - Olari-seura on ollut edistämässä tilaa yhdessä asukkaiden kanssa ja rakentamassa sen ympärille toimintaa ja kumppanuuksia.\n• Olarin olohuoneessa näkyy kiertotalous, paikan hoiva, kulttuuri ja yhteisöllisyys. Kestävyystoiminta on täällä olemassa olevan paikan uudelleenkäyttöä, yhteistä hoitamista ja resurssien jakamista.",
+    "Mitä veimme kotiin?\nHoivaa paikkaa - Olemassa olevasta tilasta tai lähiluonnosta voi tulla yhteisön yhteinen asia.\nÄlä tee kaikkea itse - Yhdistyksen tärkeä tehtävä voi olla ihmisten, kaupungin ja muiden toimijoiden yhdistäminen.\nTee osallistumisesta helppoa - Kaikkien ei tarvitse liittyä hallitukseen. Yhteinen tila, pieni tehtävä tai oma idea voi olla ensimmäinen askel.\n“Kiitos Olari-seuralle ja Olarin olohuoneelle, kun saimme tulla kylään!”",
+    "Kylässä-tarinat Kylässä-tarinat ovat osa Kestävä ja luonnonläheinen Espoo -kehitysohjelmaa. Hankkeen kumppanit ja rahoittajat: Espoon kaupunki, Jalotus ja Transition Network.\nSiirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hankkeessa tutkitaan asukasyhdistysten ja paikallisten yhdistysten toimintaa ja yhteiskehitetään kokeiluja luonto- ja kestävyysteemoissa. Hanke saa rahoitusta Espoon kaupungilta, Jalotukselta ja kansainväliseltä Siirtymäliikkeeltä. Hankkeen toteuttaa Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane."
+  ]
+},
+{
+  "id": "traskanda",
+  "nimi": "Träskändan kartanon ystävät ry",
+  "paikka": "Träskända, Espoo",
+  "otsikko": "Kylässä Träskändassa",
+  "kuvaus": "Kartanopuistossa yhdistyvät luonto, kulttuuri ja paikallishistoria. Miten yhdistys pitää kartanoaluetta elävänä?",
+  "pdf": "traskanda.pdf",
+  "opit": 14,
+  "kortit": [
+    "traskandan-ystavat",
+    "runojen-puisto"
+  ],
+  "kysymys": "Mikä lähialueenne paikka ansaitsisi oman tapahtuman?",
+  "tekstit": [
+    "Kylässä Siirtymäkylä vieraili neljässä espoolaisessa naapurustossa tutustumassa paikallisiin toimijoihin ja keräämässä ideoita & oppeja. Träskändan kartanon ystävät ry 24.8.2026 Kurkista mitä opimme!",
+    "Kylässä Träskändassa Siirtymäkylä Jupperin Anni ja Maija vierailivat 24.8.2026 Träskändan kartanolla tutustumassa paikalliseen työhön, jossa yhdistyvät luonto, kulttuuriperintö, yhteisöllisyys ja vaikuttaminen. Vierailu oli yksi neljästä espoolaisesta kyläilystä. Träskändassa meitä kiinnosti, miten tärkeä paikka tuo yhteen asukkaita, yhdistyksiä ja eri alojen tekijöitä. Poimimme oppeja myös ideakortistoon, joka kokoaa esimerkkejä paikallisesta toiminnasta.",
+    "Träskändan tarina Träskändan kartano sijaitsee Järvenperän ja Lippajärven alueella. Kartano ja sen laaja puisto muodostavat arvokkaan kulttuuriympäristön. Alueella on vanhoja jalopuita, harvinaisia lajeja ja luonnonsuojelualuetta. Puiston nykyinen ilme juontaa Aurora Karamzinin aikaan 1800-luvulle. “Historia, luonto ja arki kohtaavat täällä.”",
+    "Kartanolla kylässä Vierailimme kartanoalueella kesällä 2026. Espoon kaupunki omistaa kartanon ja puiston. Päärakennus on yhä poissa käytöstä, sillä sen sisätilat kaipaavat kunnostusta. Puisto ja Auroratalo ovat sen sijaan aktiivisessa käytössä.",
+    "Terhi Mäkinen Tapasimme vierailullamme Träskändan kartanon ystävät ry:n puheenjohtaja Terhi Mäkisen. 22.10. alkaen puheenjohtajana Tuula Meriluoto. Terhi kertoi, että yhdistys perustettiin vuonna 2016 vaalimaan alueen kulttuuriperintöä. Tavoitteena on kartanon säilyminen kaupungin omistuksessa ja sen kunnostaminen paikkaan sopivaan toimintaan, joka mahdollistaa puiston säilymisen ja kartanon avaamisen. Työhön kuuluu myös Aurora Karamzinin perinnön tunnetuksi tekeminen, tapahtumat ja yhteistyö alueen muiden toimijoiden kanssa. “Yhteinen paikka kokoaa ihmisiä.”",
+    "Kartanopuisto Kulttuurihistoriallinen kohde Träskändän puisto on Suomen merkittävimpiä maisematyylisiä kartanopuistoja ja on yksi Espoon vanhimmista luonnonsuojelualueista Järvenperän ja Espoon kaupunginosien alueella. Puistoa on kehitetty jo 1700-luvulta. Nykyasunsa se sai Aurora Karamzinin aikana. Puistossa kohtaavat vanhat jalopuut, harvinaiset kasvit, kulttuurihistoria ja monipuolinen eläimistö.",
+    "Asukkaat ja yhdistykset yhdessä Kartanoalueella toimii monia eri järjestöjä, yrityksiä ja ihmisiä yhteiseksi hyväksi. Träskändan kartanon ystävät ry tekee yhteistyötä esimerkiksi ympäristöyhdistyksen, kirjailijoiden, taiteilijoiden, yrittäjien, koulujen ja kaupungin toimijoiden kanssa. Kesän 2026 ohjelmassa oli luontoretkiä, runoutta, näyttelyitä, liikuntaa ja teatteria. Yhdistys järjestää tapahtumia yhdessä useiden toimijoiden kanssa. Yhteistyö avaa kartanoaluetta eri-ikäisille kävijöille.",
+    "Yhteinen tavoite Yhdistys haluaa kartanon kunnostettavan ja säilymisen Espoon kaupungin omistuksessa. Vuoden 2016 kuntalaisaloite keräsi lähes 6000 nimeä. Kulttuuriympäristön säilyminen on monelle tärkeää.\n• Kartanon säilyminen kaupungin omistuksessa ja sen avaaminen paikkaan sopivaan toimintaan, joka mahdollistaa puiston säilymisen ja kartanon avaamisen yleisölle.\n• Luonnon ja kulttuuriperinnön arvojen vaaliminen tuleville sukupolville. Yhdistys tuo asukkaiden toiveita esiin ja vie niitä kaupungin päätöksentekoon.",
+    "Träskändan luontotapahtuma Kesäkuussa 2026 kartanopuistossa järjestettiin luontotapahtuma, joka kutsui tutkimaan alueen luontoa opastetuilla retkillä, lajikartoituksella ja lasten toiminnalla. Tapahtuma toteutettiin Träskändan kartanon ystävien ja Espoon ympäristöyhdistyksen yhteistyönä. Mukana oli useita asiantuntijoita ja kumppaneita. Vuorokauden mittaisessa Bioblitz -lajikartoituksessa tutustuttiin puiston lajeihin. Kasveja, lintuja, hyönteisiä ja muita eliöitä havainnoitiin asiantuntijoiden kanssa. Luontotapahtuma osoitti, miten yhdistys voi tuoda paikan luontoarvot ja asiantuntemuksen yhteen. “Lähiluonto tulee tutuksi, kun sitä tutkitaan ja koetaan yhdessä.”.",
+    "Miten saada uudet tekijät mukaan? Suuren kartanoalueen elävöittäminen vaatii tekijöitä. Yhdistyksen toimintaan voi tulla mukaan monella tavalla: tapahtumiin, niiden järjestämiseen tai kartanon tulevaisuutta koskevaan keskusteluun. Pienestä osallistumisesta voi syntyä pidempää yhteistyötä ja uusia ideoita. “Voisiko oma osaaminen olla avuksi yhteisen paikan hyväksi?”",
+    "Kulttuuri tuo ihmiset yhteen Runojen puisto toi kesällä 2026 Träskändaan 24 luontoaiheista runoa Espoon Kirjailijoilta. Puistossa liikkuminen yhdistyi näin taiteeseen ja luontoon. Yhteinen idea toi puistoon uudenlaista koettavaa. Yhdessä toteutettu pieni sisältö voi tehdä tutusta paikasta kiinnostavan uudella tavalla.",
+    "Kartano odottaa uutta elämää Yhdistyksen pitkäaikainen tavoite on saada kartanon päärakennus korjattua ja käyttöön. Päärakennus on suljettu, ja tuleva käyttö vaatii ratkaisuja kaupungilta ja mahdollisilta toimijoilta. Yhdistys jatkaa vaikuttamista, jotta arvokas rakennus voisi avautua jälleen yleisölle.",
+    "Yhteistyö inspiroi Träskändan kartanon ystävät ry näyttää, miten arvokkaan paikan ympärille voi rakentaa laajan verkoston, joka yhdistää kulttuuria, luontoa, historiaa ja paikallista vaikuttamista.\n• Yhteinen tavoite voi yhdistää asukkaat ja kumppanit pitkäjänteiseen työhön.\n• Yhdistys voi toimia mahdollistajana ja kutsua eri alojen osaajat samaan paikkaan. Yhteistyö jakaa tehtäviä ja vastuuta.\n• Tapahtumat, opastukset ja kulttuuri tekevät paikan merkityksen näkyväksi ja luovat uusia tapoja osallistua yhteiseen tekemiseen.",
+    "Mitä veimme kotiin?\nVaikuta pitkäjänteisesti - Arvokkaan kulttuuriperinnön säilyttäminen vaatii sinnikkyyttä ja yhteistä tahtoa.\nYhdistä tapahtumat ja luontotyö - Talkoot, retket ja kohtaamiset kasvattavat yhteisöä.\nTee tieto näkyväksi - Kerro konkreettisesti, miten arjen valinnat vaikuttavat lähiluontoon\n“Kiitos Träskändan kartanon ystäville, kun saimme tulla kylään!”",
+    "Kylässä-tarinat Kylässä-tarinat ovat osa Kestävä ja luonnonläheinen Espoo -kehitysohjelmaa. Hankkeen kumppanit ja rahoittajat: Espoon kaupunki, Jalotus ja Transition Network.\nSiirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hankkeessa tutkitaan asukasyhdistysten ja paikallisten yhdistysten toimintaa ja yhteiskehitetään kokeiluja luonto- ja kestävyysteemoissa. Hanke saa rahoitusta Espoon kaupungilta, Jalotukselta ja kansainväliseltä Siirtymäliikkeeltä. Hankkeen toteuttaa Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane."
+  ]
+},
+{
+  "id": "lippajarvi",
+  "nimi": "Lippajärveläiset ry",
+  "paikka": "Lippajärvi, Espoo",
+  "otsikko": "Kylässä Lippajärvellä",
+  "kuvaus": "Vilniemen ranta kokoaa asukkaita talkoisiin ja tapahtumiin. Järven hyväksi voi toimia myös omalla pihalla.",
+  "pdf": "lippajarvi.pdf",
+  "opit": 13,
+  "kortit": [
+    "sadevesipuutarha",
+    "yolaulajaretki"
+  ],
+  "kysymys": "Miten voisitte yhdessä huolehtia lähivesistänne?",
+  "tekstit": [
+    "Kylässä Siirtymäkylä vieraili neljässä espoolaisessa naapurustossa tutustumassa paikallisiin toimijoihin ja keräämässä ideoita & oppeja. Lippajärveläiset ry 25.8.2026 Kurkista mitä opimme!",
+    "Kylässä Lippajärvellä Siirtymäkylä Jupperin Anni ja Maija vierailivat 25.8.2026 Lippajärvellä tutustumassa Lippajärveläiset ry toimintaan. Vierailu oli yksi neljästä espoolaisesta kyläilystä, joilla etsimme ideoita luonto-, kestävyys- ja yhteisöllisyystoimintaan. Lippajärvellä meitä kiinnosti erityisesti miten yhteisestä järvestä ja sen ympäristöstä huolehtiminen yhdistää asukkaita. Tutustuimme yhdistyksen pitkäjänteiseen työhön järven suojelemiseksi, Vilniemen rannan ylläpitoon sekä tapahtumiin, jotka tuovat alueen asukkaita yhteen. Poimimme oppeja myös ideakortistoon, joka kokoaa esimerkkejä paikallisesta toiminnasta.",
+    "Lippajärven tarina Lippajärvi on Espoon kaupunginosa, jonka elämää rytmittävät järvi ja sen ympäristön luonto. Vilniemen uimaranta on tärkeä asukkaiden kohtaamispaikka. Lippajärveläiset ry on vaalinut alueen viihtyisyyttä ja asukkaiden etua jo vuodesta 1952. “Yhteinen järvi kokoaa naapurustoa yhteen.”",
+    "Vilniemen rannalla Vierailimme Lippajärveläisten ylläpitämällä Vilniemen uimarannalla kesällä 2026. Ranta on asukkaille tärkeä yhteinen kesäpaikka, jossa vapaa-ajan vieton lisäksi järjestetään talkoita ja tapahtumia.",
+    "Jorma Lehto Lippajärveläiset ry perustettiin vuonna 1952. Taustalla oli kiista asukkaiden talkoilla tekemän laiturin käytöstä. Yhdistyksen alkuperäinen ajatus elää yhä: yhteisestä rannasta pidetään huolta. Vapaaehtoiset hoitavat rantaa, järjestävät tapahtumia ja tekevät työtä järven sekä asuinalueen viihtyisyyden hyväksi. Yhdistyksen puheenjohtajana toimii Jorma Lehto. “Yhteinen ranta on kaikkien asia.”",
+    "Vilniemen ranta Yhteisellä rannalla on pitkä historia. Vuonna 1952 asukkaiden tekemän laiturin käytön kieltäminen synnytti tarpeen perustaa oma yhdistys ja puolustaa alueen asukkaiden oikeuksia. Oikeuskannetta varten perustettiin Lippajärveläiset ry, joka voitti oikeustaiston. 1971",
+    "Talkoot ja tapahtumat Lippajärveläisten yhteisöllisyys näkyy tekoina. Vilniemen uimarannasta on sittemmin tullut paikka, jossa nautitaan kesästä ja kohdataan naapureita, uidaan ja saunotaan peräkärrysaunassa. Yhdessä pidetään huolta järven kunnosta ja rantaa hoidetaan siivoustalkoissa. Vuoden mittaan järjestetään laskiaisnuotio, rantasaunoja sekä yölaulajaretki lintujen ääniä kuunnellen. Yhdistyksen soutuvene tarjoaa mahdollisuuden tutustua omaan lähijärveen myös vesiltä käsin.",
+    "Järven puolesta Lippajärven veden laatuun vaikuttavat valuma-alueen hulevedet. Ne kuljettavat ravinteita järveen ja lisäävät rehevöitymisen riskiä. Siksi järven suojelu koskee paljon rantaa laajempaa aluetta.\n• Vuosittainen hulevesimäärä on noin 1,5 kertaa Lippajärven vesitilavuus.\n• Suurin osa järven fosforista tulee hulevesien mukana. Lippajärveläiset haluaa lisätä ymmärrystä siitä, miten jokainen voi vaikuttaa järven tilaan omalla pihallaan.",
+    "Järviystävällinen puutarhanhoito Lippajärveläiset kampanjoi järven veden laadun parantamiseksi. Tavoitteena on vähentää pihoilta järveen kulkeutuvia ravinteita ja lisätä asukkaiden tietoa. Espoon kaupunki tukee kampanjaa. Yhdistys on painattanut 2000 asiasta kertovaa esitettä, jotka jaettiin Lippajärven hulevesialueella sijaitseviin pihallisiin kiinteistöihin. Esite opastaa järviystävälliseen puutarhanhoitoon ja mukana on tarra, jonka voi liimata postilaatikkoon kertoakseen tukevansa kampanjaa. Järviystävällisessä pihassa vältetään liiallista lannoitusta, suositaan monipuolista kasvillisuutta ja huolehditaan, etteivät ravinteet päädy sadevesien mukana järveen. Pienet pihavalinnat ovat yhteisiä tekoja koko järven hyväksi.",
+    "Lähialueen asukkaat myös mukaan järven suojeluun Järven valuma-alue ei pääty rantatontteihin. Veden laadusta huolehtiminen koskee myös kauempana asuvia, joiden pihoilta hulevedet kulkeutuvat järveen. Moni ei vielä tiedä, minne sade- ja sulamisvedet päätyvät. Myös hieman kauempana asuvat halutaan mukaan kampanjaan. “Miten järven suojelusta tehdään yhteinen tapa?”",
+    "Järven suojelu jatkuu Kesällä 2026 Lippajärvellä ei havaittu sinilevää. Monipuolinen työ järven hyväksi on tuottanut tulosta. Työ kuitenkin jatkuu, sillä järven suojeleminen tarvitsee pitkäjänteistä työtä ja asukkaiden arkisten valintojen muuttumista.",
+    "Lippajärveläiset inspiroi Lippajärveläiset osoittaa, miten asukasyhdistys voi yhdistää yhteisölliset tapahtumat ja ympäristön pitkäjänteisen hoitamisen. Järvi on yhteinen syy toimia yhdessä\n• Yhteinen paikka/asia tekee tavoitteesta konkreettisen. Ihmiset saavat aikaan paljon pienillä teoilla.\n• Tieto ja käytännön tekeminen tukevat toisiaan. Viestintä tavoittaa asukkaita myös kotiovella.\n• Yhdistys voi tehdä yhteistyötä kaupungin kanssa ja innostaa alueen asukkaita toimimaan.",
+    "Mitä veimme kotiin?\nAloita tärkeästä paikasta - Ranta tai järvi voi olla naapuruston yhteinen asia.\nYhdistä tapahtumat ja luontotyö - Talkoot, retket ja kohtaamiset kasvattavat yhteisöä.\nTee tieto näkyväksi - Kerro konkreettisesti, miten arjen valinnat vaikuttavat lähiluontoon\n“Kiitos Lippajärveläiset, kun saimme tulla kylään!”",
+    "Kylässä-tarinat Kylässä-tarinat ovat osa Kestävä ja luonnonläheinen Espoo -kehitysohjelmaa. Hankkeen kumppanit ja rahoittajat: Espoon kaupunki, Jalotus ja Transition Network.\nSiirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hankkeessa tutkitaan asukasyhdistysten ja paikallisten yhdistysten toimintaa ja yhteiskehitetään kokeiluja luonto- ja kestävyysteemoissa. Hanke saa rahoitusta Espoon kaupungilta, Jalotukselta ja kansainväliseltä Siirtymäliikkeeltä. Hankkeen toteuttaa Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane."
+  ]
+}];
+const diaUrl=(v,n)=>'kuvat/kylassa/'+v.id+'/dia-'+String(n).padStart(2,'0')+'.jpg';
+function vierailutarina(v){
+ const lkm=v.tekstit.length;
+ return [v.otsikko+' – '+v.nimi,osa(`
+ <a class="takaisin" href="#/kylassa">← Kylässä</a>
+ <div class="vieras">
+ <div id="diat" role="region" aria-label="Vierailutarinan diat" tabindex="0">
+ <img id="dia" src="${diaUrl(v,1)}" alt="">
+ <div class="dianapit">
+ <button class="nappi" id="ed-dia" aria-label="Edellinen dia">←</button>
+ <span id="numero" role="status" aria-atomic="true"></span>
+ <button class="nappi" id="seur-dia" aria-label="Seuraava dia">→</button>
+ <button class="nappi vaalea" id="iso-dia">Koko näyttö</button>
+ </div></div>
+ <div><h1 tabindex="-1">${e(v.otsikko)}</h1><h2>${e(v.nimi)}</h2>
+ <p>${e(v.kuvaus)}</p>
+ <div class="napit"><button class="nappi" id="opit">Mitä veimme kotiin?</button></div>
+ <details id="diatekstit"><summary>Lue tarina tekstinä</summary>
+ ${v.tekstit.map((t,i)=>`<section><h3>Dia ${i+1}</h3>${t.split('\n').map(r=>`<p>${e(r)}</p>`).join('')}</section>`).join('')}</details>
+ <div class="napit"><button class="nappi vaalea" id="tarinalinkki">Jaa vierailutarina</button>
+ <button class="nappi vaalea" id="jaa-dia">Jaa dia kuvana</button>
+ <a download href="kuvat/kylassa/${v.id}/${v.pdf}">Lataa alkuperäinen PDF</a></div>
+ </div></div>`,'vierastausta')+osa(`<h2>Entä teillä?</h2><p class="karki">${e(v.kysymys)}</p>
+ <div class="napit">${v.kortit.map(id=>`<a class="nappi vaalea" href="#/kortti/${id}">${e(hae(id).otsikko)}</a>`).join('')}</div>`),()=>{
+ const alue=$('#diat'),kuva=$('#dia'),iso=$('#iso-dia'),ed=$('#ed-dia'),seur=$('#seur-dia');
+ let n=1,alku;
+ function naytaDia(i){
+  n=Math.min(lkm,Math.max(1,i));
+  kuva.src=diaUrl(v,n);kuva.alt=v.tekstit[n-1];
+  $('#numero').textContent='Dia '+n+' / '+lkm;
+  ed.disabled=n===1;seur.disabled=n===lkm;
+ }
+ naytaDia(1);
+ ed.onclick=()=>naytaDia(n-1);seur.onclick=()=>naytaDia(n+1);
+ $('#opit').onclick=()=>{naytaDia(v.opit);alue.focus({preventScroll:true});alue.scrollIntoView({block:'center'})};
+ kuva.ontouchstart=ev=>{alku=ev.touches.length===1?ev.touches[0]:null};
+ kuva.ontouchend=ev=>{
+  if(!alku)return;
+  const t=ev.changedTouches[0],x=t.clientX-alku.clientX,y=t.clientY-alku.clientY;
+  alku=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5)naytaDia(n+(x<0?1:-1));
+ };
+ function koko(on){
+  alue.classList.toggle('isodia',on);iso.textContent=on?'Sulje koko näyttö':'Koko näyttö';
+  if(on)alue.focus();else iso.focus();
+ }
+ alue.onfullscreenchange=()=>koko(document.fullscreenElement===alue);
+ iso.onclick=async()=>{
+  if(document.fullscreenElement===alue)return document.exitFullscreen();
+  if(alue.classList.contains('isodia'))return koko(false);
+  try{await alue.requestFullscreen()}catch{koko(true)}
+ };
+ document.onkeydown=ev=>{
+  if(!alue.isConnected||ev.altKey||ev.metaKey||ev.ctrlKey||$('dialog[open]'))return;
+  if(ev.key==='Escape'&&alue.classList.contains('isodia')&&!document.fullscreenElement)koko(false);
+  if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();naytaDia(n+(ev.key==='ArrowRight'?1:-1))}
+ };
+ $('#tarinalinkki').onclick=()=>jaaTeksti(v.otsikko,v.otsikko+' – '+v.nimi+'\n'+juuri()+'#/kylassa/'+v.id);
+ $('#jaa-dia').onclick=async()=>{
+  const url=diaUrl(v,n),nimi=v.id+'-'+n+'.jpg';
+  try{
+   if(navigator.canShare){
+    const res=await fetch(url);if(!res.ok)throw Error();
+    const files=[new File([await res.blob()],nimi,{type:'image/jpeg'})];
+    if(navigator.canShare({files}))return await navigator.share({files});
+   }
+  }catch(err){if(err.name==='AbortError')return}
+  const a=document.createElement('a');a.href=url;a.download=nimi;a.click();ilmoita('Tallenna dia ja jaa se kuvana.');
+ };
+ }];
+}
 const verkostot=KEHITA.filter(k=>k.vinkit);
 function vierailu(k){
  const omat=IDEAT.filter(i=>i.tekija===k.otsikko||(k.id==='traskandan-ystavat'&&i.tekija?.startsWith('Träskändan')));
@@ -1368,13 +1592,19 @@ function yhteistyokartta(){
 
 const SIVUT={
  kylassa(id){
+  const tarina=vierailut.find(v=>v.id===id);
+  if(tarina)return vierailutarina(tarina);
   const toimija=verkostot.find(k=>k.id===id);if(toimija)return vierailu(toimija);
-  const nimet=[...new Set(IDEAT.map(k=>k.tekija).filter(Boolean))];
-  return ['Kylässä',osa(`<div class="kyla">${osionimi('kylassa','Kylässä')}<p class="karki">Mitä muissa naapurustoissa on kokeiltu? Tutustukaa ideoihin toteuttajittain ja pohtikaa, mitä voisitte soveltaa omalla alueellanne.</p><h2>Yhteistyötä naapurustoissa</h2><div class="kyla-linkit">${verkostot.map(k=>`<a class="nappi vaalea" href="#/kylassa/${k.id}">${e(k.otsikko)}</a>`).join('')}</div>${nimet.map(n=>`<h2>${e(n)}</h2>${ruudukko(IDEAT.filter(k=>k.tekija===n))}`).join('')}</div>`)];
+  return ['Kylässä',osa(`${osionimi('kylassa','Kylässä')}
+  <p class="karki">Lähde mukaan vierailulle espoolaisiin naapurustoihin. Mitä muut ovat kokeilleet ja mitä voisit viedä mukanasi omaan naapurustoosi?</p>
+  <div class="vierailut">${vierailut.map(v=>`<a class="vierailukortti" href="#/kylassa/${v.id}">
+  <img src="${diaUrl(v,1)}" alt=""><div><b>${e(v.paikka)}</b><h2>${e(v.nimi)}</h2>
+  <p>${e(v.kuvaus)}</p><strong>Avaa vierailutarina →</strong></div></a>`).join('')}</div>`,'vierastausta')];
  },
  kuvakierros,
  ''(){return['',`<section class="osa tumma"><div class="sisus alku"><div><h1 tabindex="-1">Mitä tehtäisiin yhdessä?</h1><p>${IDEAT.length} naapurustoissa toteutettua ideaa. Valitse yksi, jaa se naapureille ja kokeilkaa pienesti.</p><div class="napit"><button class="nappi" data-nosta>Nosta kortti</button><button class="nappi" data-suodattimiin>Selaa ideoita</button></div></div><div class="viuhka">${['siivoustalkoot','pyoranhuolto','sadonkorjuujuhla'].map(i=>`<div>${kortti(hae(i))}</div>`).join('')}</div></div></section>`
  +osa(`<h2>Ideoita naapurustoista</h2>${suodattimet()}`,'vaalea-tausta')
+ +osa(`<h2>Löytäkää oma tapanne aloittaa</h2><div class="ovet valissa">${ovet()}</div>`)
  +(ASETUKSET.lomake?osa(`<h2>Kokeilitteko jo jotakin?</h2><p>Kertokaa, mitä teitte ja mitä opitte. Voitte myös ehdottaa uutta ideaa.</p><div class="napit">${lomake('Kerro kokeilusta tai ideasta')}</div>`):''),kytke]},
  ideat(){return['Ideoi',osa(`${osionimi('ideat','Ideoi')}${suodattimet()}`,'vaalea-tausta'),kytke]},
  keskustele(){
@@ -1450,7 +1680,7 @@ const SIVUT={
   const jaa=`<button class="nappi" data-jaa="${k.id}">Jaa kortti</button>`;
   if(k.tyyppi==='ideoi')s+=`<div class="napit"><a class="nappi" href="#/kortti/kokeilu/${k.id}">Tehkää tästä oma kokeilu</a>${jaa.replace('nappi','nappi vaalea')}${pk}</div><p style="margin-top:22px">${e(k.kuvaus)}</p><h2>Näin pääsette alkuun</h2><ol class="askeleet">${k.askeleet.map(a=>`<li>${e(a)}</li>`).join('')}</ol><p class="pieni"><b>Kokeilkaa ensin pienesti</b>${e(k.pieni)}</p><h2>Tarvitsette</h2><ul class="lista">${k.tarvitsette.map(a=>`<li>${e(a)}</li>`).join('')}</ul><dl class="tiedot"><div><dt>Vaivannäkö</dt><dd>${pisteet(k.vaiva)}${k.vaiva}/3</dd></div><div><dt>Mittakaava</dt><dd>${e(k.mitta.join(', '))}</dd></div><div><dt>Idean toteuttaja</dt><dd>${e(k.tekija)}</dd></div></dl><div class="napit"><a class="nappi vaalea" href="#/kortti/kokeilu">Suunnitelkaa kokeilu</a>${lomake('Kerro, miten kokeilitte')}</div>`;
   else if(k.tyyppi==='keskustele')s+=`<div class="kysymys"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p></div><div class="napit">${OIVALLUKSET[k.id]?polkunappi(k):''}<button class="nappi" data-nakyma="${k.id}">Näytä koko ruudulla</button>${jaa.replace('nappi','nappi vaalea')}${pk}</div><div class="aiheet" style="margin-top:26px">${k.ingressi?`<p>${e(k.ingressi)}</p>`:''}${(k.aiheet||[]).map(a=>`<h3>${e(a[0])}</h3><p>${e(a[1])}</p>`).join('')}${k.lista?`<ul class="lista">${k.lista.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`:''}${k.loppu?`<p style="margin-top:14px">${e(k.loppu)}</p>`:''}</div><h2><label for="m0">Muistiinpanot</label></h2><textarea id="m0" data-muisti="${k.id}-0"></textarea><p class="huom ei-tulosteta">Muistiinpanot tallentuvat vain tämän laitteen selaimeen.</p>`;
-  else if(k.vinkit)s+=`<div class="napit">${jaa}${pk}</div><div class="napit"><a href="#/kylassa/${k.id}">Tutustu toimijaan Kylässä-osiossa</a><a href="#/kehita/yhteistyokartta">Avaa yhteistyökartta</a></div><h2>Mahdollisuus</h2><p>${e(k.mahdollisuus)}</p><h2>Verkostoresepti</h2><p class="pieni" style="margin-top:0">${e(k.resepti)}</p><h2>Vinkit omaan toimintaan</h2><ul class="lista">${k.vinkit.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`;
+  else if(k.vinkit)s+=`<div class="napit">${jaa}${pk}</div><div class="napit"><a href="#/kylassa/${vierailut.find(v=>v.kortit.includes(k.id))?.id||k.id}">Tutustu toimijaan Kylässä-osiossa</a><a href="#/kehita/yhteistyokartta">Avaa yhteistyökartta</a></div><h2>Mahdollisuus</h2><p>${e(k.mahdollisuus)}</p><h2>Verkostoresepti</h2><p class="pieni" style="margin-top:0">${e(k.resepti)}</p><h2>Vinkit omaan toimintaan</h2><ul class="lista">${k.vinkit.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`;
   const alku=`<a class="takaisin" href="${paluu[0]}">${paluu[1]}</a>`;
   if(k.id==='arviointi')return oppikortti(k,lahde,alku,pk);
   if(k.id==='kokeilu')return kokeilukortti(k,lahde,alku,pk);
@@ -1465,7 +1695,7 @@ function suodata(){
  const h=suod.haku.trim().toLowerCase(), rajattu=!!(suod.teema||suod.vaiva||suod.mitta||h), etusivu=!location.hash.slice(2), l=virta().filter(k=>(!suod.teema||k.teema===suod.teema)&&(!suod.vaiva||k.vaiva==suod.vaiva)&&(!suod.mitta||k.mitta.includes(suod.mitta))&&(!h||[k.otsikko,k.karki,k.kuvaus,k.tekija,TEEMAT[k.teema],...k.askeleet,...k.tarvitsette].join(' ').toLowerCase().includes(h)));
  document.querySelectorAll('[data-teema]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.teema===suod.teema));
  $('#f-maara').textContent=l.length===1?'1 idea':l.length+' ideaa';
- $('#f-tulos').innerHTML=etusivu&&!rajattu?ruudukko(l.slice(0,8))+ovet()+ruudukko(l.slice(8,16))+keskustelunosto(hae('paljon-hyvaa'))+ruudukko(l.slice(16)):l.length?ruudukko(l):`<p>Näillä valinnoilla ei löytynyt ideoita.</p><div class="napit"><button class="nappi" data-nollaa>Näytä kaikki ideat</button></div>`;
+ $('#f-tulos').innerHTML=etusivu&&!rajattu?ruudukko(l.slice(0,8))+ruudukko(l.slice(8,16))+keskustelunosto(hae('paljon-hyvaa'))+ruudukko(l.slice(16)):l.length?ruudukko(l):`<p>Näillä valinnoilla ei löytynyt ideoita.</p><div class="napit"><button class="nappi" data-nollaa>Näytä kaikki ideat</button></div>`;
  $('#f-tyhjenna').hidden=!rajattu||!l.length;
  kelluva();
 }
@@ -1490,6 +1720,7 @@ $('header').addEventListener('click',ev=>{
 history.scrollRestoration='manual';
 const kohdat={};let avain=null,edellinen='';
 function nayta(){
+ document.onkeydown=null;
  valikko(false);
  if(location.hash&&!location.hash.startsWith('#/'))return;
  if(avain)kohdat[avain]=scrollY;
@@ -1735,8 +1966,8 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if('nosta'in d)location.hash='#/kortti/'+IDEAT[Math.floor(Math.random()*IDEAT.length)].id;
  else if('teema'in d){suod.teema=d.teema;suodata()}
- else if('nollaa'in d){suod={teema:'',vaiva:'',mitta:'',haku:''};kentat();suodata();$('#suodattimet button').focus({preventScroll:true})}
  else if('suodattimiin'in d){$('#suodattimet').scrollIntoView({block:'start'});$('#suodattimet button').focus({preventScroll:true})}
+ else if('nollaa'in d){suod={teema:'',vaiva:'',mitta:'',haku:''};kentat();suodata();$('#suodattimet button').focus({preventScroll:true})}
  else if(d.jaa)avaaJako(hae(d.jaa));
  else if(d.pakkaan){const on=pakka.includes(d.pakkaan);pakka=on?pakka.filter(x=>x!==d.pakkaan):[...pakka,d.pakkaan];muisti.tallenna('pakka',pakka);maara();b.textContent=on?'Lisää pakkaan':'Pakassa, poista';b.setAttribute('aria-pressed',!on);ilmoita(on?'Poistettu pakasta':'Lisätty pakkaan')}
  else if(d.poista){pakka=pakka.filter(x=>x!==d.poista);muisti.tallenna('pakka',pakka);maara();nayta();ilmoita('Poistettu pakasta')}
