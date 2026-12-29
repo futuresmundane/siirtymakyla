@@ -107,6 +107,23 @@ dialog::backdrop{background:#0b1a07b3}
 #ilmoitus{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--muste);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:20;max-width:calc(100% - 32px)}#ilmoitus:empty{display:none}
 @media(max-width:760px){.sivu,.jako{grid-template-columns:minmax(0,1fr)}.jako canvas{max-height:38dvh}header{position:static}header .sisus{padding-bottom:6px}.viuhka{height:450px}nav{width:calc(100% + 20px);margin:0 -10px;flex-wrap:wrap;gap:0}nav a{padding:10px;font-size:16px}.sirut{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--reuna));padding:4px var(--reuna)}.siru{flex:none}.kentat label{flex:1 1 130px}.kentat label:first-child{flex-basis:100%}}
 @media print{header,.kelluva,footer,.napit,.takaisin,.ei-tulosteta{display:none!important}.osa{padding:0 0 16px}.ruudukko{grid-template-columns:repeat(3,1fr)}.kortti,.pohja label{break-inside:avoid;box-shadow:none;border:1px solid #999}textarea{border:0}}
+/* Tietoa pakasta */
+.tarina{max-width:800px;margin:auto;font-size:clamp(17px,2vw,20px);line-height:1.65}
+.tarina h1,.tarina h2{color:var(--metsa)}
+.tarina h2{margin-top:2em}
+.tarina h3{margin-top:1.5em;font-size:1.15em}
+.tarina p{margin-top:.85em}
+.tarina .johdanto{font-weight:750;font-size:1.22em;line-height:1.4}
+.tarina figure{margin:2em 0}
+.tarina figure img{aspect-ratio:16/9;height:auto;border-radius:20px}
+.tarina figcaption{font-size:.84em;margin-top:.5em}
+.tarina .logot{height:auto;max-width:480px;margin:2em auto}
+.tarina .teemaotsikko{border-left:7px solid var(--luon);padding-left:.55em}
+.tarina .lataukset{background:#f2f5ee;padding:clamp(18px,4vw,36px);border-radius:20px;margin-top:3em}
+.tarina .lataukset h2{margin:0}
+.tarina ul{padding-left:1.2em;margin-top:.75em}
+.tarina li+li{margin-top:.45em}
+.tarina .nappi{font-size:17px;text-align:center}
 </style>
 </head>
 <body>
@@ -450,11 +467,55 @@ const SIVUT={
  pakka(a){const jaettu=a?[...new Set(a.split(','))].map(hae).filter(Boolean):null, l=jaettu||pakka.map(hae);
   if(!l.length)return['Oma pakka',osa(`<h1 tabindex="-1">Oma pakka</h1><p class="karki">Pakka on vielä tyhjä.</p><p style="margin-top:8px">Avaa kortti ja valitse "Lisää pakkaan". Voit jakaa valitut kortit linkkinä vaikka kokouskutsussa.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)];
   return[jaettu?'Jaettu pakka':'Oma pakka',osa(`<h1 tabindex="-1">${jaettu?'Sinulle jaettu pakka':'Oma pakka'}</h1><p class="karki">${l.length===1?'1 kortti':l.length+' korttia'}</p><div class="napit">${jaettu?`<button class="nappi" data-ota="${l.map(k=>k.id).join()}">Lisää omaan pakkaan</button>`:'<button class="nappi" data-jaapakka>Jaa pakka linkkinä</button>'}<button class="nappi vaalea" data-tulosta>Tulosta</button></div>${ruudukko(l,!jaettu)}`)]},
- tietoa(){return['Tietoa',osa(`<div class="teksti-p"><h1 tabindex="-1">Tietoa pakasta</h1><p>Korttipakka auttaa yhdistyksiä vahvistamaan lähiluontoa, kestävää arkea ja yhteisöllisyyttä. Pakkaa voi käyttää yksin tai yhdessä, yhdistyksen kokouksissa, toiminnan suunnittelussa ja ideoinnissa sekä asukasilloissa tai yhteistyössä.</p><div class="napit"><a class="nappi" href="${ASETUKSET.lataus}" target="_blank" rel="noopener">Lataa painettava pakka</a><a class="nappi vaalea" href="${ASETUKSET.blogi}" target="_blank" rel="noopener">Siirtymäkylän blogi</a></div>
- <h2>Miksi luonto, kestävyys ja yhteisöllisyys?</h2><p>Paikallisyhdistysten toiminta tapahtuu siellä, missä ihmisten arki, yhteinen naapurusto ja lähiluonto kohtaavat. Sama toiminta voi yhtä aikaa vahvistaa suhdetta lähiluontoon, tehdä kestävästä arjesta helpompaa ja rakentaa yhteisöllisyyttä.</p>
- <h2>Mistä lisää tukea?</h2><ul class="lista"><li>alueen asukas-, kaupunginosa- tai omakotiyhdistyksestä</li><li>naapuruston muista aktiivisista toimijoista</li><li>kaupungin asukasosallisuuden, ympäristön tai kulttuurin palveluista ja avustuksista</li><li>kirjastoista, asukastiloista ja yhteisötiloista</li><li>järjestöistä, oppilaitoksista ja paikallisista yrityksistä</li></ul>
- <h2>Tekijät</h2><p>Korttipakka syntyi osana Siirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin -hanketta, jossa tutkittiin asukasyhdistysten toimintaa ja yhteiskehitettiin kokeiluja luonto- ja kestävyysteemoissa. Hanke on osa Kestävä ja luonnonläheinen Espoo -ohjelmaa. Lisäksi mukana olivat Jalotus ja kansainvälinen siirtymäliike Transition Network. Hankkeen toteutti Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane.</p><p>Korttipakan konsepti ja sisällöt: Anni Leppänen ja Maija Tiensuu. Taitto: Maija Tiensuu. Kiitos kaikille yhdistyksille, jotka osallistuivat hankkeeseen ja pakan kehittämiseen!</p><p>Korttipakkaa saa jakaa ja jatkokehittää avoimesti lisenssin CC BY 4.0 mukaisesti.</p>
- <h2>Tietosuoja</h2><p>Sivu ei käytä evästeitä eikä kävijäseurantaa. Oma pakka ja muistiinpanot tallentuvat vain tämän laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot. Sivu on GitHub Pages -palvelussa, joka voi kirjata kävijöiden IP-osoitteita tietoturvan vuoksi.</p></div>`)]},
+ tietoa(){return['Tietoa',osa(`<article class="tarina">
+ <h1 tabindex="-1">Terveisiä Siirtymäkylästä!</h1>
+ <p class="johdanto">Mitä kaikkea voimme tehdä yhdessä omassa naapurustossamme luonnon, kestävän arjen ja yhteisöllisyyden hyväksi?</p>
+ <p>Siirtymä tarkoittaa muutosta kohti ekologisesti kestävää ja sosiaalisesti oikeudenmukaista arkea ja tulevaisuutta.</p>
+ <p>Siirtymäkylässä tätä muutosta tehdään paikallisesti. Naapuruston asukkaat etsivät yhdessä käytännön tapoja vahvistaa kestävää arkea, luontosuhdetta ja yhteisöllisyyttä.</p>
+ <p>Luonto, kestävyys ja yhteisöllisyys -korttipakka on syntynyt näistä kokemuksista. Se kutsuu tutkimaan oman naapuruston mahdollisuuksia, kehittämään nykyistä toimintaa ja kokeilemaan yhdessä jotain uutta.</p>
+ <figure><img src="kuvat/sadonkorjuujuhla-2025.jpg" alt="Naapurit kokoontuvat ulkona värikkäillä liinoilla katettujen pöytien ääreen."><figcaption>Sadonkorjuujuhla syksyllä 2025.</figcaption></figure>
+ <h2>Hankkeet korttipakan taustalla</h2>
+ <h3>Kaikki alkoi Jupperista</h3>
+ <p>Siirtymäkylä sai alkunsa vuonna 2025 Espoon Jupperin asukkaiden halusta tutustua naapureihin ja lähiluontoon.</p>
+ <p>Espoon kaupungin ilmasto-osallisuuden kokeilutuella asukkaat perustivat yhteisöviljelmän, havainnoivat luontoa ja järjestivät asukastapahtumia Kulkuspuistossa Espoon ja Vantaan rajalla.</p>
+ <p>Vuonna 2026 Siirtymäkylä jatkoi asukastoimintaa, aloitti uusia hankkeita ja verkostoitui muiden toimijoiden kanssa.</p>
+ <h3>Naapurustoista oppimassa</h3>
+ <p>Korttipakka syntyi osana <em>Siirtymäkylätoimintaa Espoon ja Helsingin naapurustoihin</em> -hanketta. Hankkeessa tutkittiin asukasyhdistysten toimintaa ja kehitettiin yhdessä kokeiluja luonto- ja kestävyysteemoissa.</p>
+ <p>Korttipakka kokoaa yhteen naapurustoissa toteutettuja ideoita, yhdistysten kokemuksia ja kysymyksiä, joiden avulla muutkin voivat kehittää omaa toimintaansa.</p>
+ <h2>Rahoittajat ja yhteistyökumppanit</h2>
+ <p>Hankkeen toteuttivat Siirtymäkylä Jupperi ja yhteiskunnallinen yritys Futures mundane.</p>
+ <p>Hanke on osa Espoon kaupungin <a href="https://www.espoo.fi/fi/kaupunki-ja-paatoksenteko/kestava-ja-luonnonlaheinen-espoo-kehitysohjelma">Kestävä ja luonnonläheinen Espoo</a> -ohjelmaa. Mukana olivat myös <a href="https://www.jalotus.fi/">Jalotus</a> ja kansainvälinen siirtymäliike <a href="https://transitionnetwork.org/">Transition Network</a>.</p>
+ <img class="logot" src="kuvat/kumppanit.png" alt="" loading="lazy">
+ <h2>Miksi luonto, kestävyys ja yhteisöllisyys?</h2>
+ <p>Paikallisyhdistysten toiminta tapahtuu siellä, missä ihmisten arki, yhteinen naapurusto ja lähiluonto kohtaavat. Näiden kolmen teeman avulla voitte tunnistaa toimintanne vahvuuksia ja löytää uusia mahdollisuuksia.</p>
+ <h3 class="teemaotsikko">Luonto</h3>
+ <p>Lähiluonto on monelle tärkeä osa omaa asuinympäristöä. Luonnon havainnointi, luontotaitojen oppiminen ja yhteiset luontoteot voivat vahvistaa luontosuhdetta, luonnon monimuotoisuutta ja asukkaiden hyvinvointia.</p>
+ <h3 class="teemaotsikko" style="border-color:var(--ruok)">Kestävyys</h3>
+ <p>Yhdessä on helpompi kokeilla, miten kulutusta ja päästöjä voisi vähentää arjessa. Samalla voi oppia uutta vaikkapa tavaroiden korjaamisesta, jakamisesta ja yhteisöviljelystä.</p>
+ <h3 class="teemaotsikko" style="border-color:var(--koht)">Yhteisöllisyys</h3>
+ <p>Yhteinen tekeminen auttaa tutustumaan naapureihin, rakentamaan luottamusta ja löytämään oman paikan yhteisössä. Jokaisella on kokemuksia, taitoja ja ajatuksia, joista muut voivat oppia.</p>
+ <figure><img src="kuvat/iso/k31.jpg" loading="lazy" alt="Sadonkorjuupöydällä on vihanneksia, omenoita ja auringonkukkia"><figcaption><a href="#/kortti/sadonkorjuujuhla">Sadonkorjuujuhla</a> kokoaa naapurit yhteisen pöydän ääreen.</figcaption></figure>
+ <p>Yhdessä perustettu viljelylaatikko voi tarjota ravintoa pölyttäjille, opettaa ruoan kasvattamista ja synnyttää uusia ystävyyksiä. Yhdessä pienessä teossa voivat toteutua kaikki kolme teemaa.</p>
+ <section class="lataukset">
+ <h2>Korttipakka käyttöösi</h2>
+ <p>Voit käyttää korttipakkaa verkossa, ladata sen omalle laitteellesi tai hakea käyttöösi painetun pakan.</p>
+ <div class="napit"><a class="nappi" href="korttipakka.pdf" download>Lataa korttipakka (PDF, 40 Mt)</a><a class="nappi vaalea" href="kayttoohje.pdf" download>Lataa käyttöohje (PDF)</a></div>
+ <h3>Hae painettu korttipakka</h3>
+ <p>Tarkista aukioloajat ja varmista pakan saatavuus noutopaikasta ennen käyntiä.</p>
+ <ul><li><a href="https://www.espoo.fi/fi/toimipisteet/kaupunkiympariston-asiakaspalvelu">Espoon kaupunkiympäristön asiakaspalvelu</a></li>
+ <li><a href="https://www.espoo.fi/fi/toimipisteet/villa-elfvikin-luontotalo">Villa Elfvikin luontotalo</a></li></ul>
+ </section>
+ <h2>Yhdessä tehty, kaikkien käytettäväksi</h2>
+ <p>Lämmin kiitos kaikille yhdistyksille ja asukkaille, jotka ovat jakaneet kokemuksiaan, osallistuneet kokeiluihin ja olleet mukana kehittämässä korttipakkaa!</p>
+ <p><strong>Korttipakan konsepti ja sisällöt</strong><br>Anni Leppänen ja Maija Tiensuu</p>
+ <p><strong>Taitto</strong><br>Maija Tiensuu</p>
+ <p>Korttipakkaa saa jakaa, soveltaa ja jatkokehittää <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">Creative Commons Nimeä 4.0 -lisenssin</a> mukaisesti. Mainitse alkuperäiset tekijät ja kerro tekemistäsi muutoksista.</p>
+ <h2>Yhteystiedot ja tietosuoja</h2>
+ <p>Haluatko kuulla lisää Siirtymäkylän toiminnasta, antaa palautetta korttipakasta tai kertoa oman naapurustosi kokemuksista? Löydät Siirtymäkylän sosiaalisesta mediasta nimellä <strong>@siirtymakyla</strong>.</p>
+ <h3>Tietosuoja</h3>
+ <p>Sivusto ei käytä evästeitä eikä kävijäseurantaa. Oma pakka ja muistiinpanot tallentuvat vain käyttämäsi laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot.</p>
+ <p>Sivusto toimii GitHub Pages -palvelussa, joka voi kirjata kävijöiden IP-osoitteita tietoturvan vuoksi.</p>
+ </article>`)]},
  kortti(id){const k=hae(id);if(!k)return SIVUT.puuttuu();if(id==='polku')return SIVUT.kehita();
   const paluu=k.tyyppi==='ideoi'?['#/ideat','Kaikki ideat']:k.tyyppi==='kehita'?['#/kehita','Kehittämisen polku']:['#/keskustele','Kaikki keskustelukortit'];
   const pk=`<button class="nappi vaalea" data-pakkaan="${k.id}" aria-pressed="${pakka.includes(k.id)}">${pakka.includes(k.id)?'Pakassa, poista':'Lisää pakkaan'}</button>`;

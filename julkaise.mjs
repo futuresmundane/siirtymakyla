@@ -28,7 +28,7 @@ const e = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '
 fs.rmSync(path.join(kohde, 'kortti'), { recursive: true, force: true });
 fs.mkdirSync(path.join(kohde, 'kortti'), { recursive: true });
 fs.cpSync('kuvat', path.join(kohde, 'kuvat'), { recursive: true });
-for (const f of ['nunito.woff2', 'jakokuva.jpg']) fs.copyFileSync(f, path.join(kohde, f));
+for (const f of ['nunito.woff2', 'jakokuva.jpg', 'korttipakka.pdf', 'kayttoohje.pdf']) fs.copyFileSync(f, path.join(kohde, f));
 fs.writeFileSync(path.join(kohde, 'index.html'), html.replace('content="OSOITE/', `content="${e(osoite)}/`));
 
 for (const k of kortit) {
