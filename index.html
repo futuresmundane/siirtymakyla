@@ -67,8 +67,44 @@ header nav .pakka-linkki[aria-current]{background:var(--ruok)}
 }
 .kyla h2{margin-top:32px;font-size:24px}
 .kyla .ruudukko{margin-top:14px}
-.kuvavalinta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:24px}
-.kuvavalinta img{aspect-ratio:5/4;border-radius:var(--kulma);height:auto}
+.kr .osionimi{font-size:clamp(26px,3.8vw,46px)}
+.kr-asetukset,.kr-otsake{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:24px}
+.kr-asetukset label,.kr-otsake h2{flex:1 1 270px}
+.kr label{font-weight:750}
+#kr-oma:not([hidden]){display:block;margin-top:16px}
+.kr-otsake{align-items:center;margin-top:32px}
+.kr-otsake .napit{margin:0}
+.kr-otsake h2,#kr-esityskysymys{font-size:clamp(23px,2.1vw,34px);line-height:1.2;overflow-wrap:anywhere}
+.kr button:disabled{opacity:.55;cursor:default}
+.kuvavalinta{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,16px);margin-top:22px}
+.kuvavalinta button{position:relative;cursor:zoom-in;border:none;background:var(--lehti);padding:0;border-radius:14px;overflow:hidden;aspect-ratio:5/4}
+.kuvavalinta span{position:absolute;left:8px;top:8px;background:#fff;color:var(--muste);font-size:clamp(16px,1.5vw,24px);font-weight:900;border-radius:50%;min-width:2em;line-height:2;box-shadow:0 1px 5px #0004}
+.kuvavalinta button:hover{outline:3px solid var(--ruok)}
+body:has(.kr dialog[open]){overflow:hidden}
+.kr dialog{width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#172e18;color:white;overscroll-behavior:contain}
+.kr dialog :focus-visible{outline-color:var(--ruok)}
+.kr dialog .nappi{color:var(--muste);padding:8px 14px}
+.kr-sali{min-height:100%;padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;gap:16px}
+#kr-esityskysymys{flex:1 1 65%}
+#kr-esityskuvat{margin:0}
+#kr-valokuva{height:0;min-height:180px;flex:1;object-fit:contain}
+#kr-iso .kr-sali{height:100%}
+#kr-numero{font-size:21px}
+@media(min-width:740px) and (orientation:landscape), (min-width:481px) and (max-width:739px){
+ #kr-esitys .kr-sali{height:100%}
+ #kr-esityskuvat.kr-tusina{flex:1;grid-template-rows:repeat(3,minmax(90px,1fr));min-height:0;align-self:center;width:min(100%,165dvh)}
+ .kr-tusina button{aspect-ratio:auto;min-height:0}
+ @media(max-width:739px){#kr-esityskuvat.kr-tusina{grid-template-rows:repeat(4,minmax(80px,1fr))}}
+}
+@media(max-width:739px){.kuvavalinta{grid-template-columns:repeat(3,1fr)}.kr .nappi{font-size:15px;padding:8px 12px}.kr-asetukset label{flex-basis:100%}}
+@media(orientation:landscape) and (max-height:500px){
+ #kr-esitys .kr-sali{height:100%;padding:10px;gap:8px}
+ #kr-esityskuvat.kr-tusina{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(60px,1fr));width:min(100%,165dvh);min-height:0;flex:1;align-self:center}
+ #kr-esityskysymys{font-size:clamp(18px,2.7vw,23px)}
+ #kr-esityskuvat span{font-size:14px;left:4px;top:4px}
+}
+@media(max-width:480px){#kr-kuvat{grid-template-columns:repeat(2,1fr)}.kuvavalinta span{left:4px;top:4px;font-size:14px}.kr-asetukset,.kr-otsake .napit{gap:7px}.kr .nappi{padding:8px 10px}.kr .osionimi{align-items:start}.kr-sali .o-rivi{gap:6px}#kr-esityskuvat button{aspect-ratio:1}}
+
 /* Painikkeet */
 .nappi{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid transparent;border-radius:99px;padding:8px 22px;font-weight:800;line-height:1.2;background:var(--ruok);text-decoration:none;cursor:pointer}
 .nappi:hover{filter:brightness(.95)}.nappi.vaalea{background:#fff;border-color:var(--metsa)}
@@ -172,6 +208,34 @@ dialog{border:0;border-radius:18px;padding:0;color:inherit;max-width:860px;width
 dialog::backdrop{background:#0b1a07b3}
 .jako{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:24px;padding:24px}.jako canvas{width:100%;max-height:62dvh;object-fit:contain;display:block;background:#eef2e9;border-radius:10px}
 .jako .napit{margin-top:14px}.jako label{font-weight:700;display:block;margin-top:14px}
+.teemakortit{margin-top:clamp(36px,5vw,60px)}
+.teemakortit h2,.toimintakortit h2{color:var(--metsa);max-width:34ch;line-height:1.16}
+@media(min-width:740px){.teemakortit .ruudukko{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.toimintakortit .ruudukko{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}}
+.nakyma #n-otsikko{font-weight:800;font-size:clamp(18px,2vw,26px);color:var(--hiekka);margin-bottom:24px}
+.nakyma .nappi:disabled{opacity:.6;cursor:default}
+.polkunappi{position:relative;margin-top:auto;padding:9px 12px;font-size:16px}
+.teemakortit .teksti>p{margin-bottom:10px}
+.teemakortit>p{margin-top:12px;max-width:65ch}
+#oivallus{width:100%;height:100dvh;max-height:none;max-width:none;border-radius:0;background:#f6f8f2;color:var(--muste);overscroll-behavior:contain}
+body:has(#oivallus[open]){overflow:hidden}
+.o-kehys{min-height:100%;display:flex;flex-direction:column;gap:24px;padding:clamp(16px,3vw,48px) var(--reuna);max-width:1500px;margin:auto}
+.o-rivi{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.o-rivi strong{font-size:clamp(17px,2vw,26px)}
+.o-rivi .nappi{padding:8px 16px}
+#o-valinta{width:min(100%,36ch);margin:0;text-overflow:ellipsis}
+#o-sivu{margin:auto 0;max-width:1100px}
+#o-sivu:focus{outline:none}
+#o-sivu h2{color:var(--metsa);font-size:clamp(29px,4.2vw,64px);line-height:1.13}
+#o-sivu p,#o-sivu li{font-size:clamp(18px,2vw,30px);line-height:1.45;max-width:62ch;margin-top:16px;text-wrap:pretty}
+#o-sivu .o-kysymys{font-size:clamp(24px,3.2vw,48px);font-weight:800;line-height:1.22;text-wrap:balance;margin:clamp(20px,4vh,48px) 0 12px;padding-left:.65em;border-left:7px solid var(--ruok)}
+#o-sivu summary{cursor:pointer;font-weight:800;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+#o-sivu details p{background:var(--lehti);padding:16px 22px;border-radius:var(--kulma);margin:0}
+#o-sivu ol{padding-left:1.5em}
+.o-alku{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:4vw}
+.o-alku img{height:auto;aspect-ratio:5/4;border-radius:var(--kulma)}
+#o-ed:disabled{visibility:hidden}
+@media(max-width:700px){.o-alku{grid-template-columns:1fr}.o-alku img{aspect-ratio:2.6}.o-rivi strong{flex:1}.o-rivi .nappi{font-size:16px;padding:8px 12px}#o-valinta{width:100%;order:-1}.o-kehys{gap:16px}}
 .nakyma{max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;background:var(--metsa);color:#fff}
 .nakyma>div{min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,5vw,64px)}.nakyma p{font-size:clamp(30px,5.6vw,76px);line-height:1.15;font-weight:800;margin:auto 0;text-wrap:balance}.nakyma .nappi{color:var(--muste)}
 #ilmoitus{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--muste);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:20;max-width:calc(100% - 32px)}#ilmoitus:empty{display:none}
@@ -193,6 +257,30 @@ dialog::backdrop{background:#0b1a07b3}
 .tarina ul{padding-left:1.2em;margin-top:.75em}
 .tarina li+li{margin-top:.45em}
 .tarina .nappi{font-size:17px;text-align:center}
+/* Oivallusseinä */
+#seina{max-width:1120px;padding:clamp(16px,3vw,36px);background:#fafbf7;overscroll-behavior:contain}
+body:has(#seina[open]){overflow:hidden}
+#seina [hidden],#seinapaperi{display:none}
+.seina-alku,#lappulomake fieldset{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;padding:0;border:none}
+.seina-alku label{display:flex;align-items:center;gap:10px;font-weight:800}
+#seina-teema{width:auto;margin:0;color:var(--muste);opacity:1}
+.l0{--paperi:var(--lehti)}.l1{--paperi:var(--hiekka)}.l2{--paperi:var(--persikka)}
+#lappulomake label{display:flex;align-items:center;gap:7px;min-height:44px;background:var(--paperi);padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer}
+#lappulomake label:has(:checked){box-shadow:inset 0 0 0 2px var(--metsa)}
+#lappulomake input{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--metsa)}
+#lappu-teksti{margin-top:12px}
+#lappulomake .napit{margin-top:10px;align-items:center}
+#seina-laput,#o-kooste{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
+#seina-laput section:not(:has(.lappu)){display:none}
+#seina-laput h3{border-bottom:5px solid var(--paperi);padding-bottom:8px}
+.lappu,.kooste{background:var(--paperi);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.lappu{margin-top:12px;padding-bottom:4px}
+.lappu p,.kooste li{white-space:pre-wrap}
+.lappu button{background:none;border:none;text-decoration:underline;min-height:44px;padding:0 12px 0;font-size:15px;cursor:pointer}
+#o-sivu .kooste li{font-size:18px;margin-top:8px}
+.kooste ul{padding-left:20px}
+@media(max-width:600px){#seina .nappi,#o-seina{font-size:15px;padding:8px 12px}#lappulomake fieldset{gap:6px}#lappulomake label{font-size:15px;padding:8px}#o-nimi{flex-basis:100%}}
+@media print{body:has(#seina[open]){overflow:visible}body:has(#seina[open])>*:not(#seinapaperi){display:none!important}body:has(#seina[open]) #seinapaperi{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:13pt/1.5 Nunito,sans-serif}}
 </style>
 </head>
 <body>
@@ -237,7 +325,40 @@ dialog::backdrop{background:#0b1a07b3}
 <label for="viesti">Viesti</label><textarea id="viesti" rows="5"></textarea>
 <label for="muoto">Kuvan muoto</label><select id="muoto"><option value="1350">Ryhmään tai syötteeseen (4:5)</option><option value="1920">Tarinaan tai tilapäivitykseen (9:16)</option></select>
 <div class="napit"><button class="nappi" id="j-kuva">Jaa kuva</button><a class="nappi vaalea" id="j-wa" target="_blank" rel="noopener">Lähetä linkki WhatsAppissa</a><button class="nappi vaalea" id="j-kopioi">Kopioi viesti</button><button class="nappi vaalea" id="j-lataa">Lataa kuva</button><button class="nappi vaalea" id="j-sulje">Sulje</button></div></div></div></dialog>
-<dialog id="nakyma" class="nakyma" aria-label="Keskustelukysymys"><div><span id="n-otsikko"></span><p id="n-kysymys"></p><div class="napit"><button class="nappi" id="n-seur">Seuraava kysymys</button><button class="nappi" id="n-sulje">Sulje</button></div></div></dialog>
+<dialog id="seina" aria-labelledby="seina-otsikko">
+ <div class="o-rivi"><h2 id="seina-otsikko">Oivallusseinä</h2><button class="nappi vaalea" id="seina-paluu">Sulje</button></div>
+ <div class="seina-alku"><label>Teema<select id="seina-teema"></select></label><strong id="seina-aihe"></strong></div>
+ <p class="huom">Laput säilyvät tämän selaimen muistissa teemoittain. Muut osallistujat näkevät ne, kun näytät seinän tai jaat yhteenvedon.</p>
+ <form id="lappulomake">
+  <fieldset><legend class="piilo">Lapun tyyppi</legend>
+   <label class="l0"><input type="radio" name="laji" value="0" checked>Tätä teemme jo</label>
+   <label class="l1"><input type="radio" name="laji" value="1">Uusi oivallus</label>
+   <label class="l2"><input type="radio" name="laji" value="2">Idea meille</label>
+  </fieldset>
+  <textarea id="lappu-teksti" rows="2" placeholder="Kirjoita yksi ajatus…" aria-label="Lapun teksti" required></textarea>
+  <div class="napit"><button id="lappu-tallenna" class="nappi">Lisää lappu</button><button type="button" class="nappi vaalea" id="lappu-peru" hidden>Peruuta</button><span id="seina-tila" role="status"></span></div>
+ </form>
+ <div id="seina-laput"></div>
+ <div class="napit" id="seina-vienti">
+  <button class="nappi vaalea" id="seina-kopioi">Kopioi yhteenveto</button>
+  <button class="nappi vaalea" id="seina-lataa">Tallenna (.txt)</button>
+  <button class="nappi vaalea" id="seina-tulosta">Tulosta</button>
+  <button class="nappi vaalea" id="seina-jaa">Jaa yhteenveto</button>
+  <a class="nappi" href="#/kehita" id="seina-kehita">Siirry kehittämään</a>
+ </div>
+</dialog>
+<pre id="seinapaperi"></pre>
+<dialog id="oivallus" aria-labelledby="o-nimi">
+ <div class="o-kehys">
+  <div class="o-rivi"><strong id="o-nimi"></strong><button class="nappi" id="o-seina" data-seina>Oivallusseinä</button><button class="nappi vaalea" id="o-sulje">Sulje</button></div>
+  <div id="o-sivu" tabindex="-1" aria-live="polite"></div>
+  <div class="o-rivi"><button class="nappi vaalea" id="o-ed">Edellinen</button>
+   <select id="o-valinta" aria-label="Siirry Oivalluspolun kohtaan"></select>
+   <button class="nappi" id="o-seur">Aloita</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="nakyma" class="nakyma" aria-label="Keskustelukysymys"><div><span id="n-otsikko"></span><p id="n-kysymys" aria-live="polite"></p><div class="napit"><button class="nappi vaalea" id="n-ed">Edellinen kysymys</button><button class="nappi" id="n-seur">Seuraava kysymys</button><button class="nappi vaalea" id="n-sulje">Sulje</button></div></div></dialog>
 <div id="ilmoitus" role="status"></div>
 
 <script>
@@ -537,8 +658,9 @@ const muisti={lue(a,o){try{return JSON.parse(localStorage.getItem('lky-'+a))??o}
 let pakka=muisti.lue('pakka',[]).filter(hae), suod={teema:'',vaiva:'',mitta:'',haku:''}, ajastin;
 const ilmoita=t=>{$('#ilmoitus').textContent=t;clearTimeout(ajastin);ajastin=setTimeout(()=>$('#ilmoitus').textContent='',3500)};
 const pisteet=v=>`<span class="pisteet" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=v?' class="t"':''}></i>`).join('')}</span>`;
-const kortti=(k,poisto)=>`<div class="kortti" style="--c:var(--${vari(k)})"><div class="nauha">${e(nauha(k))}</div><div class="kuva"><img src="kuvat/${k.kuva}.jpg" alt="" loading="lazy"></div><div class="teksti"><h3><a class="linkki" href="#/kortti/${k.id}">${e(k.otsikko)}</a></h3>${k.tyyppi==='kehita'?'':`<p>${e(k.tyyppi==='ideoi'?k.karki:k.kysymys)}</p>`}${k.vaiva?`<div class="alin">${pisteet(k.vaiva)}Vaivannäkö ${k.vaiva}/3</div>`:''}${poisto?`<button class="poista ei-tulosteta" data-poista="${k.id}">Poista pakasta<span class="piilo">: ${e(k.otsikko)}</span></button>`:''}</div></div>`;
-const ruudukko=(l,p)=>`<ul class="ruudukko">${l.map(k=>`<li>${kortti(k,p)}</li>`).join('')}</ul>`;
+const polkunappi=k=>`<button class="nappi polkunappi" data-oivallus="${k.id}" aria-haspopup="dialog">Avaa Oivalluspolku<span class="piilo"> – ${e(k.otsikko)}</span></button>`;
+const kortti=(k,poisto,polut=false)=>`<div class="kortti" style="--c:var(--${vari(k)})"><div class="nauha">${e(nauha(k))}</div><div class="kuva"><img src="kuvat/${k.kuva}.jpg" alt="" loading="lazy"></div><div class="teksti"><h3><a class="linkki" href="#/kortti/${k.id}">${e(k.otsikko)}</a></h3>${k.tyyppi==='kehita'?'':`<p>${e(k.tyyppi==='ideoi'?k.karki:k.kysymys)}</p>`}${k.vaiva?`<div class="alin">${pisteet(k.vaiva)}Vaivannäkö ${k.vaiva}/3</div>`:''}${polut?polkunappi(k):''}${poisto?`<button class="poista ei-tulosteta" data-poista="${k.id}">Poista pakasta<span class="piilo">: ${e(k.otsikko)}</span></button>`:''}</div></div>`;
+const ruudukko=(l,p,polut=false)=>`<ul class="ruudukko">${l.map(k=>`<li>${kortti(k,p,polut)}</li>`).join('')}</ul>`;
 const lomake=t=>ASETUKSET.lomake?`<a class="nappi vaalea" href="${e(ASETUKSET.lomake)}" target="_blank" rel="noopener">${t}</a>`:'';
 const tunnukset={
  kylassa:'<svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--jaka)"/><path d="M7 17l7-7 7 7m-12-2v11h10V15m-5 11v-6m5-7 4-4 7 7m-2-2v11h-6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>',
@@ -569,20 +691,114 @@ addEventListener('scroll',kelluva,{passive:true});addEventListener('resize',kell
 const ovet=()=>`<div class="ovet valissa"><a class="ovi" style="--c:var(--persikka)" href="#/ideat"><h2>Tarvitsemme idean</h2><p>Mikä sopisi teille, olisi helppo kokeilla ja innostaisi muita mukaan?</p></a><a class="ovi" style="--c:var(--hiekka)" href="#/kehita"><h2>Kehitämme nykyistä toimintaa</h2><p>Valitkaa tuttu tapahtuma, kerho tai muu toiminta ja vahvistakaa sitä Kehitä-korttien avulla.</p></a><a class="ovi" style="--c:var(--lehti)" href="#/keskustele"><h2>Emme tiedä, mistä aloittaa</h2><p>Aloittakaa Keskustele-kortista ja pohtikaa, missä vaiheessa olette.</p></a></div>`;
 const keskustelunosto=k=>`<div class="kysymys valissa"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p><div class="napit"><a class="nappi vaalea" href="#/kortti/${k.id}">Avaa keskustelukortti</a></div></div>`;
 
+/* Kuvakierros. Jaettava osoite sisältää kysymyksen ja kuvien pysyvät numerot. */
+const virikkeet=[
+ ['Kuulumiset','Mikä kuva kertoo, millä mielellä olet tänään mukana?'],
+ ['Tutustuminen','Mikä kuva kertoo sinusta jotakin, mitä muut eivät vielä tiedä?'],
+ ['Virittäytyminen','Mitä tämän kuvan tunnelmasta toivoisit yhteiseen tapaamiseemme?'],
+ ['Hyvä elämä','Mikä kuva muistuttaa sinua hyvään arkeen kuuluvasta hetkestä?'],
+ ['Voimavarat','Mikä kuva tuo mieleesi asian, josta saat voimaa?'],
+ ['Naapurusto','Mitä näistä kuvista haluaisit nähdä enemmän omassa naapurustossasi?'],
+ ['Tulevaisuus','Mikä kuva kertoo siitä, millaiseksi toivot naapurustomme muuttuvan?']
+];
+const alkuKuvat=[5,21,31,6,39,19,26,34,8,15,23,33];
+function kuvakierros(asetukset=''){
+ const osat=new URLSearchParams(asetukset);
+ const valitut=(osat.get('kuvat')||'').split(',').map(Number);
+ const kaikki=KAIKKI.map(k=>k.n);
+ const kelpaa=[12,kaikki.length].includes(valitut.length)&&new Set(valitut).size===valitut.length&&valitut.every(n=>kaikki.includes(n));
+ let sarja=kelpaa?valitut:[...alkuKuvat],pieni=sarja.length===12?sarja:sarja.slice(0,12);
+ const annettu=(osat.get('k')||'').trim().slice(0,240);
+ const alku=annettu||virikkeet[0][1];
+ const html=`<a class="takaisin" href="#/keskustele">← Takaisin keskustelukortteihin</a>
+ ${osionimi('kuvakierros','Kuvakierros – yksi kuva, monta merkitystä')}
+ <p class="karki">Valitkaa kukin mielessänne yksi kuva. Kertokaa vuorotellen kuvan numero ja miksi valitsitte sen. Saman kuvan voi valita moni.</p>
+ <div class="kr-asetukset">
+  <label>Valitse kysymys<select id="kr-aihe">${virikkeet.map(([nimi],i)=>`<option value="${i}">${nimi}</option>`).join('')}<option value="-1">Oma kysymys</option></select></label>
+  <button class="nappi vaalea" id="kr-vaihda">Vaihda kuvat</button>
+  <button class="nappi vaalea" id="kr-kaikki"></button>
+ </div>
+ <label id="kr-oma" hidden>Kirjoita oma kysymys<textarea rows="2" maxlength="240" id="kr-teksti"></textarea></label>
+ <div class="kr-otsake"><h2 id="kr-kysymys"></h2>
+ <div class="napit"><button class="nappi" id="kr-esita">Koko näyttö</button><button class="nappi vaalea" id="kr-linkki">Kopioi linkki</button></div></div>
+ <div class="kuvavalinta" id="kr-kuvat"></div>
+ <p class="huom">Avaa kuva suureksi painamalla sitä. Linkin saajat näkevät saman kysymyksen ja kuvat samassa järjestyksessä. Vastauksia ei tallenneta.</p>
+ <dialog id="kr-esitys" aria-labelledby="kr-esityskysymys"><div class="kr-sali"><div class="o-rivi"><h2 id="kr-esityskysymys"></h2><button class="nappi vaalea" id="kr-poistu">Poistu</button></div><div class="kuvavalinta" id="kr-esityskuvat"></div></div></dialog>
+ <dialog id="kr-iso" aria-labelledby="kr-numero"><div class="kr-sali"><div class="o-rivi"><strong id="kr-numero"></strong><button class="nappi vaalea" id="kr-sulje">Takaisin kuviin</button></div><img id="kr-valokuva" alt=""><div class="o-rivi"><button class="nappi vaalea" id="kr-ed">← Edellinen</button><button class="nappi vaalea" id="kr-seur">Seuraava →</button></div></div></dialog>`;
+ return ['Kuvakierros',osa(html,'kr'),()=>{
+  const aihe=$('#kr-aihe'),teksti=$('#kr-teksti'),esitys=$('#kr-esitys'),iso=$('#kr-iso');
+  aihe.value=String(virikkeet.findIndex(v=>v[1]===alku));
+  if(aihe.value==='-1')teksti.value=alku;
+  const kysymys=()=>aihe.value==='-1'?teksti.value.trim():virikkeet[aihe.value][1];
+  function paivita(){
+   const oma=aihe.value==='-1',k=kysymys();
+   $('#kr-oma').hidden=!oma;
+   $('#kr-kysymys').textContent=k||'Kirjoita ensin kysymys.';
+   $('#kr-esita').disabled=$('#kr-linkki').disabled=!k;
+  }
+  aihe.onchange=()=>{paivita();if(aihe.value==='-1')teksti.focus()};
+  teksti.oninput=paivita;
+  const kuva=i=>KAIKKI.find(k=>k.n===sarja[i]);
+  function ruudut(){
+   $('#kr-kaikki').textContent=sarja.length===12?'Näytä kaikki ('+kaikki.length+')':'Näytä 12 kuvaa';
+   $('#kr-kuvat').innerHTML=sarja.map((n,i)=>`<button data-kuvanro="${i}" aria-label="Kuva ${i+1}, ${e(kuva(i).alt)}"><img src="kuvat/${kuva(i).kuva}.jpg" alt=""><span>${i+1}</span></button>`).join('');
+  }
+  $('#kr-vaihda').onclick=()=>{
+   const joukko=kaikki.filter(n=>!pieni.includes(n));
+   pieni=Array.from({length:12},()=>joukko.splice(Math.floor(Math.random()*joukko.length),1)[0]);
+   sarja=pieni;ruudut();ilmoita('12 uutta kuvaa');
+  };
+  $('#kr-kaikki').onclick=()=>{sarja=sarja.length===12?[...pieni,...kaikki.filter(n=>!pieni.includes(n))]:pieni;ruudut()};
+  $('#kr-linkki').onclick=()=>{
+   const tiedot=new URLSearchParams({k:kysymys(),kuvat:sarja.join(',')});
+   kopioi(juuri()+'#/kuvakierros/'+encodeURIComponent(tiedot.toString()));
+  };
+  let numero=0;
+  function suurenna(i){
+   numero=(i+sarja.length)%sarja.length;
+   const k=kuva(numero);
+   $('#kr-numero').textContent='Kuva '+(numero+1)+' / '+sarja.length;
+   $('#kr-valokuva').src='kuvat/iso/'+k.kuva+'.jpg';$('#kr-valokuva').alt=k.alt;
+   if(!iso.open)iso.showModal();
+  }
+  $('#kr-kuvat').onclick=$('#kr-esityskuvat').onclick=ev=>{
+   const b=ev.target.closest('[data-kuvanro]');if(b)suurenna(Number(b.dataset.kuvanro));
+  };
+  $('#kr-ed').onclick=()=>suurenna(numero-1);
+  $('#kr-seur').onclick=()=>suurenna(numero+1);
+  iso.onkeydown=ev=>{if(ev.key==='ArrowRight')suurenna(numero+1);if(ev.key==='ArrowLeft')suurenna(numero-1)};
+  $('#kr-sulje').onclick=()=>iso.close();
+  $('#kr-esita').onclick=()=>{
+   $('#kr-esityskysymys').textContent=kysymys();
+   $('#kr-esityskuvat').innerHTML=$('#kr-kuvat').innerHTML;
+   $('#kr-esityskuvat').classList.toggle('kr-tusina',sarja.length===12);
+   esitys.showModal();esitys.scrollTop=0;
+  };
+  $('#kr-poistu').onclick=()=>esitys.close();
+  paivita();ruudut();
+ }];
+}
+
 const SIVUT={
  kylassa(){
   const nimet=[...new Set(IDEAT.map(k=>k.tekija).filter(Boolean))];
   return ['Kylässä',osa(`<div class="kyla">${osionimi('kylassa','Kylässä')}<p class="karki">Mitä muissa naapurustoissa on kokeiltu? Tutustukaa ideoihin toteuttajittain ja pohtikaa, mitä voisitte soveltaa omalla alueellanne.</p>${nimet.map(n=>`<h2>${e(n)}</h2>${ruudukko(IDEAT.filter(k=>k.tekija===n))}`).join('')}</div>`)];
  },
- kuvakierros(){
-  return ['Kuvakierros',osa(`<a class="takaisin" href="#/keskustele">← Takaisin keskustelukortteihin</a>${osionimi('kuvakierros','Kuvakierros')}<p class="karki">Mikä kuva kertoo, millä mielellä olet tänään mukana?</p><p style="margin-top:10px">Katselkaa kuvia hetki. Valitkaa kukin mielessänne yksi kuva ja kertokaa vuorotellen, miksi valitsitte sen.</p><div class="kuvavalinta">${IDEAT.map(k=>`<img src="kuvat/${k.kuva}.jpg" alt="${e(k.alt)}">`).join('')}</div>`)];
- },
+ kuvakierros,
  ''(){return['',`<section class="osa tumma"><div class="sisus alku"><div><h1 tabindex="-1">Mitä tehtäisiin yhdessä?</h1><p>${IDEAT.length} naapurustoissa toteutettua ideaa. Valitse yksi, jaa se naapureille ja kokeilkaa pienesti.</p><div class="napit"><button class="nappi" data-nosta>Nosta kortti</button><button class="nappi" data-suodattimiin>Selaa ideoita</button></div></div><div class="viuhka">${['siivoustalkoot','pyoranhuolto','sadonkorjuujuhla'].map(i=>`<div>${kortti(hae(i))}</div>`).join('')}</div></div></section>`
  +osa(`<h2>Ideoita naapurustoista</h2>${suodattimet()}`,'vaalea-tausta')
  +(ASETUKSET.lomake?osa(`<h2>Kokeilitteko jo jotakin?</h2><p>Kertokaa, mitä teitte ja mitä opitte. Voitte myös ehdottaa uutta ideaa.</p><div class="napit">${lomake('Kerro kokeilusta tai ideasta')}</div>`):''),kytke]},
  ideat(){return['Ideoi',osa(`${osionimi('ideat','Ideoi')}${suodattimet()}`,'vaalea-tausta'),kytke]},
- keskustele(){return['Keskustele',osa(`${osionimi('keskustele','Keskustele')}<p class="karki teksti-p">Keskustele-kortit auttavat yhdistyksiä tarkastelemaan omaa toimintaa uudella tavalla.</p><div class="napit"><a class="nappi" href="#/kuvakierros">Aloita kuvakierros</a></div>${ruudukko(KESKUSTELE)}`)]},
- kehita(a){const p=hae('polku');return['Kehitä',osa(`${osionimi('kehita',p.otsikko)}<p class="karki">${p.karki}</p><p style="margin-top:8px">${p.ingressi}</p><ol class="polku">${p.vaiheet.map((v,i)=>`<li><h2 style="font-size:23px">${i+1}. ${v[0]}</h2><p><b>${v[1]}</b></p><p>${v[2]}</p><a href="${v[3]}">${v[4]}</a></li>`).join('')}</ol><div class="napit"><button class="nappi" data-jaa="polku">Jaa polku</button></div>`)+osa(`<h2 id="tarinat" tabindex="-1">Miten muut ovat verkostoituneet</h2>${ruudukko(KEHITA.filter(k=>k.vinkit))}`),()=>{if(a==='tarinat'){$('#tarinat').scrollIntoView();$('#tarinat').focus({preventScroll:true});return true}}]},
+ keskustele(){
+  const teemat=KESKUSTELE.filter(k=>!k.laji), toiminta=KESKUSTELE.filter(k=>k.laji);
+  return ['Keskustele',osa(`${osionimi('keskustele','Keskustele')}
+   <p class="karki">Valitkaa alta yksi kortti tai käykää kaikki kahdeksan kysymystä läpi yhdessä. Antakaa jokaiselle hetki miettiä ja jakakaa ajatuksenne vuorotellen.</p>
+   <div class="napit"><button class="nappi" data-nakyma="${teemat[0].id}">Käy läpi 8 kysymystä</button><a class="nappi vaalea" href="#/kuvakierros">Aloita kuvakierros</a><button class="nappi vaalea" data-seina>Oivallusseinä</button></div>
+   <p class="huom">Haluatteko ensin tutustua? Kuvakierroksella jokainen voi kertoa kuvien avulla, millä mielellä on mukana.</p>
+   <section class="teemakortit"><h2>Kolme näkökulmaa paikallistoimintaan</h2><p>Avatkaa kortti otsikosta tai valitkaa Oivalluspolku. Polulla voitte tutkia teemaa kuudesta näkökulmasta tai poimia yhden kysymyksen kokouksen alkuun.</p>${ruudukko(teemat,false,true)}</section>`,'keskustelualku')
+   +osa(`<h2>Yhdistystoiminnan vahvuudet, haasteet ja mahdollisuudet</h2>${ruudukko(toiminta)}`,'vaalea-tausta toimintakortit')];
+ },
+ kehita(a){const p=hae('polku');return['Kehitä',osa(`${osionimi('kehita',p.otsikko)}<p class="karki">${p.karki}</p><p style="margin-top:8px">${p.ingressi}</p><div class="napit"><button class="nappi vaalea" data-seina>Avaa Oivallusseinä</button></div><ol class="polku">${p.vaiheet.map((v,i)=>`<li><h2 style="font-size:23px">${i+1}. ${v[0]}</h2><p><b>${v[1]}</b></p><p>${v[2]}</p><a href="${v[3]}">${v[4]}</a></li>`).join('')}</ol><div class="napit"><button class="nappi" data-jaa="polku">Jaa polku</button></div>`)+osa(`<h2 id="tarinat" tabindex="-1">Miten muut ovat verkostoituneet</h2>${ruudukko(KEHITA.filter(k=>k.vinkit))}`),()=>{if(a==='tarinat'){$('#tarinat').scrollIntoView();$('#tarinat').focus({preventScroll:true});return true}}]},
  pakka(a){const jaettu=a?[...new Set(a.split(','))].map(hae).filter(Boolean):null, l=jaettu||pakka.map(hae);
   if(!l.length)return['Oma pakka',osa(`${osionimi('pakka','Oma pakka')}<p class="karki">Pakka on vielä tyhjä.</p><p style="margin-top:8px">Avaa kortti ja valitse "Lisää pakkaan". Voit jakaa valitut kortit linkkinä vaikka kokouskutsussa.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)];
   return[jaettu?'Jaettu pakka':'Oma pakka',osa(`${osionimi('pakka',jaettu?'Sinulle jaettu pakka':'Oma pakka')}<p class="karki">${l.length===1?'1 kortti':l.length+' korttia'}</p><div class="napit">${jaettu?`<button class="nappi" data-ota="${l.map(k=>k.id).join()}">Lisää omaan pakkaan</button>`:'<button class="nappi" data-jaapakka>Jaa pakka linkkinä</button>'}<button class="nappi vaalea" data-tulosta>Tulosta</button></div>${ruudukko(l,!jaettu)}`)]},
@@ -633,7 +849,7 @@ const SIVUT={
  <p id="idea" tabindex="-1"><strong>Jaa idea.</strong> Mitä kokeilitte naapurustossanne? Kerro viestissäsi, miten pääsitte alkuun ja mitä opitte.</p>
  <p id="palaute" tabindex="-1"><strong>Anna palautetta.</strong> Miten korttipakka auttoi teitä? Kerro meille viestillä, mitä toivoisit pakkaan lisää.</p>
  <h3 id="tietosuoja" tabindex="-1">Tietosuoja</h3>
- <p>Sivusto ei käytä evästeitä eikä kävijäseurantaa. Oma pakka ja muistiinpanot tallentuvat vain käyttämäsi laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot.</p>
+ <p>Sivusto ei käytä evästeitä eikä kävijäseurantaa. Oma pakka, Oivallusseinän laput ja muut muistiinpanot tallentuvat vain käyttämäsi laitteen selaimeen. Ne poistuvat, jos tyhjennät selaimen tiedot.</p>
  <p>Sivusto toimii GitHub Pages -palvelussa, joka voi kirjata kävijöiden IP-osoitteita tietoturvan vuoksi.</p>
  </article>`)]},
  kortti(id){const k=hae(id);if(!k)return SIVUT.puuttuu();if(id==='polku')return SIVUT.kehita();
@@ -642,10 +858,10 @@ const SIVUT={
   let s=`<h1 tabindex="-1">${e(k.otsikko)}</h1>${k.karki?`<p class="karki">${e(k.karki)}</p>`:''}`;
   const jaa=`<button class="nappi" data-jaa="${k.id}">Jaa kortti</button>`;
   if(k.tyyppi==='ideoi')s+=`<div class="napit">${jaa}${pk}</div><p style="margin-top:22px">${e(k.kuvaus)}</p><h2>Näin pääsette alkuun</h2><ol class="askeleet">${k.askeleet.map(a=>`<li>${e(a)}</li>`).join('')}</ol><p class="pieni"><b>Kokeilkaa ensin pienesti</b>${e(k.pieni)}</p><h2>Tarvitsette</h2><ul class="lista">${k.tarvitsette.map(a=>`<li>${e(a)}</li>`).join('')}</ul><dl class="tiedot"><div><dt>Vaivannäkö</dt><dd>${pisteet(k.vaiva)}${k.vaiva}/3</dd></div><div><dt>Mittakaava</dt><dd>${e(k.mitta.join(', '))}</dd></div><div><dt>Idean toteuttaja</dt><dd>${e(k.tekija)}</dd></div></dl><div class="napit"><a class="nappi vaalea" href="#/kortti/kokeilu">Suunnitelkaa kokeilu</a>${lomake('Kerro, miten kokeilitte')}</div>`;
-  else if(k.tyyppi==='keskustele')s+=`<div class="kysymys"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p></div><div class="napit"><button class="nappi" data-nakyma="${k.id}">Näytä koko ruudulla</button>${jaa.replace('nappi','nappi vaalea')}${pk}</div><div class="aiheet" style="margin-top:26px">${k.ingressi?`<p>${e(k.ingressi)}</p>`:''}${(k.aiheet||[]).map(a=>`<h3>${e(a[0])}</h3><p>${e(a[1])}</p>`).join('')}${k.lista?`<ul class="lista">${k.lista.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`:''}${k.loppu?`<p style="margin-top:14px">${e(k.loppu)}</p>`:''}</div><h2><label for="m0">Muistiinpanot</label></h2><textarea id="m0" data-muisti="${k.id}-0"></textarea><p class="huom ei-tulosteta">Muistiinpanot tallentuvat vain tämän laitteen selaimeen.</p>`;
+  else if(k.tyyppi==='keskustele')s+=`<div class="kysymys"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p></div><div class="napit">${OIVALLUKSET[k.id]?polkunappi(k):''}<button class="nappi" data-nakyma="${k.id}">Näytä koko ruudulla</button>${jaa.replace('nappi','nappi vaalea')}${pk}</div><div class="aiheet" style="margin-top:26px">${k.ingressi?`<p>${e(k.ingressi)}</p>`:''}${(k.aiheet||[]).map(a=>`<h3>${e(a[0])}</h3><p>${e(a[1])}</p>`).join('')}${k.lista?`<ul class="lista">${k.lista.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`:''}${k.loppu?`<p style="margin-top:14px">${e(k.loppu)}</p>`:''}</div><h2><label for="m0">Muistiinpanot</label></h2><textarea id="m0" data-muisti="${k.id}-0"></textarea><p class="huom ei-tulosteta">Muistiinpanot tallentuvat vain tämän laitteen selaimeen.</p>`;
   else if(k.vinkit)s+=`<div class="napit">${jaa}${pk}</div><h2>Mahdollisuus</h2><p>${e(k.mahdollisuus)}</p><h2>Verkostoresepti</h2><p class="pieni" style="margin-top:0">${e(k.resepti)}</p><h2>Vinkit omaan toimintaan</h2><ul class="lista">${k.vinkit.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`;
   const alku=`<a class="takaisin" href="${paluu[0]}">${paluu[1]}</a>`;
-  if(k.kentat)return[k.otsikko,osa(`${alku}${s}${k.ingressi?`<p style="margin-top:8px">${e(k.ingressi)}</p>`:''}<div class="pohja${k.neli?' neli':''}">${k.kentat.map((f,i)=>`<label>${e(f[0])}${f[1]?`<small>${e(f[1])}</small>`:''}${f[2]?`<small>${e(f[2])}</small>`:''}<textarea rows="2" data-muisti="${k.id}-${i}"></textarea></label>`).join('')}</div><p class="huom ei-tulosteta">Vastaukset tallentuvat vain tämän laitteen selaimeen. Muut näkevät ne vasta, kun jaat ne.</p><div class="napit"><button class="nappi" data-vastaukset="${k.id}">Jaa vastaukset</button><button class="nappi vaalea" data-tulosta>Tulosta</button><button class="nappi vaalea" data-jaa="${k.id}">Jaa kortti</button>${pk}<button class="nappi vaalea" data-tyhjenna="${k.id}">Tyhjennä</button></div>`)];
+  if(k.kentat)return[k.otsikko,osa(`${alku}${s}<div class="napit ei-tulosteta"><button data-seina class="nappi vaalea">Avaa Oivallusseinä</button></div>${k.ingressi?`<p style="margin-top:8px">${e(k.ingressi)}</p>`:''}<div class="pohja${k.neli?' neli':''}">${k.kentat.map((f,i)=>`<label>${e(f[0])}${f[1]?`<small>${e(f[1])}</small>`:''}${f[2]?`<small>${e(f[2])}</small>`:''}<textarea rows="2" data-muisti="${k.id}-${i}"></textarea></label>`).join('')}</div><p class="huom ei-tulosteta">Vastaukset tallentuvat vain tämän laitteen selaimeen. Muut näkevät ne vasta, kun jaat ne.</p><div class="napit"><button class="nappi" data-vastaukset="${k.id}">Jaa vastaukset</button><button class="nappi vaalea" data-tulosta>Tulosta</button><button class="nappi vaalea" data-jaa="${k.id}">Jaa kortti</button>${pk}<button class="nappi vaalea" data-tyhjenna="${k.id}">Tyhjennä</button></div>`)];
   const muut=k.tyyppi==='ideoi'?IDEAT.filter(x=>x.teema===k.teema&&x!==k).slice(0,4):[];
   return[k.otsikko,osa(`${alku}<div class="sivu"><div class="kortti" style="--c:var(--${vari(k)});height:auto"><div class="nauha">${e(nauha(k))}</div><div class="kuva"><img src="kuvat/iso/${k.kuva}.jpg" alt="${e(k.alt)}"></div></div><div>${s}</div></div>`)+(muut.length?`<div class="ei-tulosteta" style="background:#eef2e9">${osa(`<h2>Lisää samasta teemasta</h2>${ruudukko(muut)}`)}</div>`:'')]},
  puuttuu(){return['Sivua ei löytynyt',osa(`<h1 tabindex="-1">Sivua ei löytynyt</h1><p class="karki">Kortti on voitu poistaa tai linkki on katkennut.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)]}
@@ -742,9 +958,184 @@ $('#j-lataa').onclick=lataa;
 $('#j-kuva').onclick=async()=>{let f;try{f=await kuvatiedosto()}catch{return ilmoita('Kuvan jakaminen toimii vasta julkaistulla sivulla')}
  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:$('#viesti').value})}catch(x){if(x.name!=='AbortError')lataa()}}else lataa()};
 
+/* Kysymykset ja esimerkit seuraavat alkuperäisten korttien aiheet-järjestystä. */
+const OIVALLUKSET={
+ luonto:[
+  ['Mihin veisit uuden naapurin näyttääksesi hänelle palan omaa lähiluontoasi?', 'Merkitkää kartalle jokaisen lempipaikka. Valitkaa yhteiselle kävelylle yksi kohde, jossa moni ei ole vielä käynyt.'],
+  ['Missä naapuruston paikassa sinun on helppo pysähtyä? Mikä auttaisi muitakin pääsemään sinne?', 'Kokeilkaa lähikokouksen aluksi hiljaista hetkeä pihalla tai etsikää kävelyreitti, jonka varrella voi levähtää.'],
+  ['Minkä muutoksen olette huomanneet tutulla reitillä viime aikoina?', 'Kuvatkaa samaa puuta kerran kuussa tai merkitkää muistiin, milloin ensimmäiset kukat avautuvat eri pihoilla.'],
+  ['Jos katsoisitte kotipihaa siilin tai kimalaisen silmin, mitä sieltä puuttuisi?', 'Tutkikaa, mistä kimalainen löytää kukkia loppukesällä ja pääseekö siili kulkemaan pihalta toiselle.'],
+  ['Minkä luontotaidon haluaisit oppia naapurilta tai opettaa toiselle?', 'Järjestäkää siementen vaihtopäivä tai pyytäkää lintuharrastajaa opettamaan kolme lähimetsän linnunääntä.'],
+  ['Mikä lähiympäristön paikka kaipaa huolenpitoa, ja kenen kanssa voisitte aloittaa?', 'Kootkaa pieni roskakävely tai selvittäkää kaupungilta, miten lähiniityn hoitoon voisi osallistua.']
+ ],
+ kestavyys:[
+  ['Missä arjen tilanteessa kestävä valinta tuntuu täällä hankalalta? Mikä helpottaisi sitä?', 'Kokeilkaa kimppakyytejä iltatapahtumaan tai tarjotkaa seuraavassa kokouksessa kasviskeittoa.'],
+  ['Mikä teillä jää helposti käyttämättä pienen vian takia?', 'Pitäkää kerhohuoneella paikkausilta tai järjestäkää yhteinen pyöränhuoltopäivä.'],
+  ['Mitä naapurustossa tarvitaan harvoin, mutta monessa kodissa?', 'Kokeilkaa yhden tavaran lainaamista. Sopikaa, missä mattopesuria säilytetään ja miten seuraava käyttäjä varaa sen.'],
+  ['Mitä alueellanne jää syksyisin yli, ja kenelle siitä olisi iloa?', 'Kutsukaa naapureita poimimaan ylimääräiset omenat tai järjestäkää sadonvaihtopöytä.'],
+  ['Kuka osaa sellaisen arjen niksin, jonka muutkin haluaisivat oppia?', 'Varatkaa tapaamisen lopusta kymmenen minuuttia yhdelle taidolle, kuten vetoketjun korjaamiselle tai tähteiden hyödyntämiselle.'],
+  ['Jos arjen tutut palvelut olisivat päivän poissa käytöstä, miten tavoittaisitte toisenne?', 'Sopikaa yhteinen kohtaamispaikka ja miettikää, miten tieto kulkisi myös niille, jotka eivät käytä ryhmäviestejä.']
+ ],
+ yhteisollisyys:[
+  ['Missä täällä voi kohdata muita ilman erillistä kutsua?', 'Kokeilkaa viikoittaista puistokahvihetkeä tai lähtekää kävelylle aina samasta paikasta samaan aikaan.'],
+  ['Milloin tämä naapurusto alkoi tuntua sinusta omalta?', 'Kootkaa vanhojen ja uusien asukkaiden tarinoita yhteiselle kartalle ja kävelkää yhdessä tarinoiden paikoissa.'],
+  ['Miten mukaan voisi tulla, jos aikaa on vain vartti?', 'Kirjoittakaa kutsuun pieniä tehtäviä. Yksi voi tuoda kukkia, toinen ottaa tulijat vastaan ja kolmas kerätä kupit.'],
+  ['Keiden kokemuksia emme vielä kuule? Miten voisimme kysyä heiltä, mikä heitä kiinnostaa?', 'Suunnitelkaa seuraava tapahtuma yhdessä nuorten kanssa tai pyytäkää uutta asukasta arvioimaan, onko kutsu ymmärrettävä.'],
+  ['Mihin yhteen naapuruston asiaan haluaisitte vaikuttaa yhdessä?', 'Kootkaa kävelyllä havaintoja hankalista kulkureiteistä ja viekää yksi yhteinen ehdotus kaupungille.'],
+  ['Millaista apua olisi helppo pyytää naapurilta jo tällä viikolla?', 'Kokeilkaa ilmoitustaululla kahta otsikkoa, ”Tarvitsen apua” ja ”Voin auttaa”. Aloittakaa vaikka kasvien kastelusta.']
+ ]
+};
+const oDialog=$('#oivallus'),oSivu=$('#o-sivu'),oValinta=$('#o-valinta'),oEd=$('#o-ed'),oSeur=$('#o-seur');
+let oKortti,oKohta;
+function piirraPolku(i){
+ const k=oKortti,loppu=k.aiheet.length+1;
+ if(i<0||i>loppu)return;
+ oKohta=i;oValinta.selectedIndex=i;oEd.disabled=i===0;
+ oSeur.textContent=i===0?'Aloita':i===loppu?'Lopeta':i===loppu-1?'Yhteenveto':'Seuraava';
+ if(i===0){
+  oSivu.innerHTML=`<div class="o-alku"><div><h2>${e(k.karki)}</h2><p>Käykää läpi kuusi näkökulmaa tai valitkaa valikosta yksi. Miettikää kysymystä ensin hetki itse ja kertokaa sitten toisillenne, mitä tuli mieleen.</p></div><img src="kuvat/iso/${k.kuva}.jpg" alt="${e(k.alt)}"></div>`;
+ }else if(i===loppu){
+  oSivu.innerHTML=`<h2>Mitä oivalsimme yhdessä?</h2><p class="o-kysymys">${e(k.kysymys)}</p><ol><li>Mitä teemme jo nyt?</li><li>Mikä ajatus jäi erityisesti mieleen?</li><li>Mitä kokeilemme seuraavaksi ja kuka ottaa ensimmäisen askeleen?</li></ol><div id="o-kooste"></div><div class="napit"><button class="nappi" data-seina>Muokkaa tai jaa yhteenveto</button></div>`;
+ }else{
+  const [nimi,kuvaus]=k.aiheet[i-1],[kysymys,esimerkki]=OIVALLUKSET[k.id][i-1];
+  oSivu.innerHTML=`<h2>${e(nimi)}</h2><p>${e(kuvaus)}</p><p class="o-kysymys">${e(kysymys)}</p><details><summary>Käytännön esimerkki</summary><p>${e(esimerkki)}</p></details>`;
+ }
+ paivitaPolunSeina();
+ if(oDialog.open)oSivu.focus({preventScroll:true});
+ oDialog.scrollTop=0;
+}
+function avaaPolku(k){
+ oKortti=k;
+ $('#o-nimi').textContent='Oivalluspolku · '+k.otsikko;
+ oValinta.replaceChildren(...['Aloitus',...k.aiheet.map(([nimi],i)=>`${i+1}/6 · ${nimi}`),'Yhteenveto'].map(n=>new Option(n)));
+ piirraPolku(0);oDialog.showModal();oSivu.focus({preventScroll:true});
+}
+oValinta.onchange=()=>piirraPolku(oValinta.selectedIndex);
+oEd.onclick=()=>piirraPolku(oKohta-1);
+oSeur.onclick=()=>oKohta===oKortti.aiheet.length+1?oDialog.close():piirraPolku(oKohta+1);
+$('#o-sulje').onclick=()=>oDialog.close();
+oDialog.onkeydown=ev=>{
+ if(ev.target===oValinta||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+ if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){
+  ev.preventDefault();piirraPolku(oKohta+(ev.key==='ArrowRight'?1:-1));
+ }
+};
+
+/* Oivallusseinä: yksi paikallinen seinä kullekin teemalle. */
+const tyypit=['Tätä teemme jo','Uusi oivallus','Idea meille'];
+const seina=$('#seina'),lomakeLappu=$('#lappulomake'),tekstiL=$('#lappu-teksti'),teemaL=$('#seina-teema');
+const seinaTeemat=KESKUSTELE.filter(k=>OIVALLUKSET[k.id]);
+teemaL.replaceChildren(...seinaTeemat.map(k=>new Option(k.otsikko,k.id)));
+let muokattava=-1;
+const laput=id=>{
+ const data=muisti.lue('seina-'+id,[]);
+ return Array.isArray(data)?data.filter(l=>l&&Number.isInteger(l.tyyppi)&&tyypit[l.tyyppi]&&typeof l.teksti==='string'):[];
+};
+function yhteenveto(id){
+ const lista=laput(id);
+ return ['Oivallusseinä · '+hae(id).otsikko,...tyypit.map((nimi,i)=>{
+  const rivit=lista.filter(l=>l.tyyppi===i).map(l=>'• '+l.teksti+(l.aihe?' ('+l.aihe+')':''));
+  return rivit.length?nimi+'\n'+rivit.join('\n'):'';
+ })].filter(Boolean).join('\n\n');
+}
+function kooste(id){
+ const lista=laput(id);
+ if(!lista.length)return '<p>Kirjatkaa tärkeimmät ajatuksenne Oivallusseinälle.</p>';
+ return tyypit.map((nimi,i)=>{
+  const ryhma=lista.filter(l=>l.tyyppi===i);
+  return ryhma.length?`<section class="kooste l${i}"><h3>${nimi}</h3><ul>${ryhma.map(l=>`<li>${e(l.teksti)}</li>`).join('')}</ul></section>`:'';
+ }).join('');
+}
+function paivitaPolunSeina(){
+ if(!oKortti)return;
+ const id=oKortti.id;
+ $('#o-seina').textContent='Oivallusseinä ('+laput(id).length+')';
+ const alue=$('#o-kooste');
+ if(alue)alue.innerHTML=kooste(id);
+}
+function uusiLappu(){
+ muokattava=-1;lomakeLappu.reset();$('#lappu-tallenna').textContent='Lisää lappu';
+ $('#lappu-peru').hidden=true;$('#seina-tila').textContent='';
+}
+function piirraSeina(){
+ const lista=laput(teemaL.value);
+ $('#seina-laput').innerHTML=tyypit.map((nimi,i)=>`<section class="l${i}"><h3>${nimi}</h3>${lista.map((l,n)=>l.tyyppi!==i?'':`<article class="lappu">${l.aihe?`<small>${e(l.aihe)}</small>`:''}<p>${e(l.teksti)}</p><div><button data-muokkaa="${n}">Muokkaa</button><button data-poista-lappu="${n}">Poista</button></div></article>`).join('')}</section>`).join('');
+ $('#seina-vienti').hidden=!lista.length;
+ $('#seina-laput').hidden=!lista.length;
+ paivitaPolunSeina();
+}
+function avaaSeina(){
+ const polulla=oDialog.open;
+ teemaL.value=polulla?oKortti.id:muisti.lue('viime-seina','luonto');
+ if(!teemaL.value)teemaL.selectedIndex=0;
+ teemaL.disabled=polulla;
+ $('#seina-jaa').textContent=navigator.share?'Jaa yhteenveto':'Näytä jaettava teksti';
+ $('#seina-paluu').textContent=polulla?'Palaa polulle':'Sulje';
+ $('#seina-aihe').textContent=polulla?oKortti.aiheet[oKohta-1]?.[0]||'':'';
+ $('#seina-kehita').hidden=location.hash.startsWith('#/kehita');
+ uusiLappu();piirraSeina();seina.showModal();seina.scrollTop=0;
+}
+function tallennaLaput(lista,viesti){
+ if(!muisti.tallenna('seina-'+teemaL.value,lista)){
+  $('#seina-tila').textContent='Tallennus ei onnistunut. Tarkista selaimen tallennustila.';return;
+ }
+ muisti.tallenna('viime-seina',teemaL.value);
+ uusiLappu();piirraSeina();$('#seina-tila').textContent=viesti;tekstiL.focus({preventScroll:true});
+}
+teemaL.onchange=()=>{uusiLappu();piirraSeina();muisti.tallenna('viime-seina',teemaL.value)};
+lomakeLappu.onsubmit=ev=>{
+ ev.preventDefault();
+ const teksti=tekstiL.value.trim();
+ if(!teksti){tekstiL.focus();return}
+ const lista=laput(teemaL.value),muutos=muokattava>=0;
+ const aihe=muutos?lista[muokattava].aihe:$('#seina-aihe').textContent;
+ lista[muutos?muokattava:lista.length]={teksti,aihe,tyyppi:Number(lomakeLappu.elements.laji.value)};
+ tallennaLaput(lista,muutos?'Muutokset tallennettu.':'Lappu lisätty.');
+};
+$('#lappu-peru').onclick=uusiLappu;
+$('#seina-paluu').onclick=()=>seina.close();
+$('#seina-laput').onclick=ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const n=Number(b.dataset.muokkaa??b.dataset.poistaLappu),lista=laput(teemaL.value);
+ if('muokkaa'in b.dataset){
+  muokattava=n;tekstiL.value=lista[n].teksti;lomakeLappu.elements.laji.value=String(lista[n].tyyppi);
+  $('#lappu-tallenna').textContent='Tallenna muutokset';$('#lappu-peru').hidden=false;
+  $('#seina-tila').textContent='Muokkaat lappua.';tekstiL.focus();lomakeLappu.scrollIntoView({block:'nearest'});
+ }else if(confirm('Poistetaanko tämä lappu?')){
+  lista.splice(n,1);tallennaLaput(lista,'Lappu poistettu.');
+ }
+};
+async function kopioiSeina(){
+ const t=yhteenveto(teemaL.value);
+ try{await navigator.clipboard.writeText(t);$('#seina-tila').textContent='Yhteenveto kopioitu.'}
+ catch{prompt('Kopioi yhteenveto:',t)}
+}
+$('#seina-kopioi').onclick=kopioiSeina;
+$('#seina-jaa').onclick=async()=>{
+ if(!navigator.share){prompt('Kopioi yhteenveto jaettavaksi:',yhteenveto(teemaL.value));return}
+ try{await navigator.share({title:'Oivallusseinä',text:yhteenveto(teemaL.value)})}
+ catch(err){if(err.name!=='AbortError')$('#seina-tila').textContent='Jakaminen ei onnistunut. Kopioi yhteenveto jaettavaksi.'}
+};
+$('#seina-lataa').onclick=()=>{
+ const linkki=document.createElement('a');
+ linkki.href=URL.createObjectURL(new Blob([yhteenveto(teemaL.value)],{type:'text/plain;charset=utf-8'}));
+ linkki.download='oivallukset-'+teemaL.value+'.txt';linkki.click();setTimeout(()=>URL.revokeObjectURL(linkki.href),5000);
+};
+$('#seina-tulosta').onclick=()=>{$('#seinapaperi').textContent=yhteenveto(teemaL.value);window.print()};
+
 /* Koko ruudun kysymys */
-let nro=0;const kysymys=()=>{const k=KESKUSTELE[nro];$('#n-otsikko').textContent=k.otsikko;$('#n-kysymys').textContent=k.kysymys};
-$('#n-seur').onclick=()=>{nro=(nro+1)%KESKUSTELE.length;kysymys()};$('#n-sulje').onclick=()=>$('#nakyma').close();
+let nro=0;
+function kysymys(){
+ const k=KESKUSTELE[nro];
+ $('#n-otsikko').textContent=`${nro+1} / ${KESKUSTELE.length} · ${k.otsikko}`;
+ $('#n-kysymys').textContent=k.kysymys;
+ $('#n-ed').disabled=nro===0;
+ $('#n-seur').textContent=nro===KESKUSTELE.length-1?'Päätä keskustelu':'Seuraava kysymys';
+ $('#nakyma').scrollTop=0;
+}
+$('#n-ed').onclick=()=>{if(nro>0){nro--;kysymys();if(!nro)$('#n-seur').focus()}};
+$('#n-seur').onclick=()=>{if(nro===KESKUSTELE.length-1)return $('#nakyma').close();nro++;kysymys()};
+$('#n-sulje').onclick=()=>$('#nakyma').close();
 
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
@@ -757,6 +1148,8 @@ document.addEventListener('click',ev=>{
  else if(d.poista){pakka=pakka.filter(x=>x!==d.poista);muisti.tallenna('pakka',pakka);maara();nayta();ilmoita('Poistettu pakasta')}
  else if(d.ota){pakka=[...new Set([...pakka,...d.ota.split(',')])];muisti.tallenna('pakka',pakka);maara();location.hash='#/pakka';ilmoita('Lisätty omaan pakkaan')}
  else if('jaapakka'in d)jaaTeksti('Korttipakka',`Katsokaa nämä ennen kokousta: ${pakka.map(i=>hae(i).otsikko).join(', ')}\n${juuri()}#/pakka/${pakka.join(',')}`);
+ else if('seina'in d)avaaSeina();
+ else if(d.oivallus)avaaPolku(hae(d.oivallus));
  else if(d.nakyma){nro=KESKUSTELE.findIndex(k=>k.id===d.nakyma);kysymys();$('#nakyma').showModal()}
  else if('tulosta'in d)print();
  else if(d.vastaukset){const k=hae(d.vastaukset),v=k.kentat.map((f,i)=>[f[0],muisti.lue(k.id+'-'+i,'').trim()]).filter(x=>x[1]);v.length?jaaTeksti(k.otsikko,k.otsikko+'\n\n'+v.map(x=>x[0]+'\n'+x[1]).join('\n\n')):ilmoita('Kirjoittakaa ensin jotain')}
