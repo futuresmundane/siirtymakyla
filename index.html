@@ -33,11 +33,42 @@ button,input,select,textarea{font:inherit;color:inherit}
 .piilo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Yläpalkki */
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--lehti);padding:0 var(--reuna)}
-header .sisus{display:flex;align-items:center;gap:4px 20px;min-height:64px;flex-wrap:wrap}
-header .nimi{font-weight:900;font-size:18px;line-height:1.1;text-decoration:none;margin-right:auto;padding:10px 0}
-nav{display:flex;overflow-x:auto;gap:2px}
-nav a{flex:none;padding:10px 12px;min-height:44px;font-weight:700;text-decoration:none;border-radius:99px;white-space:nowrap}
-nav a:hover{background:#eef2e9}nav a[aria-current]{background:var(--lehti)}
+header .sisus{display:flex;align-items:center;gap:12px;min-height:80px;padding:10px 0}
+header .nimi{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.nimi strong{display:block;font-size:23px;font-weight:900;color:var(--metsa)}
+.nimi span{font-size:14px;line-height:1.28}
+header nav{display:flex;align-items:center;gap:3px}
+header nav a,#valikkonappi{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 12px;min-height:44px;font-size:16px;font-weight:750;text-decoration:none;border-radius:99px;white-space:nowrap}
+header nav a:hover{background:#eef2e9}
+header nav a[aria-current]{background:var(--lehti)}
+header nav a[href="#/ideat"][aria-current]{background:var(--persikka)}
+header nav a[href="#/kehita"][aria-current]{background:var(--hiekka)}
+header nav a[href="#/kylassa"][aria-current]{background:var(--jaka)}
+header nav .pakka-linkki{border:1.5px solid var(--metsa);padding:8px 14px}
+header nav .pakka-linkki[aria-current]{background:var(--ruok)}
+#valikkonappi{display:none;border:0;background:var(--metsa);color:white;cursor:pointer}
+#valikkonappi svg{width:20px;height:20px}
+#valikkonappi[aria-expanded=true] path{d:path("M4 4L16 16M16 4L4 16")}
+@media(max-width:1230px){
+ header{position:static}
+ header .sisus{flex-wrap:wrap;gap:8px}
+ #valikkonappi{display:flex}
+ header nav{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;padding:8px 0}
+ #valikkonappi[aria-expanded=false]+nav{display:none}
+ header nav a{background:#f4f6f1}
+}
+@media(max-width:480px){
+ .nimi strong{font-size:19px}
+ .nimi span{font-size:12px;max-width:155px}
+ header .nimi{flex:1;gap:6px}
+ #valikkonappi{font-size:15px;padding:8px 10px}
+ header nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header nav a{font-size:15px;padding:8px 4px;white-space:normal;text-align:center}
+}
+.kyla h2{margin-top:32px;font-size:24px}
+.kyla .ruudukko{margin-top:14px}
+.kuvavalinta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:24px}
+.kuvavalinta img{aspect-ratio:5/4;border-radius:var(--kulma);height:auto}
 /* Painikkeet */
 .nappi{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid transparent;border-radius:99px;padding:8px 22px;font-weight:800;line-height:1.2;background:var(--ruok);text-decoration:none;cursor:pointer}
 .nappi:hover{filter:brightness(.95)}.nappi.vaalea{background:#fff;border-color:var(--metsa)}
@@ -144,7 +175,7 @@ dialog::backdrop{background:#0b1a07b3}
 .nakyma{max-width:none;max-height:none;width:100vw;height:100dvh;border-radius:0;background:var(--metsa);color:#fff}
 .nakyma>div{min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,5vw,64px)}.nakyma p{font-size:clamp(30px,5.6vw,76px);line-height:1.15;font-weight:800;margin:auto 0;text-wrap:balance}.nakyma .nappi{color:var(--muste)}
 #ilmoitus{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--muste);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:20;max-width:calc(100% - 32px)}#ilmoitus:empty{display:none}
-@media(max-width:760px){.sivu,.jako{grid-template-columns:minmax(0,1fr)}.jako canvas{max-height:38dvh}header{position:static}header .sisus{padding-bottom:6px}.viuhka{height:450px}nav{width:calc(100% + 20px);margin:0 -10px;flex-wrap:wrap;gap:0}nav a{padding:10px;font-size:16px}.siru{font-size:15px;padding:6px 12px;max-width:100%}.kentat label{flex:1 1 130px}.kentat label:first-child{flex-basis:100%}}
+@media(max-width:760px){.sivu,.jako{grid-template-columns:minmax(0,1fr)}.jako canvas{max-height:38dvh}.viuhka{height:450px}.siru{font-size:15px;padding:6px 12px;max-width:100%}.kentat label{flex:1 1 130px}.kentat label:first-child{flex-basis:100%}}
 @media print{header,.kelluva,footer,.napit,.takaisin,.ei-tulosteta{display:none!important}.osa{padding:0 0 16px}.ruudukko{grid-template-columns:repeat(3,1fr)}.kortti,.pohja label{break-inside:avoid;box-shadow:none;border:1px solid #999}textarea{border:0}}
 /* Tietoa pakasta */
 .tarina{max-width:800px;margin:auto;font-size:clamp(17px,2vw,20px);line-height:1.65}
@@ -166,8 +197,18 @@ dialog::backdrop{background:#0b1a07b3}
 </head>
 <body>
 <a class="ohi" href="#sisalto">Siirry sisältöön</a>
-<header><div class="sisus"><a class="nimi" href="#/">Luonto, kestävyys<br>ja yhteisöllisyys</a>
-<nav aria-label="Päävalikko"><a href="#/ideat">Ideat</a><a href="#/keskustele">Keskustele</a><a href="#/kehita">Kehitä</a><a href="#/pakka">Oma pakka <span id="maara"></span></a><a href="#/tietoa">Tietoa</a></nav></div></header>
+<header><div class="sisus">
+ <a class="nimi" href="#/" aria-label="Siirtymäkylä – etusivulle"><span><strong>Siirtymäkylä</strong>Luonto, kestävyys ja yhteisöllisyys</span></a>
+ <button id="valikkonappi" aria-controls="paavalikko" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Valikko</button>
+ <nav id="paavalikko" aria-label="Päävalikko">
+  <a href="#/keskustele">Keskustele</a>
+  <a href="#/kehita">Kehitä</a>
+  <a href="#/ideat">Ideoi</a>
+  <a href="#/kylassa">Kylässä</a>
+  <a class="pakka-linkki" href="#/pakka">Oma pakka<span id="maara"></span></a>
+  <a href="#/tietoa">Tietoa</a>
+ </nav>
+</div></header>
 <main id="sisalto" tabindex="-1"><noscript><p class="osa">Sivu tarvitsee JavaScriptin. Voit myös <a href="https://drive.google.com/drive/folders/1xLmtzuNUKWSepjEgqYcUmA3llFJqroMd?usp=sharing">ladata korttipakan</a>.</p></noscript></main>
 <footer>
  <section class="kumppanit">
@@ -500,6 +541,8 @@ const kortti=(k,poisto)=>`<div class="kortti" style="--c:var(--${vari(k)})"><div
 const ruudukko=(l,p)=>`<ul class="ruudukko">${l.map(k=>`<li>${kortti(k,p)}</li>`).join('')}</ul>`;
 const lomake=t=>ASETUKSET.lomake?`<a class="nappi vaalea" href="${e(ASETUKSET.lomake)}" target="_blank" rel="noopener">${t}</a>`:'';
 const tunnukset={
+ kylassa:'<svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--jaka)"/><path d="M7 17l7-7 7 7m-12-2v11h10V15m-5 11v-6m5-7 4-4 7 7m-2-2v11h-6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg>',
+ kuvakierros:'<svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--koht)"/><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="10" width="20" height="16" rx="2"/><circle cx="14" cy="15" r="2"/><path d="M9 24l6-5 3 2 5-6 5 6"/></g></svg>',
  ideat:'<img src="kuvat/tunnus-ideat.png" alt="">',
  keskustele:'<img src="kuvat/tunnus-keskustele.png" alt="">',
  kehita:'<img src="kuvat/tunnus-kehita.png" alt="">',
@@ -527,11 +570,18 @@ const ovet=()=>`<div class="ovet valissa"><a class="ovi" style="--c:var(--persik
 const keskustelunosto=k=>`<div class="kysymys valissa"><b>Keskustelkaa</b><p>${e(k.kysymys)}</p><div class="napit"><a class="nappi vaalea" href="#/kortti/${k.id}">Avaa keskustelukortti</a></div></div>`;
 
 const SIVUT={
+ kylassa(){
+  const nimet=[...new Set(IDEAT.map(k=>k.tekija).filter(Boolean))];
+  return ['Kylässä',osa(`<div class="kyla">${osionimi('kylassa','Kylässä')}<p class="karki">Mitä muissa naapurustoissa on kokeiltu? Tutustukaa ideoihin toteuttajittain ja pohtikaa, mitä voisitte soveltaa omalla alueellanne.</p>${nimet.map(n=>`<h2>${e(n)}</h2>${ruudukko(IDEAT.filter(k=>k.tekija===n))}`).join('')}</div>`)];
+ },
+ kuvakierros(){
+  return ['Kuvakierros',osa(`<a class="takaisin" href="#/keskustele">← Takaisin keskustelukortteihin</a>${osionimi('kuvakierros','Kuvakierros')}<p class="karki">Mikä kuva kertoo, millä mielellä olet tänään mukana?</p><p style="margin-top:10px">Katselkaa kuvia hetki. Valitkaa kukin mielessänne yksi kuva ja kertokaa vuorotellen, miksi valitsitte sen.</p><div class="kuvavalinta">${IDEAT.map(k=>`<img src="kuvat/${k.kuva}.jpg" alt="${e(k.alt)}">`).join('')}</div>`)];
+ },
  ''(){return['',`<section class="osa tumma"><div class="sisus alku"><div><h1 tabindex="-1">Mitä tehtäisiin yhdessä?</h1><p>${IDEAT.length} naapurustoissa toteutettua ideaa. Valitse yksi, jaa se naapureille ja kokeilkaa pienesti.</p><div class="napit"><button class="nappi" data-nosta>Nosta kortti</button><button class="nappi" data-suodattimiin>Selaa ideoita</button></div></div><div class="viuhka">${['siivoustalkoot','pyoranhuolto','sadonkorjuujuhla'].map(i=>`<div>${kortti(hae(i))}</div>`).join('')}</div></div></section>`
  +osa(`<h2>Ideoita naapurustoista</h2>${suodattimet()}`,'vaalea-tausta')
  +(ASETUKSET.lomake?osa(`<h2>Kokeilitteko jo jotakin?</h2><p>Kertokaa, mitä teitte ja mitä opitte. Voitte myös ehdottaa uutta ideaa.</p><div class="napit">${lomake('Kerro kokeilusta tai ideasta')}</div>`):''),kytke]},
- ideat(){return['Ideat',osa(`${osionimi('ideat','Ideat')}${suodattimet()}`,'vaalea-tausta'),kytke]},
- keskustele(){return['Keskustele',osa(`${osionimi('keskustele','Keskustele')}<p class="karki teksti-p">Keskustele-kortit auttavat yhdistyksiä tarkastelemaan omaa toimintaa uudella tavalla.</p>${ruudukko(KESKUSTELE)}`)]},
+ ideat(){return['Ideoi',osa(`${osionimi('ideat','Ideoi')}${suodattimet()}`,'vaalea-tausta'),kytke]},
+ keskustele(){return['Keskustele',osa(`${osionimi('keskustele','Keskustele')}<p class="karki teksti-p">Keskustele-kortit auttavat yhdistyksiä tarkastelemaan omaa toimintaa uudella tavalla.</p><div class="napit"><a class="nappi" href="#/kuvakierros">Aloita kuvakierros</a></div>${ruudukko(KESKUSTELE)}`)]},
  kehita(a){const p=hae('polku');return['Kehitä',osa(`${osionimi('kehita',p.otsikko)}<p class="karki">${p.karki}</p><p style="margin-top:8px">${p.ingressi}</p><ol class="polku">${p.vaiheet.map((v,i)=>`<li><h2 style="font-size:23px">${i+1}. ${v[0]}</h2><p><b>${v[1]}</b></p><p>${v[2]}</p><a href="${v[3]}">${v[4]}</a></li>`).join('')}</ol><div class="napit"><button class="nappi" data-jaa="polku">Jaa polku</button></div>`)+osa(`<h2 id="tarinat" tabindex="-1">Miten muut ovat verkostoituneet</h2>${ruudukko(KEHITA.filter(k=>k.vinkit))}`),()=>{if(a==='tarinat'){$('#tarinat').scrollIntoView();$('#tarinat').focus({preventScroll:true});return true}}]},
  pakka(a){const jaettu=a?[...new Set(a.split(','))].map(hae).filter(Boolean):null, l=jaettu||pakka.map(hae);
   if(!l.length)return['Oma pakka',osa(`${osionimi('pakka','Oma pakka')}<p class="karki">Pakka on vielä tyhjä.</p><p style="margin-top:8px">Avaa kortti ja valitse "Lisää pakkaan". Voit jakaa valitut kortit linkkinä vaikka kokouskutsussa.</p><div class="napit"><a class="nappi" href="#/ideat">Selaa ideoita</a></div>`)];
@@ -611,9 +661,26 @@ function suodata(){
 }
 const venyta=t=>{t.style.height='auto';t.style.height=Math.max(84,t.scrollHeight+4)+'px'};
 /* Selauskohta muistetaan, jotta kortista palataan samaan paikkaan. */
+const valikkonappi=$('#valikkonappi');
+function valikko(auki){valikkonappi.setAttribute('aria-expanded',String(auki))}
+valikkonappi.onclick=()=>valikko(valikkonappi.getAttribute('aria-expanded')!=='true');
+$('header').addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&valikkonappi.getAttribute('aria-expanded')==='true'){
+  valikko(false);valikkonappi.focus();
+ }
+});
+$('header').addEventListener('click',ev=>{
+ const linkki=ev.target.closest('a');
+ if(!linkki||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+ valikko(false);
+ if(linkki.hash===location.hash||(!location.hash&&linkki.hash==='#/')){
+  scrollTo(0,0);$('main h1')?.focus({preventScroll:true});
+ }
+});
 history.scrollRestoration='manual';
 const kohdat={};let avain=null,edellinen='';
 function nayta(){
+ valikko(false);
  if(location.hash&&!location.hash.startsWith('#/'))return;
  if(avain)kohdat[avain]=scrollY;
  const alku=!avain,lahto=edellinen;edellinen=location.hash;
@@ -624,7 +691,7 @@ function nayta(){
  const [s,a]=osat, f=Object.hasOwn(SIVUT,s)?SIVUT[s]:SIVUT.puuttuu, [nimi,html,jalkeen]=f(a);
  $('#sisalto').innerHTML=html;
  document.title=(nimi?nimi+' – ':'')+'Luonto, kestävyys ja yhteisöllisyys';
- const k=s==='kortti'&&hae(a), aktiivinen=k?{ideoi:'ideat',keskustele:'keskustele',kehita:'kehita'}[k.tyyppi]:s;
+ const k=s==='kortti'&&hae(a), aktiivinen=k?{ideoi:'ideat',keskustele:'keskustele',kehita:'kehita'}[k.tyyppi]:s==='kuvakierros'?'keskustele':s;
  document.querySelectorAll('nav a').forEach(x=>x.getAttribute('href')==='#/'+aktiivinen?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  document.querySelectorAll('[data-muisti]').forEach(t=>{t.value=muisti.lue(t.dataset.muisti,'');venyta(t)});
  const ohita=jalkeen?.(paluukohta!==undefined);
